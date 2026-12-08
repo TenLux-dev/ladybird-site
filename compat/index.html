@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website compatibility — Ladybird for Android</title>
+<meta name="description" content="Which websites work in Ladybird for Android: an automated check of 83 sites, 64 rendered. Updated 2026-12-08.">
+<link rel="canonical" href="https://tenlux.tech/ladybird/compat/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/compat/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/compat/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/compat/">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root {
+    --bg: #0B0B0B; --surface: #131313; --line: #262626; --text: #EDEDED; --muted: #A3A3A3;
+    --accent: #3F88E4; --ok: #3FB950; --blocked: #D29922; --bad: #F85149;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16.5px/1.6 -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; color: var(--text); }
+  .logo { width: 38px; height: 38px; border-radius: 11px; background: #0B0B0B; border: 1px solid var(--line);
+    display: grid; place-items: center; font-weight: 700; color: var(--accent); font-size: 20px; }
+  nav.links { display: flex; gap: 18px; font-size: 15px; }
+  nav.links a { color: var(--muted); }
+  .hero { padding: 52px 0 20px; }
+  h1 { margin: 0 0 14px; font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 720; }
+  .lead { max-width: 780px; color: var(--muted); font-size: clamp(16px, 1.9vw, 19px); }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .stat b { display: block; font-size: 24px; }
+  .stat span { color: var(--muted); font-size: 13.5px; }
+  section { padding: 34px 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 10px; font-size: clamp(22px, 2.8vw, 30px); font-weight: 690; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 18px; max-width: 860px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 550; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  td.status { white-space: nowrap; font-weight: 600; }
+  .s-ok { color: var(--ok); }
+  .s-blocked { color: var(--blocked); }
+  .s-empty, .s-error { color: var(--bad); }
+  .group { margin-top: 20px; }
+  .group h3 { margin: 0 0 6px; font-size: 17px; color: var(--muted); font-weight: 600; }
+  .note { margin-top: 26px; color: var(--muted); font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14.5px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/ladybird-site/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/ladybird-site/">Ladybird</a><a href="/ladybird-site/">Русский</a><a href="/">TenLux</a></nav>
+</div></header>
+<div class="wrap">
+<div class="hero">
+  <h1>What works in Ladybird</h1>
+  <p class="lead">An automated check: 83 websites are opened in the browser on a real device, and a page counts as working when it renders. Updated 2026-12-08. 64 work, 1 show a bot check, 18 failed to load.</p>
+  <div class="stats">
+    <div class="stat"><b>83</b><span>sites checked</span></div>
+    <div class="stat"><b class="s-ok">64</b><span>Works</span></div>
+    <div class="stat"><b class="s-blocked">1</b><span>Bot check</span></div>
+    <div class="stat"><b class="s-error">18</b><span>Failed</span></div>
+    <div class="stat"><b>2026-12-08</b><span>last check</span></div>
+  </div>
+</div>
+<section>
+<h2>How this is measured</h2>
+<p class="sub">Each URL is opened in a Ladybird build on a Motorola moto g(60)s (Android 12); after the load we take a screenshot and check whether the page rendered — an empty page yields one to six colors, a live page dozens. OCR on the screenshot separates a real page from a captcha/bot check and from a load error. A page that misses the first attempt gets one retry.</p>
+<div class="group"><h3>Поиск и справка — 7/8</h3>
+<table>
+<tr><th>Site</th><th>Result</th></tr>
+<tr><td><a href="https://www.bing.com/search?q=android">Bing</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://duckduckgo.com/?q=android">DuckDuckGo</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.google.com/search?q=android">Google</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://developer.mozilla.org/en-US/">MDN</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://stackoverflow.com/questions">Stack Overflow</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/Android_(operating_system)">Wikipedia (EN)</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://ru.wikipedia.org/wiki/Android">Wikipedia (RU)</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://yandex.ru/search/?text=android">Yandex</a></td><td class="status s-blocked">Bot check</td></tr>
+</table></div>
+<div class="group"><h3>Новости и медиа — 11/16</h3>
+<table>
+<tr><th>Site</th><th>Result</th></tr>
+<tr><td><a href="https://edition.cnn.com/">CNN</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://dtf.ru/">DTF</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://habr.com/ru/feed/">Habr</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://news.ycombinator.com">Hacker News</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.kommersant.ru/">Kommersant</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://lenta.ru/">Lenta.ru</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.rbc.ru/">RBC</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://ria.ru/">RIA</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.theguardian.com/international">The Guardian</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.theverge.com/">The Verge</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.vedomosti.ru/">Vedomosti</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://arstechnica.com/">Ars Technica</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://www.bbc.com/news">BBC</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://www.reuters.com/">Reuters</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://tass.ru/">TASS</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://vc.ru/">VC.ru</a></td><td class="status s-empty">Empty</td></tr>
+</table></div>
+<div class="group"><h3>Соцсети и общение — 5/8</h3>
+<table>
+<tr><th>Site</th><th>Result</th></tr>
+<tr><td><a href="https://www.facebook.com/">Facebook</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://mastodon.social/explore">Mastodon</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://ok.ru/">OK.ru</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.reddit.com/">Reddit</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://vk.com/feed">VK</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://bsky.app/">Bluesky</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://web.telegram.org/k/">Telegram Web</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://x.com/">X (Twitter)</a></td><td class="status s-empty">Empty</td></tr>
+</table></div>
+<div class="group"><h3>Разработка — 9/12</h3>
+<table>
+<tr><th>Site</th><th>Result</th></tr>
+<tr><td><a href="https://crates.io/">crates.io</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://hub.docker.com/">Docker Hub</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://github.com/">GitHub</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://gitlab.com/explore">GitLab</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://huggingface.co/">Hugging Face</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.npmjs.com/">npm</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://pypi.org/">PyPI</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://stackexchange.com/">Stack Exchange</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.w3schools.com/">W3Schools</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://dev.to/">dev.to</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://ladybird.org/">Ladybird</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://medium.com/">Medium</a></td><td class="status s-empty">Empty</td></tr>
+</table></div>
+<div class="group"><h3>Покупки и сервисы — 15/15</h3>
+<table>
+<tr><th>Site</th><th>Result</th></tr>
+<tr><td><a href="https://2gis.ru/">2GIS</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://aliexpress.ru/">AliExpress</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.amazon.com/">Amazon</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.avito.ru/">Avito</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.ebay.com/">eBay</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://mail.google.com/">Gmail</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.google.com/maps">Google Maps</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.gosuslugi.ru/">Gosuslugi</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://mail.ru/">Mail.ru</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.ozon.ru/">Ozon</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.wildberries.ru/">Wildberries</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://mail.yandex.ru/">Yandex Mail</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://yandex.ru/maps/">Yandex Maps</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://market.yandex.ru/">Yandex Market</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://yandex.ru/pogoda/">Yandex Weather</a></td><td class="status s-ok">Works</td></tr>
+</table></div>
+<div class="group"><h3>Видео и музыка — 8/10</h3>
+<table>
+<tr><th>Site</th><th>Result</th></tr>
+<tr><td><a href="https://www.ivi.ru/">IVI</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.kinopoisk.ru/">Kinopoisk</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://rutube.ru/">Rutube</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.twitch.tv/">Twitch</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://vimeo.com/">Vimeo</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://vkvideo.ru/">VK Video</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://music.yandex.ru/">Yandex Music</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.youtube.com/">YouTube</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://soundcloud.com/">SoundCloud</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://open.spotify.com/">Spotify</a></td><td class="status s-empty">Empty</td></tr>
+</table></div>
+<div class="group"><h3>Документы и продуктивность — 9/14</h3>
+<table>
+<tr><th>Site</th><th>Result</th></tr>
+<tr><td><a href="https://archive.org/">archive.org</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.dropbox.com/">Dropbox</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.figma.com/">Figma</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://docs.google.com/document/">Google Docs</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://drive.google.com/">Google Drive</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://miro.com/">Miro</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://store.steampowered.com/">Steam</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://trello.com/">Trello</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://de.wikipedia.org/">Wikipedia (DE)</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.sberbank.ru/">Sberbank</a></td><td class="status s-error">Failed</td></tr>
+<tr><td><a href="https://tenlux.tech/">TenLux</a></td><td class="status s-error">Failed</td></tr>
+<tr><td><a href="https://www.tbank.ru/">Tinkoff</a></td><td class="status s-error">Failed</td></tr>
+<tr><td><a href="https://www.notion.so/">Notion</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://ozonbank.ru/">Ozon Bank</a></td><td class="status s-empty">Empty</td></tr>
+</table></div>
+<p class="note">The list is collected automatically and refreshed manually. If a site does not work, send the URL via Settings → Diagnostics in the app or message the TenLux community on VK.</p>
+</section>
+<footer><div class="wrap"><a href="/ladybird-site/">← Back to the Ladybird page</a></div></footer>
+</div>
+</body>
+</html>
