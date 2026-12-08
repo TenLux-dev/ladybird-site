@@ -1,7 +1,7 @@
 {
-  "version": "0.1.2",
-  "versionCode": 3,
-  "url": "https://github.com/TenLux-dev/ladybird-site/releases/download/v0.1.2/ladybird-0.1.2-arm64.apk",
-  "sha256": "f16664c769f339f10f9e01a1160a4c93f385f4f93402b3e9e6f8a645db4768b1",
-  "notes": "Исправлена блокировка рекламы (списки теперь на месте) и шторка «страница не отвечает»."
+  "version": "0.1.3",
+  "versionCode": 4,
+  "url": "https://github.com/TenLux-dev/ladybird-site/releases/download/v0.1.3/ladybird-0.1.3-arm64.apk",
+  "sha256": "c43bb7999966c19a9cab77f3151f8fd2c595dcc43a0ee4be03e85f6d12f6527f",
+  "notes": "Экран «Загрузки» (открыть/поделиться/удалить) и управление списками блокировки рекламы с ручным обновлением."
 }
