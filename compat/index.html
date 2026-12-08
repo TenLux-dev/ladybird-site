@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website compatibility — Ladybird for Android</title>
-<meta name="description" content="Which websites work in Ladybird for Android: an automated check of 83 sites, 66 rendered. Updated 2026-12-08.">
+<meta name="description" content="Which websites work in Ladybird for Android: an automated check of 85 sites, 77 rendered. Updated 2026-12-08.">
 <link rel="canonical" href="https://tenlux.tech/ladybird/compat/en/">
 <link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/compat/">
 <link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/compat/en/">
@@ -53,24 +53,25 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/ladybird-site/"><span class="logo">🦅</span> Ladybird for Android</a>
-  <nav class="links"><a href="/ladybird-site/">Ladybird</a><a href="/ladybird-site/">Русский</a><a href="/">TenLux</a></nav>
+  <a class="brand" href="/ladybird/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/ladybird/">Ladybird</a><a href="/ladybird/compat/">Русский</a><a href="/">TenLux</a></nav>
 </div></header>
 <div class="wrap">
 <div class="hero">
   <h1>What works in Ladybird</h1>
-  <p class="lead">An automated check: 83 websites are opened in the browser on a real device, and a page counts as working when it renders. Updated 2026-12-08. 66 work, 1 show a bot check, 16 failed to load.</p>
+  <p class="lead">An automated check: 85 websites are opened in the browser on a real device, and a page counts as working when it renders. Updated 2026-12-08. 77 work, 1 show a bot check, 7 failed to load.</p>
   <div class="stats">
-    <div class="stat"><b>83</b><span>sites checked</span></div>
-    <div class="stat"><b class="s-ok">66</b><span>Works</span></div>
+    <div class="stat"><b>85</b><span>sites checked</span></div>
+    <div class="stat"><b class="s-ok">77</b><span>Works</span></div>
     <div class="stat"><b class="s-blocked">1</b><span>Bot check</span></div>
-    <div class="stat"><b class="s-error">16</b><span>Failed</span></div>
+    <div class="stat"><b class="s-error">7</b><span>Failed</span></div>
     <div class="stat"><b>2026-12-08</b><span>last check</span></div>
   </div>
 </div>
 <section>
 <h2>How this is measured</h2>
 <p class="sub">Each URL is opened in a Ladybird build on a Motorola moto g(60)s (Android 12); after the load we take a screenshot and check whether the page rendered — an empty page yields one to six colors, a live page dozens. OCR on the screenshot separates a real page from a captcha/bot check and from a load error. A page that misses the first attempt gets one retry.</p>
+<p class="sub">Сайты, заблокированные провайдером, проверены через собственный VPN (Zarya/Tor).</p>
 <div class="group"><h3>Поиск и справка — 7/8</h3>
 <table>
 <tr><th>Site</th><th>Result</th></tr>
@@ -83,9 +84,11 @@
 <tr><td><a href="https://ru.wikipedia.org/wiki/Android">Wikipedia (RU)</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://yandex.ru/search/?text=android">Yandex</a></td><td class="status s-blocked">Bot check</td></tr>
 </table></div>
-<div class="group"><h3>Новости и медиа — 12/16</h3>
+<div class="group"><h3>Новости и медиа — 16/16</h3>
 <table>
 <tr><th>Site</th><th>Result</th></tr>
+<tr><td><a href="https://arstechnica.com/">Ars Technica</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.bbc.com/news">BBC</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://edition.cnn.com/">CNN</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://dtf.ru/">DTF</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://habr.com/ru/feed/">Habr</a></td><td class="status s-ok">Works</td></tr>
@@ -93,29 +96,29 @@
 <tr><td><a href="https://www.kommersant.ru/">Kommersant</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://lenta.ru/">Lenta.ru</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://www.rbc.ru/">RBC</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.reuters.com/">Reuters</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://ria.ru/">RIA</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://tass.ru/">TASS</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://www.theguardian.com/international">The Guardian</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://www.theverge.com/">The Verge</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://vc.ru/">VC.ru</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://www.vedomosti.ru/">Vedomosti</a></td><td class="status s-ok">Works</td></tr>
-<tr><td><a href="https://arstechnica.com/">Ars Technica</a></td><td class="status s-empty">Empty</td></tr>
-<tr><td><a href="https://www.bbc.com/news">BBC</a></td><td class="status s-empty">Empty</td></tr>
-<tr><td><a href="https://www.reuters.com/">Reuters</a></td><td class="status s-empty">Empty</td></tr>
-<tr><td><a href="https://tass.ru/">TASS</a></td><td class="status s-empty">Empty</td></tr>
 </table></div>
-<div class="group"><h3>Соцсети и общение — 5/8</h3>
+<div class="group"><h3>Соцсети и общение — 7/10</h3>
 <table>
 <tr><th>Site</th><th>Result</th></tr>
 <tr><td><a href="https://www.facebook.com/">Facebook</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://mastodon.social/explore">Mastodon</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://ok.ru/">OK.ru</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://www.reddit.com/">Reddit</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://web.telegram.org/k/">Telegram Web</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://vk.com/feed">VK</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://x.com/">X (Twitter)</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://bsky.app/">Bluesky</a></td><td class="status s-empty">Empty</td></tr>
-<tr><td><a href="https://web.telegram.org/k/">Telegram Web</a></td><td class="status s-empty">Empty</td></tr>
-<tr><td><a href="https://x.com/">X (Twitter)</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://www.facebook.com/">Facebook</a></td><td class="status s-empty">Empty</td></tr>
+<tr><td><a href="https://www.instagram.com/">Instagram</a></td><td class="status s-empty">Empty</td></tr>
 </table></div>
-<div class="group"><h3>Разработка — 9/12</h3>
+<div class="group"><h3>Разработка — 11/12</h3>
 <table>
 <tr><th>Site</th><th>Result</th></tr>
 <tr><td><a href="https://crates.io/">crates.io</a></td><td class="status s-ok">Works</td></tr>
@@ -123,13 +126,13 @@
 <tr><td><a href="https://github.com/">GitHub</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://gitlab.com/explore">GitLab</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://huggingface.co/">Hugging Face</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://ladybird.org/">Ladybird</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://medium.com/">Medium</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://www.npmjs.com/">npm</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://pypi.org/">PyPI</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://stackexchange.com/">Stack Exchange</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://www.w3schools.com/">W3Schools</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://dev.to/">dev.to</a></td><td class="status s-empty">Empty</td></tr>
-<tr><td><a href="https://ladybird.org/">Ladybird</a></td><td class="status s-empty">Empty</td></tr>
-<tr><td><a href="https://medium.com/">Medium</a></td><td class="status s-empty">Empty</td></tr>
 </table></div>
 <div class="group"><h3>Покупки и сервисы — 15/15</h3>
 <table>
@@ -164,7 +167,7 @@
 <tr><td><a href="https://www.youtube.com/">YouTube</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://open.spotify.com/">Spotify</a></td><td class="status s-empty">Empty</td></tr>
 </table></div>
-<div class="group"><h3>Документы и продуктивность — 9/14</h3>
+<div class="group"><h3>Документы и продуктивность — 12/14</h3>
 <table>
 <tr><th>Site</th><th>Result</th></tr>
 <tr><td><a href="https://archive.org/">archive.org</a></td><td class="status s-ok">Works</td></tr>
@@ -173,18 +176,18 @@
 <tr><td><a href="https://docs.google.com/document/">Google Docs</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://drive.google.com/">Google Drive</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://miro.com/">Miro</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://www.notion.so/">Notion</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://ozonbank.ru/">Ozon Bank</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://store.steampowered.com/">Steam</a></td><td class="status s-ok">Works</td></tr>
+<tr><td><a href="https://tenlux.tech/">TenLux</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://trello.com/">Trello</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://de.wikipedia.org/">Wikipedia (DE)</a></td><td class="status s-ok">Works</td></tr>
 <tr><td><a href="https://www.sberbank.ru/">Sberbank</a></td><td class="status s-error">Failed</td></tr>
-<tr><td><a href="https://tenlux.tech/">TenLux</a></td><td class="status s-error">Failed</td></tr>
 <tr><td><a href="https://www.tbank.ru/">Tinkoff</a></td><td class="status s-error">Failed</td></tr>
-<tr><td><a href="https://www.notion.so/">Notion</a></td><td class="status s-empty">Empty</td></tr>
-<tr><td><a href="https://ozonbank.ru/">Ozon Bank</a></td><td class="status s-empty">Empty</td></tr>
 </table></div>
 <p class="note">The list is collected automatically and refreshed manually. If a site does not work, send the URL via Settings → Diagnostics in the app or message the TenLux community on VK.</p>
 </section>
-<footer><div class="wrap"><a href="/ladybird-site/">← Back to the Ladybird page</a></div></footer>
+<footer><div class="wrap"><a href="/ladybird/">← Back to the Ladybird page</a></div></footer>
 </div>
 </body>
 </html>
