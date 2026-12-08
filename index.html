@@ -49,7 +49,7 @@
   section { padding: 56px 0; border-top: 1px solid var(--line); }
   h2 { margin: 0 0 8px; font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -0.02em; font-weight: 690; }
   .sub { color: var(--muted); margin: 0 0 26px; max-width: 760px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
   .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 650; }
   .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
@@ -100,6 +100,7 @@
 </div>
 
 <section id="new">
+  <div class="wrap">
   <h2>What's new in 0.1.1</h2>
   <p class="sub">An update on top of 0.1.0, shaped by the first week of feedback.</p>
   <div class="grid">
@@ -109,6 +110,7 @@
     <div class="card"><h3>Ad blocking</h3><p>Built-in content blocker (EasyList) with a toggle in the Privacy section.</p></div>
     <div class="card"><h3>Diagnostics</h3><p>A screen with the last crash reports and build info, ready to share.</p></div>
     <div class="card"><h3>Smoother and sturdier</h3><p>Frames are copied in a single pass: janky frames dropped from 7.3% to about 2%. A stuck tab offers a reload.</p></div>
+  </div>
   </div>
 </section>
 
