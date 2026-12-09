@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Репозиторий TenLux для F-Droid</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#0B0B0B; --card:#141414; --text:#EDEDED; --muted:#A0A0A0; --accent:#3F88E4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:32px; margin:0 0 8px; letter-spacing:-.02em; }
+  .lead { color:var(--muted); margin:0 0 28px; }
+  .card { background:var(--card); border:1px solid #232323; border-radius:14px; padding:20px 22px; margin:0 0 18px; }
+  h2 { font-size:19px; margin:0 0 10px; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:14px; }
+  .url { display:block; background:#0f1720; border:1px solid #1d2a38; border-radius:10px; padding:12px 14px; margin:10px 0; color:var(--accent); text-decoration:none; word-break:break-all; }
+  .fp { display:block; background:#0f1720; border:1px solid #1d2a38; border-radius:10px; padding:12px 14px; margin:10px 0; color:#cfe3ff; word-break:break-all; font-size:12.5px; line-height:1.5; }
+  ol { padding-left:22px; margin:8px 0 0; }
+  li { margin:6px 0; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); font-size:14px; }
+  .pill { display:inline-block; font-size:12px; color:#9ecbff; border:1px solid #1d3a5c; background:#0e1a28; border-radius:999px; padding:3px 10px; margin-bottom:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">Собственный репозиторий · без чужих каталогов</span>
+  <h1>Репозиторий TenLux для F-Droid</h1>
+  <p class="lead">Здесь лежат APK наших приложений для F-Droid-клиентов. Обновления приходят прямо от нас, без посредников и без встроенного самообновления.</p>
+
+  <div class="card">
+    <h2>Добавить репозиторий</h2>
+    <p>Адрес:</p>
+    <a class="url" href="https://tenlux.tech/ladybird/fdroid/repo">https://tenlux.tech/ladybird/fdroid/repo</a>
+    <p style="margin:14px 0 6px">Отпечаток ключа подписи (SHA-256):</p>
+    <span class="fp">C724F13DCA20FDB103BBBD550E1996BAD8BC95AD517C5F3BCEFB160D62FED08F</span>
+    <p class="muted">Сверьте отпечаток в клиенте после добавления: он должен совпадать посимвольно. Если не совпадает — репозиторий подменён, не доверяйте ему.</p>
+  </div>
+
+  <div class="card">
+    <h2>Как добавить</h2>
+    <ol>
+      <li>Откройте F-Droid (или Droid-ify / Neo Store) → «Настройки» → «Репозитории» → «Добавить репозиторий».</li>
+      <li>Вставьте адрес выше и нажмите «Добавить».</li>
+      <li>Дождитесь обновления индекса, найдите в поиске «Ladybird» и установите.</li>
+      <li>Обновления будут приходить через клиент — в этой сборке встроенного апдейтера нет.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Что в репозитории</h2>
+    <p><strong>Ladybird for Android</strong> — порт независимого движка Ladybird на Android (arm64, Android 11+).
+    Сборка специально без собственного апдейтера: обновления приходят из этого репозитория.
+    Описание, скриншоты и матрица совместимости — на <a href="/ladybird/">странице проекта</a>.</p>
+    <p class="muted">APK подписан нашим релизным ключом; индекс репозитория подписан отдельным ключом репозитория.</p>
+  </div>
+
+  <p class="muted">Репозиторий — это просто каталог с <code>index.xml</code> и APK. Если хочется проверить руками:
+  <a href="/ladybird/fdroid/repo/index.xml">index.xml</a>, <a href="/ladybird/fdroid/repo/index-v1.jar">index-v1.jar</a>.</p>
+</div>
+</body>
+</html>
