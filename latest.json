@@ -1,7 +1,7 @@
 {
-  "version": "0.1.6",
-  "versionCode": 7,
-  "url": "https://tenlux.tech/ladybird/download/ladybird-0.1.6-arm64.apk",
-  "sha256": "b3b9f0fb69f1a1c6f2e9a992e0b97fca366ca90e3ed553e193ce8fa999a27771",
-  "notes": "Холостой CPU: приложение больше не греет телефон в простое (было 90-100% в сервисах)."
+  "version": "0.1.7",
+  "versionCode": 8,
+  "url": "https://github.com/TenLux-dev/ladybird-site/releases/download/v0.1.7/ladybird-0.1.7-arm64.apk",
+  "sha256": "638b1d7cfa2bace21811115e5ee9f43122795132c52a6d0acffe0c8a013b035d",
+  "notes": "GPU-композитор по умолчанию: кадр идёт с видеокарты прямо в окно, CPU свободнее. Ladybird можно выбрать браузером по умолчанию. Отчёт о падении показывается один раз."
 }
