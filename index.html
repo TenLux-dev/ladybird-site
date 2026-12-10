@@ -140,9 +140,9 @@
   "alternateName": "Ladybird for Android",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "Android 11+",
-  "softwareVersion": "0.1.7",
+  "softwareVersion": "0.1.8",
   "url": "https://tenlux.tech/ladybird/",
-  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.1.7-arm64.apk",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.1.8-arm64.apk",
   "inLanguage": "ru",
   "isAccessibleForFree": true,
   "publisher": {
@@ -169,7 +169,7 @@
 </header>
 
 <div class="hero wrap">
-  <span class="eyebrow">● Сборка TenLux · 0.1.7 · arm64</span>
+  <span class="eyebrow">● Сборка TenLux · 0.1.8 · arm64</span>
   <h1>Ladybird для Android — независимый движок<br><span class="accent">на вашем телефоне</span></h1>
   <p class="lead">
     Не Chromium и не WebKit: собственный движок LibWeb. Вкладки, история, попапы, скачивания,
@@ -187,13 +187,17 @@
 
 <section id="new">
   <div class="wrap">
-  <h2>Что нового в 0.1.7</h2>
-  <p class="sub">Крупное обновление движка: страница теперь собирается на видеокарте, а Ladybird можно выбрать браузером по умолчанию.</p>
+  <h2>Что нового в 0.1.8</h2>
+  <p class="sub">Скролл переехал в движок: композитор теперь сам прокручивает страницу и сам запускает инерцию. Плюс карты ездят пальцем и починен Back на новых Android.</p>
   <div class="grid">
-    <div class="card"><h3>GPU-композитор</h3><p>Кадр рисуется на видеокарте и уходит прямо в окно, без копирования через память процессора. Скролл держит больше кадров, CPU свободен для других приложений, в простое — по-прежнему 0 %. На устройствах без Vulkan автоматически остаётся старый CPU-режим. 0.1.7 gpu</p></div>
-    <div class="card"><h3>Браузер по умолчанию</h3><p>Приложение зарегистрировано в системной роли браузера и в поиске: ссылки из других приложений и системный поиск могут открываться здесь.</p></div>
-    <div class="card"><h3>Падение — один раз</h3><p>Раньше система помнила старые падения, и приложение показывало их при каждом запуске. Теперь в диагностике и логах только новые.</p></div>
-    <div class="card"><h3>Откат GPU без переустановки</h3><p>Если на конкретном устройстве GPU-путь поведёт себя странно: создать файл gpu-compositor-off.flag в папке приложения — и браузер вернётся на CPU.</p></div>
+    <div class="card"><h3>Скролл и инерция от движка</h3><p>Композитор прокручивает страницу асинхронно и сам запускает флинг, когда палец отпущен. Прокрутка идёт 1:1 за пальцем, а инерция — движковая, а не эмуляция в UI. 0.1.8 scroll</p></div>
+    <div class="card"><h3>Карты ездят пальцем</h3><p>Страницы, которые забирают жест себе (карты, ползунки, карусели), получают весь touch-поток: openstreetmap панорамируется, а не зумится и не скроллит страницу под собой. 0.1.8 maps</p></div>
+    <div class="card"><h3>Свайп не открывает ссылки</h3><p>Если свайп начался на ссылке, она больше не открывается: как только жест становится прокруткой, touch-контакт отменяется. 0.1.8 links</p></div>
+    <div class="card"><h3>Back по истории на Android 13+</h3><p>Раньше система закрывала браузер на каждом Back: приложение использовало устаревший обработчик. Теперь Back ходит по истории страницы. 0.1.8 back</p></div>
+    <div class="card"><h3>Никаких белых экранов после инерции</h3><p>На тяжёлых сайтах композитор обгонял перерисовку и появлялись белые полосы. После окончания флинга видимая область перерисовывается. 0.1.8 repaint</p></div>
+    <div class="card"><h3>CPU-режим больше не чёрный</h3><p>Если GPU-композитор выключен флагом, приложение корректно откатывается на CPU-отрисовку, а не показывает чёрное окно. 0.1.8 cpu</p></div>
+    <div class="card"><h3>GPU-композитор</h3><p>Кадр рисуется на видеокарте и уходит прямо в окно, без копирования через память процессора. В простое — 0 %. 0.1.7 gpu</p></div>
+    <div class="card"><h3>Браузер по умолчанию</h3><p>Приложение зарегистрировано в системной роли браузера и в поиске: ссылки из других приложений открываются здесь. 0.1.7 default</p></div>
     <div class="card"><h3>Не греет в простое</h3><p>Каждый кадр движка вызывал полный пересчёт разметки — бесконечная петля «кадр → layout → кадр». Исправили: в простое сервисы больше не жгут CPU (было 90–100%). 0.1.7 idle</p></div>
     <div class="card"><h3>Стабильные вкладки</h3><p>Вторая вкладка больше не роняет процесс страницы на сайтах с localStorage — открывайте сколько нужно. 0.1.5 tabs</p></div>
     <div class="card"><h3>Обновления с индикатором</h3><p>Скачивание новой версии показывает прогресс и проверку файла — приложение больше не выглядит зависшим на 190 МБ. 0.1.4 progress</p></div>
@@ -243,15 +247,15 @@
     <div class="download">
       <div class="row">
         <div>
-          <div class="name">Ladybird 0.1.7 (arm64)</div>
+          <div class="name">Ladybird 0.1.8 (arm64)</div>
           <div class="specs">Android 11+ · APK · 189 МБ · подпись TenLux</div>
         </div>
-        <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.1.7/ladybird-0.1.7-arm64.apk" download>Скачать APK</a>
+        <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.1.7/ladybird-0.1.8-arm64.apk" download>Скачать APK</a>
       </div>
       <div>
         <div class="specs">Контрольная сумма SHA-256:</div>
-        <p style="margin:8px 0 0"><code>638b1d7cfa2bace21811115e5ee9f43122795132c52a6d0acffe0c8a013b035d</code></p>
-      <div><div class="specs">Зеркало на сайте:</div><p style="margin:8px 0 0"><a href="https://tenlux.tech/ladybird/download/ladybird-0.1.7-arm64.apk" download>ladybird-0.1.7-arm64.apk</a> — если GitHub грузится медленно</p></div>
+        <p style="margin:8px 0 0"><code>d8d3eaea94aff5436c3f802bb80114b6213ff94dca35cdb6881b42ca5ce9b574</code></p>
+      <div><div class="specs">Зеркало на сайте:</div><p style="margin:8px 0 0"><a href="https://tenlux.tech/ladybird/download/ladybird-0.1.8-arm64.apk" download>ladybird-0.1.8-arm64.apk</a> — если GitHub грузится медленно</p></div>
       </div>
       <div>
         <div class="specs">Установка</div>
