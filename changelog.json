@@ -1,0 +1,18 @@
+{
+  "25": {
+    "ru": [
+      "Кнопка «Домой» 🏠 на нижней панели рядом с «Обновить» — возвращает текущую вкладку на стартовую.",
+      "Права сайтов: Настройки → «Права сайтов» — список сайтов с поиском, 4 разрешения (камера, геолокация, микрофон, уведомления) с выбором Ask/Allow/Block, гранулярный отзыв (больше не сбрасывает остальные права сайта), «Сбросить всё»; Allow сначала спрашивает системное разрешение Android.",
+      "Secure DNS (DNS-over-TLS): Настройки → Приватность → «Secure DNS» — Выкл / Cloudflare 1.1.1.1 / Google dns.google / Quad9 9.9.9.9 / Свой сервер. Kill-switch включён по умолчанию (нет отката на системный DNS), опционально «Fallback на системный DNS». При недоступном сервере показывается экран «Secure DNS недоступен» с кнопками «Повторить», «Разрешить системный DNS», «Настройки Secure DNS».",
+      "Сессии и выгрузка вкладок: атомарное сохранение URL/заголовков/активной вкладки/порядка (приватные не пишутся), ленивое восстановление; выгрузка неактивных вкладок по памяти или таймеру (Выкл / 30 мин / 2 ч / 24 ч) с защитой активной вкладки и аудио; без ложной плашки «СТРАНИЦА УПАЛА».",
+      "Загрузки: Настройки → Загрузки → «Потоки на загрузку» (1 / 2 / 4 / Авто) применяются к движку без перезапуска; в «Загрузках» — прогресс %, скорость, число потоков, кнопки «Пауза» / «Продолжить» / «Отмена» / «Убрать»; Paused-загрузки восстанавливаются после рестарта."
+    ],
+    "en": [
+      "Home button on the bottom bar next to Reload — returns the current tab to the start page.",
+      "Site permissions: Settings → Site permissions — list of sites with search, four permissions (camera, geolocation, microphone, notifications) with Ask/Allow/Block, granular revoke (no longer resets other permissions of the site), Reset all; Allow asks for the Android runtime permission first.",
+      "Secure DNS (DNS-over-TLS): Settings → Privacy → Secure DNS — Off / Cloudflare 1.1.1.1 / Google dns.google / Quad9 9.9.9.9 / Custom server. Kill-switch is on by default (no fallback to system DNS), optional fallback to system DNS. When the server is unreachable, a Secure DNS unavailable screen is shown with Retry / Allow system DNS / Secure DNS settings.",
+      "Sessions and tab discarding: atomic save of URLs, titles, active tab and order (private tabs excluded), lazy restore; inactive tabs are discarded on memory pressure or by timer (Off / 30 min / 2 h / 24 h) with active tab and audio protected; no false Page crashed sheet.",
+      "Downloads: Settings → Downloads → Download threads (1 / 2 / 4 / Auto) are applied to the engine without restart; the Downloads screen shows progress %, speed, connection count and Pause / Continue / Cancel / Dismiss buttons; paused downloads are restored after restart."
+    ]
+  }
+}

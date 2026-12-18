@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird for Android 0.3.1 — site permissions, Secure DNS, tabs and downloads</title>
+<meta name="description" content="Ladybird for Android 0.3.1 release of 18 December 2026: Home button, site permissions, Secure DNS (DoT) with kill-switch, sessions with tab discarding and downloads with pause/resume. APK 235,400,082 bytes (224.5 MiB).">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.1/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.1/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.1/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.1/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird for Android 0.3.1 — site permissions, Secure DNS, tabs and downloads">
+<meta property="og:description" content="Ladybird for Android 0.3.1 release of 18 December 2026: Home button, site permissions, Secure DNS (DoT) with kill-switch, tab discarding and downloads with pause. APK 224.5 MiB.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.1/en/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird for Android 0.3.1",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.1",
+  "datePublished": "2026-12-18",
+  "url": "https://tenlux.tech/ladybird/release-0.3.1/en/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.1-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.1/en/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/" },
+  "description": "What changed in Ladybird for Android 0.3.1: site permissions, Secure DNS, sessions with tab discarding and downloads with pause and resume."
+}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/en/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/en/">Ladybird</a><a href="/">Русский</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Release · 18 December 2026 · TenLux</div>
+  <h1>Ladybird for Android 0.3.1<br>site permissions, Secure DNS, tabs and downloads</h1>
+  <p class="lead">Home button 🏠, site permissions with granular revoke, Secure DNS (DoT) with a kill-switch, reliable sessions with tab discarding and downloads with pause and resume.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-arm64.apk">Download APK (224.5 MiB, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.1">GitHub release v0.3.1</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/public-notes-ru.md">Full notes (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-izzy-arm64.apk">izzy build (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.1</b><span>version</span></div>
+    <div class="stat"><b>25</b><span>versionCode</span></div>
+    <div class="stat"><b>224.5 MiB</b><span>APK · 235,400,082 bytes · arm64 · Android 11+</span></div>
+    <div class="stat"><b>6576b562bf4a…</b><span>sha256</span></div>
+  </div>
+</div>
+<section>
+<h2>What's new</h2>
+<ul class="clean">
+  <li><strong>🏠 Home button.</strong> A new Home button on the bottom bar next to Reload takes the current tab back to the start page.</li>
+  <li><strong>Site permissions.</strong> Settings → Site permissions: a list of sites with saved decisions, search, and four permissions per site — camera, geolocation, microphone, notifications — with <strong>Ask / Allow / Block</strong>. Revoking a single permission no longer resets the other permissions of that site; "Reset all" clears every decision. Choosing Allow asks for the Android runtime permission first. The permission prompt card is now closed properly when the page cancels the request.</li>
+  <li><strong>Secure DNS (DNS-over-TLS).</strong> Settings → Privacy → Secure DNS: Off / Cloudflare 1.1.1.1 / Google dns.google / Quad9 9.9.9.9 / Custom server (<code>host:port</code>, default port 853). Applies after a restart, with a Restart now button. <strong>Kill-switch is ON by default:</strong> if the secure DNS server is unreachable, the browser does not fall back to the system DNS. Optional "Fallback to system DNS if server is unreachable" toggle for captive portals and networks that block port 853. When the kill-switch is active and the main frame fails to load, a clear <strong>"Secure DNS is unavailable"</strong> screen is shown instead of a blank page: the server address, an explanation that the browser stopped loading to keep data from leaking into the system DNS, and buttons <strong>Retry</strong>, <strong>Allow system DNS</strong> (turns fallback on and restarts) and <strong>Secure DNS settings</strong>.</li>
+  <li><strong>Sessions and tab discarding.</strong> The new atomic session store saves URLs, titles, the active tab and tab order; private tabs are never written. Restore is lazy: the active tab loads first, the rest on demand. Inactive tabs can be discarded automatically on memory pressure or after a timeout (Off / 30 min / 2 h / 24 h) — the least recently used hidden tabs are freed first; the active tab, audio playback, open dialogs and permission prompts are protected. Returning to a discarded tab reloads it from its URL. Intentional discarding never shows the false "Page crashed" sheet.</li>
+  <li><strong>Downloads.</strong> Settings → Downloads → Download threads: 1 / 2 / 4 / Auto (4), applied to the engine's FileDownloader without a restart (multi-connection downloading when the server supports it). The Downloads screen shows progress %, speed, number of connections, status/error and buttons Pause, Continue, Cancel, Dismiss for active downloads; finished downloads work as before. Paused downloads are restored after a restart.</li>
+</ul>
+</section>
+<section>
+<h2>Fixes</h2>
+<ul class="clean">
+  <li>Revoking one site permission no longer revokes all permissions of that site.</li>
+  <li>The permission prompt card closes on cancel.</li>
+  <li>Camera permission strings added to Russian localization.</li>
+  <li>Missing prototype/JNI errors fixed (downloads).</li>
+</ul>
+</section>
+<section>
+<h2>Verified on Moto G60s</h2>
+<p class="sub">Signed 0.3.1:</p>
+<ul class="clean">
+  <li>120 Hz; CSS animations 114/112 FPS;</li>
+  <li>Secure DNS via Cloudflare → habr opens;</li>
+  <li>kill-switch (192.0.2.1:853) → "Secure DNS is unavailable" screen → Allow system DNS → page loads;</li>
+  <li>the session is restored after force-stop;</li>
+  <li>download threads are applied (connections=4);</li>
+  <li>no crashes.</li>
+</ul>
+</section>
+<section>
+<h2>Honest limitations</h2>
+<div class="card"><h3>Download speed limit is not implemented</h3><p>The engine has no throttle; "Auto" threads = 4.</p></div>
+<div class="card"><h3>"Continue" for a Failed download</h3><p>A failed download restarts from scratch. Real resume works for Paused downloads with range support.</p></div>
+<div class="card"><h3>DoT only, no DoH</h3><p>DNS-over-HTTPS is not included. Secure DNS applies to the engine's RequestServer; the Java side (updater, blocker) still uses the system resolver.</p></div>
+<div class="card"><h3>Page state</h3><p>Scroll position and form state are not restored after tab discard or restart; titles and URLs are.</p></div>
+<div class="card"><h3>The kill-switch screen is broader than "server unreachable"</h3><p>It also appears for other DNS failures while custom DNS is active with fallback off: NXDOMAIN, TLS errors, and so on.</p></div>
+</section>
+<section>
+<h2>Files and verification</h2>
+<ul class="clean">
+  <li><strong>Main APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-arm64.apk">ladybird-0.3.1-arm64.apk</a> · 235,400,082 bytes (224.5 MiB) · versionCode 25 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-arm64.apk">GitHub</a></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-izzy-arm64.apk">ladybird-0.3.1-izzy-arm64.apk</a> · 235,400,082 bytes (224.5 MiB) · versionCode 25 · currently byte-identical to the main APK</li>
+  <li><strong>SHA-256:</strong> <code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code></li>
+  <li>Android 11+, arm64, signed by TenLux. Verify on the phone: <code>sha256sum ladybird-0.3.1-arm64.apk</code> or in a file manager.</li>
+</ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul class="clean">
+  <li><a href="/en/">Ladybird for Android main page</a> · <a href="/compat/">Site compatibility</a> · <a href="/fdroid/">F-Droid repository</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.1">GitHub release v0.3.1</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-izzy-arm64.apk">izzy build</a></li>
+  <li>Earlier releases: <a href="https://tenlux.tech/ladybird/release-0.2.11/en/">0.2.11</a> — force dark websites, GPC, autoplay; <a href="https://tenlux.tech/ladybird/release-0.2.10/en/">0.2.10</a> — faster 2D animations; <a href="https://tenlux.tech/ladybird/release-0.2.9/en/">0.2.9</a> — seccomp on by default for WebContent.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird for Android</span><span><a href="/en/">← Back to Ladybird</a> · <a href="/release-0.3.1/">Русский</a></span></div></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird для Android 0.3.1 — права сайтов, Secure DNS, вкладки и загрузки</title>
+<meta name="description" content="Релиз Ladybird для Android 0.3.1 от 18.12.2026: кнопка «Домой», права сайтов, Secure DNS (DoT) с kill-switch, сессии с выгрузкой неактивных вкладок и загрузки с паузой и продолжением. APK 235 400 082 Б (224,5 МиБ).">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.1/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.1/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.1/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.1/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird для Android 0.3.1 — права сайтов, Secure DNS, вкладки и загрузки">
+<meta property="og:description" content="Релиз Ladybird для Android 0.3.1 от 18.12.2026: кнопка «Домой», права сайтов, Secure DNS (DoT) с kill-switch, сессии с выгрузкой вкладок и загрузки с паузой. APK 224,5 МиБ.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.1/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird для Android 0.3.1",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.1",
+  "datePublished": "2026-12-18",
+  "url": "https://tenlux.tech/ladybird/release-0.3.1/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.1-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.1/",
+  "inLanguage": "ru",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/" },
+  "description": "Какие изменения в Ladybird для Android 0.3.1: права сайтов, Secure DNS, сессии с выгрузкой вкладок и загрузки с паузой."
+}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/">Ladybird</a><a href="/en/">English</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Релиз · 18.12.2026 · TenLux</div>
+  <h1>Ladybird для Android 0.3.1<br>права сайтов, Secure DNS, вкладки и загрузки</h1>
+  <p class="lead">Кнопка «Домой» 🏠, права сайтов с гранулярным отзывом, Secure DNS (DoT) с kill-switch, надёжные сессии с выгрузкой неактивных вкладок и загрузки с паузой и продолжением.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-arm64.apk">Скачать APK (224,5 МиБ, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.1">GitHub-релиз v0.3.1</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/public-notes-ru.md">Полные заметки (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-izzy-arm64.apk">izzy-сборка (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.1</b><span>версия</span></div>
+    <div class="stat"><b>25</b><span>versionCode</span></div>
+    <div class="stat"><b>224,5 МиБ</b><span>APK · 235 400 082 Б · arm64 · Android 11+</span></div>
+    <div class="stat"><b>6576b562bf4a…</b><span>sha256</span></div>
+  </div>
+</div>
+<section>
+<h2>Что нового</h2>
+<ul class="clean">
+  <li><strong>🏠 Кнопка «Домой».</strong> На нижней панели рядом с «Обновить» — возвращает текущую вкладку на стартовую страницу.</li>
+  <li><strong>Права сайтов.</strong> Настройки → «Права сайтов»: список сайтов с сохранёнными решениями, поиск и четыре разрешения на сайт — камера, геолокация, микрофон, уведомления — с выбором <strong>Ask / Allow / Block</strong>. Отзыв одного права больше не сбрасывает остальные права этого сайта; «Сбросить всё» очищает все решения. Выбор Allow сначала спрашивает системное разрешение Android. Карточка запроса теперь корректно закрывается, когда страница отменяет запрос.</li>
+  <li><strong>Secure DNS (DNS-over-TLS).</strong> Настройки → Приватность → «Secure DNS»: Выкл / Cloudflare 1.1.1.1 / Google dns.google / Quad9 9.9.9.9 / Свой сервер (<code>host:port</code>, порт 853 по умолчанию). Применяется после перезапуска — в настройках есть кнопка перезапуска. <strong>Kill-switch включён по умолчанию:</strong> если защищённый DNS-сервер недоступен, браузер не откатывается на системный DNS. Опциональный переключатель «Fallback на системный DNS, если сервер недоступен» — для гостевых Wi-Fi с авторизацией (captive portal) и сетей, где закрыт порт 853. Когда kill-switch активен и главный фрейм не загрузился, вместо пустой страницы показывается понятный экран <strong>«Secure DNS недоступен»</strong>: адрес сервера, объяснение, что браузер остановил загрузку, чтобы данные не утекли в системный DNS, и кнопки <strong>«Повторить»</strong>, <strong>«Разрешить системный DNS»</strong> (включает fallback и перезапускает браузер) и <strong>«Настройки Secure DNS»</strong>.</li>
+  <li><strong>Сессии и выгрузка вкладок.</strong> Новое атомарное хранилище сессии: URL, заголовки, активная вкладка и порядок вкладок сохраняются; приватные вкладки никогда не записываются. Восстановление ленивое: активная вкладка загружается первой, остальные — по мере надобности. Неактивные вкладки можно выгружать автоматически при нехватке памяти или по таймеру (Выкл / 30 мин / 2 ч / 24 ч) — первыми освобождаются самые давно неиспользуемые скрытые вкладки; активная вкладка, воспроизведение звука, открытые диалоги и запросы разрешений защищены. Возврат на выгруженную вкладку перезагружает её по URL. Намеренная выгрузка никогда не показывает ложную плашку «Страница упала».</li>
+  <li><strong>Загрузки.</strong> Настройки → Загрузки → «Потоки на загрузку»: 1 / 2 / 4 / Авто (4), применяются к FileDownloader движка без перезапуска (несколько соединений, когда сервер их поддерживает). На экране «Загрузки»: прогресс %, скорость, число соединений, статус/ошибка и кнопки «Пауза», «Продолжить», «Отмена», «Убрать» для активных загрузок; завершённые работают как раньше. Приостановленные загрузки восстанавливаются после перезапуска.</li>
+</ul>
+</section>
+<section>
+<h2>Исправления</h2>
+<ul class="clean">
+  <li>Отзыв одного права сайта больше не отзывает все его разрешения.</li>
+  <li>Карточка запроса разрешения закрывается при отмене.</li>
+  <li>Строки разрешения камеры добавлены в русскую локализацию.</li>
+  <li>Исправлены ошибки отсутствующих prototype/JNI в загрузках.</li>
+</ul>
+</section>
+<section>
+<h2>Проверено на Moto G60s</h2>
+<p class="sub">Signed 0.3.1:</p>
+<ul class="clean">
+  <li>120 Гц; CSS-анимации 114/112 FPS;</li>
+  <li>Secure DNS Cloudflare → habr открывается;</li>
+  <li>kill-switch (192.0.2.1:853) → экран «Secure DNS недоступен» → «Разрешить системный DNS» → загрузка;</li>
+  <li>сессия после force-stop восстанавливается;</li>
+  <li>потоки загрузки применяются (connections=4);</li>
+  <li>крашей нет.</li>
+</ul>
+</section>
+<section>
+<h2>Честные ограничения</h2>
+<div class="card"><h3>Скорость загрузки не ограничивается</h3><p>В движке нет throttle; «Авто» означает 4 потока.</p></div>
+<div class="card"><h3>«Продолжить» для Failed-загрузки</h3><p>Неудачная загрузка перезапускается с нуля. Настоящее докачивание работает для приостановленных загрузок, если сервер поддерживает range.</p></div>
+<div class="card"><h3>Только DoT, без DoH</h3><p>DNS-over-HTTPS не входит. Secure DNS применяется к RequestServer движка; Java-сторона (апдейтер, блокировщик) по-прежнему использует системный резолвер.</p></div>
+<div class="card"><h3>Состояние страницы</h3><p>Позиция прокрутки и состояние форм не восстанавливаются после выгрузки вкладки или перезапуска; URL и заголовки — восстанавливаются.</p></div>
+<div class="card"><h3>Экран kill-switch шире, чем «сервер недоступен»</h3><p>Он появляется и при других DNS-ошибках, пока активен кастомный DNS с выключенным fallback: NXDOMAIN, ошибки TLS и т. п.</p></div>
+</section>
+<section>
+<h2>Файлы и проверка</h2>
+<ul class="clean">
+  <li><strong>Основной APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-arm64.apk">ladybird-0.3.1-arm64.apk</a> · 235 400 082 Б (224,5 МиБ) · versionCode 25 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-arm64.apk">GitHub</a></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-izzy-arm64.apk">ladybird-0.3.1-izzy-arm64.apk</a> · 235 400 082 Б (224,5 МиБ) · versionCode 25 · сейчас байт-в-байт совпадает с основным APK</li>
+  <li><strong>SHA-256:</strong> <code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code></li>
+  <li>Android 11+, arm64, подпись TenLux. Проверка на телефоне: <code>sha256sum ladybird-0.3.1-arm64.apk</code> или в файловом менеджере.</li>
+</ul>
+</section>
+<section>
+<h2>Ссылки</h2>
+<ul class="clean">
+  <li><a href="/">Главная страница Ladybird для Android</a> · <a href="/compat/">Совместимость сайтов</a> · <a href="/fdroid/">F-Droid-репозиторий</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.1">GitHub-релиз v0.3.1</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-izzy-arm64.apk">izzy-сборка</a></li>
+  <li>Предыдущие релизы: <a href="https://tenlux.tech/ladybird/release-0.2.11/">0.2.11</a> — тёмная тема для сайтов, GPC, автозапуск; <a href="https://tenlux.tech/ladybird/release-0.2.10/">0.2.10</a> — скорость 2D-анимаций; <a href="https://tenlux.tech/ladybird/release-0.2.9/">0.2.9</a> — seccomp для WebContent по умолчанию.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird для Android</span><span><a href="/">← К странице Ladybird</a> · <a href="/release-0.3.1/en/">English</a></span></div></footer>
+</div>
+</body>
+</html>

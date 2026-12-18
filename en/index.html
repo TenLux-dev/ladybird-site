@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird 0.3.1 for Android — a TenLux browser</title>
+<meta name="description" content="Unofficial Ladybird 0.3.1 engine port for Android: native LibWeb, Vulkan compositor, site permissions, Secure DNS, tab discarding and downloads with pause. 224.5 MiB (235,400,082 bytes) APK, no store needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tenlux.tech/ladybird/en/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:title" content="Ladybird 0.3.1 for Android — a TenLux browser">
+<meta property="og:description" content="Unofficial Ladybird 0.3.1 engine port for Android: native LibWeb, Vulkan compositor, site permissions, Secure DNS, tab discarding and downloads with pause. 224.5 MiB (235,400,082 bytes) APK, no store needed.">
+<meta property="og:image" content="https://tenlux.tech/ladybird/og-0.2.0-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ladybird 0.3.1 for Android — a TenLux browser">
+<meta name="twitter:description" content="Unofficial Ladybird 0.3.1 engine port for Android: native LibWeb, Vulkan compositor, site permissions, Secure DNS, tab discarding and downloads with pause. 224.5 MiB (235,400,082 bytes) APK, no store needed.">
+<meta name="twitter:image" content="https://tenlux.tech/ladybird/og-0.2.0-en.png">
+<link rel="canonical" href="https://tenlux.tech/ladybird/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root {
+    --bg: #0B0B0B; --surface: #131313; --surface-2: #1A1A1A; --line: #262626;
+    --text: #EDEDED; --muted: #A3A3A3; --accent: #3F88E4; --accent-soft: rgba(63,136,228,.12);
+    --radius: 18px; --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16.5px/1.65 -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  header.top { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; color: var(--text); }
+  .logo { width: 38px; height: 38px; border-radius: 11px; background: #0B0B0B; border: 1px solid var(--line);
+    display: grid; place-items: center; font-weight: 700; color: var(--accent); font-size: 20px; }
+  img.logo { display: block; object-fit: cover; padding: 0; }
+  nav.links { display: flex; gap: 18px; font-size: 15px; }
+  nav.links a { color: var(--muted); }
+  nav.links a:hover { color: var(--text); text-decoration: none; }
+  .hero { padding: 72px 0 40px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent);
+    border: 1px solid rgba(63,136,228,.28); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 550; }
+  h1 { margin: 22px 0 16px; font-size: clamp(34px, 5.2vw, 56px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 720; }
+  h1 .accent { color: var(--accent); }
+  .lead { max-width: 720px; font-size: clamp(17px, 2.1vw, 21px); color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 14px; padding: 14px 22px;
+    font-weight: 620; font-size: 17px; background: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; filter: brightness(1.06); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .meta { margin-top: 12px; color: var(--muted); font-size: 14px; }
+  .shot { margin: 26px 0 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .hero .shot img { max-height: 560px; object-fit: cover; object-position: top; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 8px; font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -0.02em; font-weight: 690; }
+  .sub { color: var(--muted); margin: 0 0 26px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 650; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .gal .shot { margin: 0; border-radius: 16px; }
+  .gal img { aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
+  .download { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: grid; gap: 18px; }
+  .download .row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
+  .download .name { font-size: 19px; font-weight: 650; }
+  .download .specs { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+  code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px 7px;
+    font-size: 13.5px; color: var(--text); overflow-wrap: anywhere; }
+  ul.clean { margin: 0; padding-left: 20px; color: var(--muted); }
+  ul.clean li { margin: 7px 0; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 46px; color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+  .pill { display: inline-block; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
+    padding: 3px 10px; font-size: 13px; color: var(--muted); }
+
+
+  /* Неоновый стиль из обложки: сетка и свечение во всю ширину, от левого края */
+  .hero { position: relative; overflow: visible; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background-image:
+      linear-gradient(rgba(63, 136, 228, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(63, 136, 228, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(95% 130% at 30% 0%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(95% 130% at 30% 0%, #000 30%, transparent 78%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 640px;
+    height: 640px;
+    left: calc(50% - 50vw - 160px);
+    top: -200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(63, 136, 228, 0.22), transparent 66%);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero .badge { box-shadow: 0 0 0 1px rgba(63,136,228,.35), 0 6px 24px rgba(63,136,228,.18); }
+  .btn:hover { box-shadow: 0 8px 28px rgba(63,136,228,.28); }
+  body { overflow-x: hidden; }
+
+  /* Телефон в шапке: показываем на широких экранах */
+  .hero-phone {
+    position: absolute;
+    right: 0;
+    top: 24px;
+    width: 280px;
+    height: auto;
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+    z-index: 1;
+    pointer-events: none;
+  }
+  @media (max-width: 1100px) {
+    .hero-phone { display: none; }
+  }
+
+  .hero h1, .hero .lead, .hero .actions, .hero .meta, .hero .eyebrow { max-width: 720px; }
+  .hero-phone { width: 260px; top: 48px; right: 0; }
+  @media (max-width: 1180px) { .hero-phone { width: 230px; top: 64px; } }
+
+  .hero-phone { width: 215px; top: 56px; right: 8px; }
+  @media (max-width: 1180px) { .hero-phone { width: 190px; top: 70px; } }
+
+  .hero-phone { width: 360px; height: auto; right: -24px; top: 150px; }
+  @media (max-width: 1180px) { .hero-phone { width: 300px; right: -10px; top: 170px; } }
+
+  .hero-phone { width: 380px; height: auto; right: -20px; top: 150px; }
+  .hero .lead { max-width: 660px; }
+  @media (max-width: 1180px) { .hero-phone { width: 320px; top: 165px; } }
+
+  .hero-phone { width: 280px; right: 0; top: 180px; }
+
+  .hero-phone { width: 420px; right: -30px; top: 130px; }
+  @media (max-width: 1180px) { .hero-phone { width: 330px; top: 160px; } }
+  details.relnotes { margin-top: 24px; }
+  details.relnotes h2 { margin: 26px 0 8px; font-size: 20px; letter-spacing: -0.01em; }
+  details.relnotes p { color: var(--muted); margin: 0 0 12px; }
+  details.relnotes ul.clean { margin: 0 0 14px; padding-left: 22px; }
+  details.relnotes ul.clean li { color: var(--muted); margin: 9px 0; font-size: 15.5px; line-height: 1.6; }
+  details.relnotes ul.clean li code { font-size: 13px; }
+  table.bench { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0 6px; }
+  table.bench th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.bench td { padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.bench tr:last-child td { border-bottom: none; }
+  table.bench td:first-child { color: var(--text); }
+</style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird for Android",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.1",
+  "url": "https://tenlux.tech/ladybird/en/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.1-arm64.apk",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "TenLux",
+    "url": "https://tenlux.tech/"
+  },
+  "description": "Ladybird's independent engine on Android: tabs, video and audio, emoji, private tabs, ad blocking. The page is composited on the GPU."
+}
+  </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I download and install Ladybird on Android?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fetch the 224.5 MiB (235,400,082 bytes) APK from the download page and run it. Android will ask you to allow installation from unknown sources for your file manager. Alternatively, add the TenLux F-Droid repository and let the client pull new builds for you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are the requirements, and will it run on an old phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The build needs arm64 and Android 11 or newer (targetSdk 35). Older releases refuse the package outright. On supported devices rendering works, though some sites still show layout defects because this is an alpha."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does this port differ from Chrome and Firefox?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The engine. There is no Blink, Gecko or WebKit wrapper: pages render through the native LibWeb engine of the Ladybird project. The interface is familiar: tabs, bookmarks, private browsing, in-page search and a dark theme, with an EasyList ad blocker built in. There is no account tie-in or sync."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the APK weigh 224.5 MiB?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It carries a full independent rendering engine, a Vulkan/Skia compositor and the embedded EasyList filter lists. The code does not lean on system browser libraries, so dependencies are linked statically. That bulk is the cost of running without outside components."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will Netflix and other paid streaming services work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The build ships without DRM, so protected streams refuse to play. That is not an installation fault but the honest state of an early engine. Ordinary sites, unprotected video and embedded players open normally."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the browser collect my data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "History, searches and device identifiers are not sent anywhere. The network is used for the site you open, the version check against the update server and — when Secure DNS is enabled — queries to the DNS server you chose. There is no telemetry and no advertising ID; crash reports leave the device only when you send them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I update, and what license covers the code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The app compares its version with the server and offers a new build without a store, verifying the file before swapping it in. The same works through the TenLux F-Droid repository. The code is BSD-2-Clause, so you may use, change and rebuild it freely."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is this called an alpha?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The engine has not gone through a full stabilisation cycle yet: navigation, tabs, bookmarks and private mode work, but rendering on some sites stays imperfect. That is expected for an independent engine written from scratch, and each release closes compatibility gaps."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="logo" src="data:image/png;base64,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" alt="Ladybird" width="30" height="30"> TenLux / Ladybird</a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="/">RU</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <img class="hero-phone" src="/hero-phones-owner.png" alt="Ladybird для Android" width="420" height="390" loading="eager">
+  <span class="eyebrow">● TenLux build · 0.3.1 · arm64</span>
+  <h1>Ladybird for Android — an independent engine<br><span class="accent">in your pocket</span></h1>
+  <p class="lead">
+    Not Chromium and not WebKit: our own LibWeb engine. Tabs, history, popups, downloads with pause and resume, site permissions and Secure DNS, H.264/H.265 video and audio, fullscreen playback, color emoji — in the dark Lucent interface.
+  </p>
+  <div class="actions">
+    <a class="btn" href="#download">Download APK</a>
+    <a class="btn ghost" href="#features">What works</a>
+  </div>
+  <p class="meta">Android 11+ · arm64 · 224.5 MiB · signed by TenLux · free</p>
+  <figure class="shot">
+    <img src="../screenshots/05-desktop-github.png" alt="Ladybird for Android showing GitHub in desktop site mode" loading="lazy">
+  </figure>
+</div>
+
+<section id="new">
+  <div class="wrap">
+    <h2>What's new in 0.3.1</h2>
+    <p class="sub">Site permissions, Secure DNS, reliable sessions with tab discarding, and downloads with pause. APK 235,400,082 bytes (224.5 MiB).</p>
+    <div class="grid">
+      <div class="card"><h3>🏠 Home button</h3><p>A new Home button on the bottom bar next to Reload returns the current tab to the start page.</p></div>
+      <div class="card"><h3>Site permissions</h3><p>Settings → "Site permissions": a list of sites with saved decisions, search, and four permissions per site — camera, geolocation, microphone, notifications — with Ask / Allow / Block. Revoking one permission no longer resets the other permissions of that site; "Reset all" clears every decision. Choosing Allow asks for the Android runtime permission first, and the permission prompt card closes properly when the page cancels the request.</p></div>
+      <div class="card"><h3>Secure DNS (DNS-over-TLS)</h3><p>Settings → Privacy → "Secure DNS": Off / Cloudflare 1.1.1.1 / Google dns.google / Quad9 9.9.9.9 / Custom server (<code>host:port</code>, default port 853); applies after a restart. Kill-switch is ON by default: if the secure DNS server is unreachable, the browser does not fall back to the system DNS. Optional "Fallback to system DNS if server is unreachable" for captive portals and networks that block port 853. When the kill-switch is active and the main frame fails to load, a clear "Secure DNS is unavailable" screen shows the server address and buttons: Retry, Allow system DNS (turns fallback on and restarts) and Secure DNS settings.</p></div>
+      <div class="card"><h3>Sessions and tab discarding</h3><p>The new atomic session store saves URLs, titles, the active tab and tab order; private tabs are never written. Restore is lazy: the active tab loads first, the rest on demand. Inactive tabs can be discarded on memory pressure or after a timeout (Off / 30 min / 2 h / 24 h) — the least recently used hidden tabs are freed first. The active tab, audio playback, open dialogs and permission prompts are protected. Returning to a discarded tab reloads it from its URL; intentional discarding never shows the false "Page crashed" sheet.</p></div>
+      <div class="card"><h3>Downloads</h3><p>Settings → Downloads → "Download threads": 1 / 2 / 4 / Auto (4), applied to the engine's FileDownloader without a restart (multi-connection downloading when the server supports it). The Downloads screen shows progress %, speed, connection count, status/error and buttons Pause, Continue, Cancel and Dismiss. Paused downloads are restored after a restart.</p></div>
+    </div>
+    <p class="sub" style="margin-top:16px"><a href="/release-0.3.1/en/">Release 0.3.1 page: what changed, links, mentions →</a></p>
+    <details id="release-notes" class="relnotes">
+      <summary>Full release notes for 0.3.1 (EN)</summary>
+      <div>
+        <p>Site permissions, Secure DNS, sessions with tab discarding and faster downloads. Released 18 December 2026. APK 235,400,082 bytes (224.5 MiB).</p>
+        <h2>What's new</h2>
+        <ul class="clean">
+          <li><strong>🏠 Home button</strong> on the bottom bar next to Reload — takes the current tab back to the start page.</li>
+          <li><strong>Site permissions.</strong> Settings → Site permissions: a list of sites, search, four permissions (camera, geolocation, microphone, notifications) with Ask / Allow / Block, granular revoke and "Reset all". Choosing Allow asks for the Android runtime permission first. Revoking a single permission no longer resets the other permissions of that site; the permission prompt card closes properly when the page cancels the request.</li>
+          <li><strong>Secure DNS (DNS-over-TLS).</strong> Settings → Privacy → Secure DNS: Off / Cloudflare 1.1.1.1 / Google dns.google / Quad9 9.9.9.9 / Custom server (<code>host:port</code>, default port 853); applies after a restart. Kill-switch is ON by default — no fallback to the system DNS. Optional "Fallback to system DNS if server is unreachable" for captive portals and networks that block port 853. When the server is unreachable, a "Secure DNS is unavailable" screen shows the server address and an explanation, with Retry, Allow system DNS and Secure DNS settings buttons.</li>
+          <li><strong>Sessions and tab discarding.</strong> Atomic save of URLs, titles, the active tab and tab order; private tabs are never written. Restore is lazy: the active tab loads first, the rest on demand. Inactive tabs are discarded on memory pressure or by timer (Off / 30 min / 2 h / 24 h), least recently used first; the active tab, audio, open dialogs and permission prompts are protected. Returning to a discarded tab reloads it from its URL; intentional discarding never shows the false "Page crashed" sheet.</li>
+          <li><strong>Downloads.</strong> Settings → Downloads → Download threads: 1 / 2 / 4 / Auto (4), applied without a restart (multi-connection when the server supports it). The Downloads screen shows progress %, speed, connection count, status/error and Pause / Continue / Cancel / Dismiss buttons. Paused downloads are restored after a restart.</li>
+        </ul>
+        <h2>Verified on Moto G60s</h2>
+        <ul class="clean">
+          <li>120 Hz; CSS animations 114/112 FPS;</li>
+          <li>Secure DNS via Cloudflare → habr opens;</li>
+          <li>kill-switch (192.0.2.1:853) → "Secure DNS is unavailable" screen → Allow system DNS → page loads;</li>
+          <li>the session is restored after force-stop;</li>
+          <li>download threads are applied (connections=4);</li>
+          <li>no crashes.</li>
+        </ul>
+        <h2>Known limitations</h2>
+        <ul class="clean">
+          <li>Download speed limit is not implemented (the engine has no throttle); "Auto" threads = 4.</li>
+          <li>"Continue" for a Failed download restarts it from scratch; real resume works for Paused downloads with range support.</li>
+          <li>DNS-over-HTTPS is not included (DoT only). Secure DNS applies to the engine's RequestServer; the Java side (updater, blocker) still uses the system resolver.</li>
+          <li>Scroll position and form state are not restored after tab discard/restart; titles and URLs are.</li>
+          <li>The kill-switch screen also appears for other DNS failures while custom DNS is active with fallback off (NXDOMAIN, TLS errors), not only for an unreachable server.</li>
+        </ul>
+        <h2>Artifacts</h2>
+        <ul class="clean">
+          <li>ladybird-0.3.1-arm64.apk — 235,400,082 bytes (224.5 MiB), versionCode 25, sha256 <code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code></li>
+          <li>ladybird-0.3.1-izzy-arm64.apk — 235,400,082 bytes (224.5 MiB), versionCode 25, sha256 <code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code> (the file is identical to the main APK)</li>
+        </ul>
+        <p>Android 11+, arm64, signed by TenLux. Source: <a href="https://github.com/TenLux-dev/ladybird-android">https://github.com/TenLux-dev/ladybird-android</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.1">GitHub release v0.3.1</a></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What already works</h2>
+    <p class="sub">The port is good enough for everyday reading and video.</p>
+    <div class="grid">
+      <div class="card"><h3>Modern websites</h3><p>GitHub, Wikipedia, YouTube, Reddit, Stack Overflow, Hacker News and most others we tried render and run scripts.</p></div>
+      <div class="card"><h3>Video and audio</h3><p>YouTube plays video and audio; H.264/H.265 via hardware MediaCodec, AAC/MP3, fullscreen mode.</p></div>
+      <div class="card"><h3>Tabs and sessions</h3><p>Popups open as tabs. The session survives a restart: URLs, titles, the active tab and tab order are saved; inactive tabs are discarded and restored on return; private tabs are never saved.</p></div>
+      <div class="card"><h3>Desktop site mode</h3><p>One tap switches the user agent and viewport so sites serve their full desktop layout.</p></div>
+      <div class="card"><h3>Reading</h3><p>Find in page, drag selection, copy, context menu, pinch zoom.</p></div>
+      <div class="card"><h3>Emoji</h3><p>Color emoji from the system font, including flags and compound sequences.</p></div>
+      <div class="card"><h3>Privacy</h3><p>No accounts, no TenLux telemetry: the engine is open. Site permissions and Secure DNS stay under your control.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it looks</h2>
+    <p class="sub">Lucent dark theme: desktop site mode, a regular site, fullscreen video, and YouTube.</p>
+    <div class="gal">
+      <figure class="shot"><img src="../screenshots/02-github.png" alt="GitHub in Ladybird" loading="lazy"></figure>
+      <figure class="shot"><img src="../screenshots/03-fullscreen.png" alt="Fullscreen video in Ladybird" loading="lazy"></figure>
+      <figure class="shot"><img src="../screenshots/04-youtube.png" alt="YouTube in Ladybird" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">This is an alpha build: sideload it on a phone, the app notifies about new versions itself.</p>
+    <div class="download">
+      <div class="row">
+        <div>
+          <div class="name">Ladybird 0.3.1 (arm64)</div>
+          <div class="specs">Android 11+ · APK · 235,400,082 bytes (224.5 MiB) · signed by TenLux</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-arm64.apk" download>Download APK</a>
+          <a class="btn ghost" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-izzy-arm64.apk" download>izzy build</a>
+        </div>
+      </div>
+      <div>
+        <div class="specs">SHA-256 checksum:</div>
+        <p style="margin:8px 0 0"><code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code></p>
+        <div><div class="specs">Mirror on this site:</div><p style="margin:8px 0 0"><a href="https://tenlux.tech/ladybird/download/ladybird-0.3.1-arm64.apk" download>ladybird-0.3.1-arm64.apk</a> — if GitHub is slow</p></div>
+        <div><div class="specs">Release notes (EN):</div><p style="margin:8px 0 0"><a href="#release-notes">Full release notes for 0.3.1</a> — expand the list of changes</p></div>
+      </div>
+      <div>
+        <div class="specs">Installation</div>
+        <ul class="clean">
+          <li>Download the APK on the phone and open it.</li>
+          <li>Allow installation from this source if the system asks.</li>
+          <li>If an older build with a different key is installed, uninstall it first.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="specs">Own F-Droid repository</div>
+        <p style="margin:8px 0 0">There is a build without the built-in updater: updates come through F-Droid, Droid-ify or Neo Store.
+        Add the <a href="/fdroid/">TenLux repository</a> — the address, key fingerprint and instructions are on a separate page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bench">
+  <div class="wrap">
+    <h2>Benchmarks: 11 browsers on two phones</h2>
+    <p class="sub">Measured 2026-12-15 on a Moto G60s (Android 12, 6 GB) and a TECNO KL7 (Android 14, 8 GB). FPS is on a test page: 600 CSS-transform elements and 1500 canvas circles (the HUD counts requestAnimationFrame; screenshot after 14 s). Battery is the average current over 3 min on the animated page (TECNO, unplugged, brightness 120/255, Wi-Fi, screen on; home-screen idle — 310 mA).</p>
+    <div style="overflow-x:auto"><table class="bench"><thead><tr><th>Browser</th><th>transform<br>Moto</th><th>canvas<br>Moto</th><th>transform<br>Tecno</th><th>canvas<br>Tecno</th></tr></thead><tbody>
+<tr><td>Ladybird 0.2.2 <span style="color:var(--muted)">(measured; 0.2.6 has the same 2026.50.2 engine)</span></td><td>15,5</td><td>23,0</td><td>21,0</td><td>26,0</td></tr>
+<tr><td>Chrome</td><td>60,0</td><td>60,0</td><td>59,6</td><td>58,6</td></tr>
+<tr><td>Firefox 162</td><td>56,1</td><td>60,0</td><td>58,6</td><td>59,8</td></tr>
+<tr><td>Firefox Focus 162</td><td>56,5</td><td>19,7</td><td>57,6</td><td>46,9</td></tr>
+<tr><td>Brave 1.101</td><td>42,6</td><td>60,0</td><td>48,7</td><td>59,6</td></tr>
+<tr><td>DuckDuckGo 5.307</td><td>39,4</td><td>59,1</td><td>57,6</td><td>59,6</td></tr>
+<tr><td>Microsoft Edge 159</td><td>44,6</td><td>60,0</td><td>59,6</td><td>59,6</td></tr>
+<tr><td>Samsung Internet 31</td><td>45,3</td><td>59,0</td><td>59,6</td><td>59,6</td></tr>
+<tr><td>Opera 104</td><td>41,3</td><td>60,0</td><td>59,6</td><td>59,6</td></tr>
+<tr><td>Opera Mini 99</td><td>58,5</td><td>60,0</td><td>48,7</td><td>59,6</td></tr>
+<tr><td>Яндекс Browser 26.12</td><td>42,3</td><td>59,0</td><td>58,6</td><td>59,6</td></tr>
+<tr><td>Tor Browser 16.0</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+    <p class="sub" style="margin-top:22px"><strong>Battery, average current</strong> (TECNO KL7, 3 min on the animated page; idle — 310 mA):</p>
+    <div style="overflow-x:auto"><table class="bench"><thead><tr><th>Browser</th><th>Average current, mA</th><th>mAh in 3 min</th></tr></thead><tbody>
+<tr><td>Ladybird 0.2.2 <span style="color:var(--muted)">(measured; 0.2.6 has the same 2026.50.2 engine)</span></td><td>804,5</td><td>40,2</td></tr>
+<tr><td>Chrome</td><td>830,9</td><td>41,5</td></tr>
+<tr><td>Firefox 162</td><td>705,0</td><td>35,2</td></tr>
+<tr><td>Firefox Focus 162</td><td>736,6</td><td>36,8</td></tr>
+<tr><td>Brave 1.101</td><td>807,5</td><td>40,4</td></tr>
+<tr><td>DuckDuckGo 5.307</td><td>837,7</td><td>41,9</td></tr>
+<tr><td>Microsoft Edge 159</td><td>871,0</td><td>43,6</td></tr>
+<tr><td>Samsung Internet 31</td><td>777,4</td><td>38,9</td></tr>
+<tr><td>Opera 104</td><td>851,9</td><td>42,6</td></tr>
+<tr><td>Opera Mini 99</td><td>737,4</td><td>36,9</td></tr>
+<tr><td>Яндекс Browser 26.12</td><td>843,0</td><td>42,2</td></tr>
+</tbody></table></div>
+    <p class="sub" style="margin-top:18px;font-size:14px">One run per browser; numbers are indicative (±). Tor Browser was not measured (it does not open the local page), Opera Mini is cloud/data-saving. Note: an earlier 0.2.2 README said ~38–40 FPS for the 600 transform elements — that was a mistake (the real value is 15–21); canvas ~22 is confirmed (23–26). FPS and battery were measured on 0.2.2; 0.2.6 has the same engine (2026.50.2) and compositor. Method and raw data: <a href="https://github.com/TenLux-dev/ladybird-android/tree/main/tests/bench">tests/bench</a>.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Honest limitations</h2>
+    <p class="sub">We do not hide unfinished work: the port is in active development.</p>
+    <details><summary>Which videos do not play</summary><p>YouTube plays (video and audio). DRM (Widevine) is not supported yet, so subscription cinemas like Netflix will not work.</p></details>
+    <details><summary>Why is the APK so large</summary><p>The engine and network stack are native code; in 0.1.3 we compressed the libraries inside the APK (490 MB down to 224.5 MiB). Shared libraries and LTO are next.</p></details>
+    <details><summary>GPU acceleration</summary><p>In 0.2.0 the GPU path (Vulkan + Skia with zero-copy presentation) is on by default. If a driver loses the Vulkan context the app falls back to the CPU path automatically and keeps working; the GPU can be disabled with the gpu-compositor-off.flag.</p></details>
+    <details><summary>What works</summary><p>An automated site check on a real device — <a href="/compat/">the compatibility list</a>.</p></details>
+    <details><summary>Where is the code</summary><p>The port is a patch series on top of Ladybird (BSD-2-Clause). Sources and build steps are in the <a href="https://github.com/TenLux-dev/ladybird-android">TenLux-dev/ladybird-android</a> repository.</p></details>
+  </div>
+</section>
+
+<section id="answers">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Short answers to what people ask about Ladybird on Android most often.</p>
+    <details><summary>How do I download and install Ladybird on Android?</summary><p>Fetch the 224.5 MiB (235,400,082 bytes) APK from the download page and run it. Android will ask you to allow installation from unknown sources for your file manager. Alternatively, add the TenLux F-Droid repository and let the client pull new builds for you.</p></details>
+    <details><summary>What are the requirements, and will it run on an old phone?</summary><p>The build needs arm64 and Android 11 or newer (targetSdk 35). Older releases refuse the package outright. On supported devices rendering works, though some sites still show layout defects because this is an alpha.</p></details>
+    <details><summary>How does this port differ from Chrome and Firefox?</summary><p>The engine. There is no Blink, Gecko or WebKit wrapper: pages render through the native LibWeb engine of the Ladybird project. The interface is familiar: tabs, bookmarks, private browsing, in-page search and a dark theme, with an EasyList ad blocker built in. There is no account tie-in or sync.</p></details>
+    <details><summary>Why does the APK weigh 224.5 MiB?</summary><p>It carries a full independent rendering engine, a Vulkan/Skia compositor and the embedded EasyList filter lists. The code does not lean on system browser libraries, so dependencies are linked statically. That bulk is the cost of running without outside components.</p></details>
+    <details><summary>Will Netflix and other paid streaming services work?</summary><p>No. The build ships without DRM, so protected streams refuse to play. That is not an installation fault but the honest state of an early engine. Ordinary sites, unprotected video and embedded players open normally.</p></details>
+    <details><summary>Does the browser collect my data?</summary><p>History, searches and device identifiers are not sent anywhere. The network is used for the site you open, the version check against the update server and — when Secure DNS is enabled — queries to the DNS server you chose. There is no telemetry and no advertising ID; crash reports leave the device only when you send them.</p></details>
+    <details><summary>How do I update, and what license covers the code?</summary><p>The app compares its version with the server and offers a new build without a store, verifying the file before swapping it in. The same works through the TenLux F-Droid repository. The code is BSD-2-Clause, so you may use, change and rebuild it freely.</p></details>
+    <details><summary>Why is this called an alpha?</summary><p>The engine has not gone through a full stabilisation cycle yet: navigation, tabs, bookmarks and private mode work, but rendering on some sites stays imperfect. That is expected for an independent engine written from scratch, and each release closes compatibility gaps.</p></details>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TenLux · <a href="/">tenlux.tech</a></div>
+    <div>
+      <span class="pill">BSD-2-Clause</span>
+      <span class="pill">Made in Khabarovsk</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
