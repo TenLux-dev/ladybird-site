@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PW-138 · чек-лист проверки на Moto</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 18px; line-height: 1.5; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 21px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 18px 0 6px; }
+  .warn { border: 1px solid #d9a400; background: rgba(217,164,0,.12); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin: 0 0 14px; }
+  ol, ul { padding-left: 20px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  code { font: 12px ui-monospace, monospace; }
+  a { color: #3b6ef6; }
+  .muted { opacity: .75; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PW-138 · чек-лист на Moto</h1>
+  <p class="warn">Страницы должны открываться по <b>HTTPS</b>: мост паролей работает только для <code>https:</code> (http://127.0.0.1:8091 не подойдёт). Положите эти файлы на любой HTTPS-хост (например, в каталог тестов на tenlux.tech) и откройте этот чек-лист в Ladybird.</p>
+
+  <h2>Страницы</h2>
+  <ul>
+    <li><a href="pw-login.html">pw-login.html</a> — обычный поиск + вход (SPA-успех), демо <code>demo@example.com / Passw0rd!</code> (и <code>NewPassw0rd!</code> для обновления).</li>
+    <li><a href="pw-nav-login.html">pw-nav-login.html</a> — вход с полным переходом на <a href="pw-home.html">pw-home.html</a>.</li>
+    <li><a href="pw-register.html">pw-register.html</a> — регистрация: email + новый пароль + подтверждение.</li>
+    <li><a href="pw-home.html">pw-home.html</a> — logged-in страница без парольной формы.</li>
+  </ul>
+
+  <h2>Сценарии</h2>
+  <ol>
+    <li><b>Обычный поиск.</b> На <code>pw-login.html</code> коснуться поля «Что найти?»: пилюли «🔑 Пароль» нет; нажать «Найти» — шторки сохранения нет.</li>
+    <li><b>Разблокировать хранилище.</b> Настройки → Пароли → разблокировать (или сразу сохранить из браузера — будет промпт «Разблокировать и сохранить»).</li>
+    <li><b>Сохранить (SPA).</b> Войти как <code>demo@example.com / Passw0rd!</code> → форма скрылась, URL <code>?ok=1</code> → шторка «Сохранить пароль?» (origin, логин, ••••). «Сохранить» → при bio-ключе подтвердить отпечатком → тост «Пароль сохранён». Проверить: Настройки → Пароли — запись есть.</li>
+    <li><b>Подставить.</b> «Выйти», войти снова: коснуться поля пароля → пилюля «🔑 Пароль». Тап → шторка со списком логинов → выбрать → логин и пароль подставлены, <b>вход не отправлен</b> (форма ждёт нажатия «Войти»). Нажать «Войти» → успех.</li>
+    <li><b>Не сейчас.</b> Войти ещё раз, в шторке «Сохранить пароль?» нажать «Не сейчас»: шторка закрыта, запись не изменилась; при следующем входе предложение снова появится.</li>
+    <li><b>Обновить.</b> Войти с <code>demo@example.com / NewPassw0rd!</code> при сохранённом <code>Passw0rd!</code> → шторка «Обновить пароль?» → «Обновить пароль» → подтвердить → повторная подстановка даёт новый пароль.</li>
+    <li><b>Ошибка входа.</b> Ввести неверный пароль → форма остаётся, ошибка «Неверный логин или пароль» → шторки сохранения нет (кандидат забыт).</li>
+    <li><b>Регистрация.</b> На <code>pw-register.html</code>: пароли не совпадают → «Пароли не совпадают», шторки нет; совпадают → «Аккаунт создан» → «Сохранить пароль?» с логином-email.</li>
+    <li><b>Полная навигация.</b> На <code>pw-nav-login.html</code> войти → переход на <code>pw-home.html?ok=1</code> → после загрузки шторка «Сохранить пароль?».</li>
+    <li><b>Никогда для сайта.</b> В шторке нажать «Никогда для сайта» → тост; выйти и войти снова → шторки сохранения нет. <i>Внимание: это для всего origin (вкл. www/без www — разные); отменить в UI пока нельзя — делайте этот пункт последним или очистите данные приложения.</i></li>
+    <li><b>Private.</b> Открыть те же страницы в приватной вкладке: пилюли нет; после входа шторки сохранения нет; в Настройки → Пароли ничего не добавилось.</li>
+    <li><b>Логи.</b> В logcat не должно быть паролей/логинов из полей (искать <code>Passw0rd</code>, <code>NewPassw0rd</code> в <code>adb logcat</code> — пусто); события паролей не пишутся в лог.</li>
+    <li><b>Обычные prompt.</b> На любой странице с <code>window.prompt("привет")</code> — обычный диалог ввода; служебный prompt пользователю не показывается.</li>
+  </ol>
+
+  <h2>Что смотреть в logcat</h2>
+  <ul>
+    <li><code>adb logcat | grep -i "Android js"</code> — ошибки JS наших скриптов (если скрипт упал, результата нет → сработает таймаут 1.5 с; проверьте, что DETECT/ARM/FILL не бросают исключений).</li>
+    <li>Пароли в логах не ищем: их там быть не должно.</li>
+  </ul>
+  <p class="muted">Страницы — только для ручной проверки, в APK не входят.</p>
+</main>
+</body>
+</html>
