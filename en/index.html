@@ -332,10 +332,10 @@
         </ul>
         <h2>Artifacts</h2>
         <ul class="clean">
-          <li>ladybird-0.3.1-arm64.apk — 235,400,082 bytes (224.5 MiB), versionCode 25, sha256 <code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code></li>
-          <li>ladybird-0.3.1-izzy-arm64.apk — 235,400,082 bytes (224.5 MiB), versionCode 25, sha256 <code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code> (the file is identical to the main APK)</li>
+          <li>ladybird-0.3.1-arm64.apk — 235,400,082 bytes (224.5 MiB), versionName 0.3.1, versionCode 25, sha256 <code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code>; built-in updater.</li>
+          <li>ladybird-0.3.1-izzy-arm64.apk — 235,387,794 bytes (224.5 MiB), versionName 0.3.1-izzy, versionCode 1023, sha256 <code>e406f05ab9b80cdb25cd983bb0e9bf691e5520a2b3bb23fdc9dfde8a4863004d</code>; separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid.</li>
         </ul>
-        <p>Android 11+, arm64, signed by TenLux. Source: <a href="https://github.com/TenLux-dev/ladybird-android">https://github.com/TenLux-dev/ladybird-android</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.1">GitHub release v0.3.1</a></p>
+        <p>Android 11+, arm64; both APKs are signed with the same TenLux certificate. Source: <a href="https://github.com/TenLux-dev/ladybird-android">https://github.com/TenLux-dev/ladybird-android</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.1">GitHub release v0.3.1</a></p>
       </div>
     </details>
   </div>
@@ -385,8 +385,9 @@
         </div>
       </div>
       <div>
-        <div class="specs">SHA-256 checksum:</div>
+        <div class="specs">Main APK · SHA-256:</div>
         <p style="margin:8px 0 0"><code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code></p>
+        <div><div class="specs">izzy build — separate APK: 235,387,794 bytes (224.5 MiB) · versionName 0.3.1-izzy · versionCode 1023 · no built-in updater (updates via F-Droid) · SHA-256:</div><p style="margin:8px 0 0"><code>e406f05ab9b80cdb25cd983bb0e9bf691e5520a2b3bb23fdc9dfde8a4863004d</code></p></div>
         <div><div class="specs">Mirror on this site:</div><p style="margin:8px 0 0"><a href="https://tenlux.tech/ladybird/download/ladybird-0.3.1-arm64.apk" download>ladybird-0.3.1-arm64.apk</a> — if GitHub is slow</p></div>
         <div><div class="specs">Release notes (EN):</div><p style="margin:8px 0 0"><a href="#release-notes">Full release notes for 0.3.1</a> — expand the list of changes</p></div>
       </div>
@@ -400,7 +401,7 @@
       </div>
       <div>
         <div class="specs">Own F-Droid repository</div>
-        <p style="margin:8px 0 0">There is a build without the built-in updater: updates come through F-Droid, Droid-ify or Neo Store.
+        <p style="margin:8px 0 0">The izzy build ships without the built-in updater (IZZY_BUILD=true): updates come through F-Droid, Droid-ify or Neo Store.
         Add the <a href="/fdroid/">TenLux repository</a> — the address, key fingerprint and instructions are on a separate page.</p>
       </div>
     </div>
