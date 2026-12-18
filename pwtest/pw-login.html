@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PW test — вход</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 18px; line-height: 1.45; }
+  main { max-width: 460px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  .hud { font: 12px/1.4 ui-monospace, monospace; opacity: .75; word-break: break-all; margin: 0 0 16px; }
+  section { border: 1px solid rgba(127,127,127,.35); border-radius: 14px; padding: 14px; margin: 0 0 16px; }
+  label { display: block; font-size: 13px; opacity: .8; margin: 10px 0 4px; }
+  input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,.5); background: transparent; color: inherit; }
+  button { font-size: 16px; padding: 11px 16px; border-radius: 10px; border: 0; margin-top: 12px; background: #3b6ef6; color: #fff; }
+  button.ghost { background: transparent; color: inherit; border: 1px solid rgba(127,127,127,.5); }
+  .note { font-size: 13px; opacity: .75; margin: 10px 0 0; }
+  .err { color: #d33; font-size: 14px; margin: 10px 0 0; }
+  [hidden] { display: none !important; }
+  a { color: #3b6ef6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Пароли · тест входа (SPA)</h1>
+  <p class="hud" id="hud"></p>
+
+  <section id="search-sec">
+    <h2>1. Обычный поиск (без пароля)</h2>
+    <form id="search-form" action="#" onsubmit="return false">
+      <input type="search" name="q" id="search-q" placeholder="Что найти?" autocomplete="off">
+      <button type="submit" class="ghost">Найти</button>
+    </form>
+    <p class="note">Фокус тут не должен показывать пилюлю «🔑 Пароль», а отправка — шторку сохранения.</p>
+  </section>
+
+  <section id="login-sec">
+    <h2>2. Вход</h2>
+    <form id="login-form" action="/login" method="post" autocomplete="on">
+      <label for="login-user">Email или логин</label>
+      <input id="login-user" name="username" type="email" autocomplete="username" placeholder="demo@example.com" autocapitalize="off" spellcheck="false">
+      <label for="login-pass">Пароль</label>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="Пароль">
+      <button type="submit" id="login-btn">Войти</button>
+      <p id="login-err" class="err" hidden>Неверный логин или пароль. Попробуйте ещё раз.</p>
+    </form>
+    <p class="note">Демо: <b>demo@example.com</b> / <b>Passw0rd!</b>. Для проверки «Обновить пароль?» подойдёт и <b>NewPassw0rd!</b>.<br>Успешный вход — SPA: форма скрывается, URL меняется на <code>?ok=1</code> без перезагрузки.</p>
+  </section>
+
+  <section id="ok-sec" hidden>
+    <h2>Вы вошли</h2>
+    <p>Успешный вход как <b id="ok-user"></b>. Парольная форма скрыта — это SPA-признак успеха.</p>
+    <button id="logout-btn" type="button" class="ghost">Выйти (показать форму снова)</button>
+    <p class="note">После «Выйти» можно войти ещё раз: проверить «Не сейчас», «Никогда для сайта», обновление пароля.</p>
+  </section>
+
+  <p><a href="pw-register.html">Регистрация →</a> · <a href="pw-nav-login.html">Вход с переходом →</a> · <a href="pw-home.html">Главная</a> · <a href="pw-test-index.html">Чек-лист</a></p>
+</main>
+<script>
+(function () {
+  var hud = document.getElementById('hud');
+  function showHud() { hud.textContent = location.protocol + ' // ' + location.origin + location.pathname + location.search; }
+  showHud();
+
+  var form = document.getElementById('login-form');
+  var user = document.getElementById('login-user');
+  var pass = document.getElementById('login-pass');
+  var err = document.getElementById('login-err');
+  var loginSec = document.getElementById('login-sec');
+  var okSec = document.getElementById('ok-sec');
+  var okUser = document.getElementById('ok-user');
+
+  // Демо-пользователь. Второй пароль — чтобы проверить «Обновить пароль?».
+  var ACCEPT = { 'demo@example.com': ['Passw0rd!', 'NewPassw0rd!'] };
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var u = (user.value || '').trim().toLowerCase();
+    var p = pass.value || '';
+    var list = ACCEPT[u] || [];
+    if (list.indexOf(p) < 0) { err.hidden = false; return; }
+    err.hidden = true;
+    okUser.textContent = u;
+    loginSec.hidden = true;
+    okSec.hidden = false;
+    try { history.replaceState(null, '', location.pathname + '?ok=1'); } catch (e) {}
+    showHud();
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', function () {
+    pass.value = '';
+    user.value = '';
+    err.hidden = true;
+    okSec.hidden = true;
+    loginSec.hidden = false;
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    showHud();
+  });
+})();
+</script>
+</body>
+</html>
