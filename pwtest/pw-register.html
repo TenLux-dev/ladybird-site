@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PW test — регистрация</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 18px; line-height: 1.45; }
+  main { max-width: 460px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  .hud { font: 12px/1.4 ui-monospace, monospace; opacity: .75; word-break: break-all; margin: 0 0 16px; }
+  section { border: 1px solid rgba(127,127,127,.35); border-radius: 14px; padding: 14px; margin: 0 0 16px; }
+  label { display: block; font-size: 13px; opacity: .8; margin: 10px 0 4px; }
+  input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,.5); background: transparent; color: inherit; }
+  button { font-size: 16px; padding: 11px 16px; border-radius: 10px; border: 0; margin-top: 12px; background: #3b6ef6; color: #fff; }
+  button.ghost { background: transparent; color: inherit; border: 1px solid rgba(127,127,127,.5); }
+  .note { font-size: 13px; opacity: .75; margin: 10px 0 0; }
+  .err { color: #d33; font-size: 14px; margin: 10px 0 0; }
+  [hidden] { display: none !important; }
+  a { color: #3b6ef6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Пароли · тест регистрации (SPA)</h1>
+  <p class="hud" id="hud"></p>
+
+  <section id="reg-sec">
+    <h2>Регистрация</h2>
+    <form id="reg-form" action="/register" method="post" autocomplete="on">
+      <label for="reg-email">Email</label>
+      <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="new@example.com" autocapitalize="off" spellcheck="false">
+      <label for="reg-pass">Новый пароль</label>
+      <input id="reg-pass" name="password" type="password" autocomplete="new-password" placeholder="Не короче 6 символов">
+      <label for="reg-pass2">Повторите пароль</label>
+      <input id="reg-pass2" name="password2" type="password" autocomplete="new-password" placeholder="Ещё раз">
+      <button type="submit" id="reg-btn">Создать аккаунт</button>
+      <p id="reg-err" class="err" hidden></p>
+    </form>
+    <p class="note">Ожидается: при несовпадении паролей кандидат на сохранение НЕ отправляется; при совпадении и успехе (форма скрыта, URL <code>?registered=1</code>) — «Сохранить пароль?» с логином из email.</p>
+  </section>
+
+  <section id="reg-ok" hidden>
+    <h2>Аккаунт создан</h2>
+    <p>Зарегистрирован <b id="reg-ok-email"></b>.</p>
+    <button id="reg-again" type="button" class="ghost">Показать форму снова</button>
+  </section>
+
+  <p><a href="pw-login.html">← Вход</a> · <a href="pw-nav-login.html">Вход с переходом</a> · <a href="pw-home.html">Главная</a> · <a href="pw-test-index.html">Чек-лист</a></p>
+</main>
+<script>
+(function () {
+  var hud = document.getElementById('hud');
+  function showHud() { hud.textContent = location.protocol + ' // ' + location.origin + location.pathname + location.search; }
+  showHud();
+
+  var form = document.getElementById('reg-form');
+  var email = document.getElementById('reg-email');
+  var p1 = document.getElementById('reg-pass');
+  var p2 = document.getElementById('reg-pass2');
+  var err = document.getElementById('reg-err');
+  var regSec = document.getElementById('reg-sec');
+  var okSec = document.getElementById('reg-ok');
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.hidden = true;
+    var e = (email.value || '').trim();
+    if (e.indexOf('@') < 0) { err.textContent = 'Укажите email.'; err.hidden = false; return; }
+    if ((p1.value || '').length < 6) { err.textContent = 'Пароль короче 6 символов.'; err.hidden = false; return; }
+    if (p1.value !== p2.value) { err.textContent = 'Пароли не совпадают.'; err.hidden = false; return; }
+    document.getElementById('reg-ok-email').textContent = e;
+    regSec.hidden = true;
+    okSec.hidden = false;
+    try { history.replaceState(null, '', location.pathname + '?registered=1'); } catch (e2) {}
+    showHud();
+  });
+
+  document.getElementById('reg-again').addEventListener('click', function () {
+    p1.value = ''; p2.value = ''; err.hidden = true;
+    okSec.hidden = true; regSec.hidden = false;
+    try { history.replaceState(null, '', location.pathname); } catch (e3) {}
+    showHud();
+  });
+})();
+</script>
+</body>
+</html>
