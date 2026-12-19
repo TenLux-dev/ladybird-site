@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird для Android 0.3.3 — пароли M4, фикс font-width, рабочий W^X и стабильность</title>
+<meta name="description" content="Релиз Ladybird для Android 0.3.3 от 19.12.2026: пароли M4 (данные входа, редактирование, зашифрованный экспорт/импорт, список «Никогда для сайта»), непрозрачные диалоги и idle-lock 60 с, фикс краша font-width, реально работающий W^X/seccomp для Compositor и helper-сервисов, стабильные MediaServer и JNI rebind, Feedback UI. APK 236 025 537 Б (225,1 МиБ).">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.3/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.3/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.3/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.3/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird для Android 0.3.3 — пароли M4, фикс font-width, рабочий W^X и стабильность">
+<meta property="og:description" content="Релиз Ladybird для Android 0.3.3 от 19.12.2026: пароли M4 с зашифрованным экспортом, фикс font-width, рабочий W^X для Compositor и helper-сервисов, стабильные MediaServer и возврат из фона, Feedback. APK 225,1 МиБ.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.3/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; letter-spacing:-.01em; }
+  h3:first-child { margin-top:0; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  p { margin:0 0 12px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird для Android 0.3.3",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.3",
+  "datePublished": "2026-12-19",
+  "url": "https://tenlux.tech/ladybird/release-0.3.3/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.3-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.3/",
+  "inLanguage": "ru",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/" },
+  "description": "Что нового в Ladybird для Android 0.3.3: пароли M4 с зашифрованным экспортом, непрозрачные диалоги и idle-lock 60 с, фикс font-width, реально работающий W^X/seccomp для Compositor и helper-сервисов, стабильные MediaServer и JNI rebind, Feedback."
+}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/">Ladybird</a><a href="/en/">English</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Релиз · 19.12.2026 · TenLux</div>
+  <h1>Ladybird для Android 0.3.3<br>пароли M4, фикс font-width и рабочий W^X</h1>
+  <p class="lead">Вышел 19 декабря 2026 года. Поверх 0.3.2: пароли M4 (данные входа, редактирование, зашифрованный экспорт и импорт, управление списком «Никогда для сайта»), фикс краша <code>font-width</code>, реально работающий W^X для Compositor и helper-сервисов, стабильные MediaServer и возврат из фона, Feedback в настройках.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.3/ladybird-0.3.3-arm64.apk">Скачать APK (225,1 МиБ, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.3">GitHub-релиз v0.3.3</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.3/public-notes-ru.md">Полные заметки (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.3/ladybird-0.3.3-izzy-arm64.apk">izzy-сборка (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.3</b><span>версия</span></div>
+    <div class="stat"><b>27</b><span>versionCode (izzy 1023)</span></div>
+    <div class="stat"><b>225,1 МиБ</b><span>APK · 236 025 537 Б · arm64 · Android 11+</span></div>
+    <div class="stat"><b>67fa1aef7601…</b><span>sha256 (standard)</span></div>
+  </div>
+</div>
+
+<section>
+<h2>Что нового</h2>
+<h3>🔐 Пароли M4</h3>
+<ul class="clean">
+  <li>Тап по карточке сейфа открывает <strong>«Данные входа»</strong>: origin, заголовок/URL (если есть), логин, пароль под маской <code>••••••••</code> с кнопкой <strong>«Показать» / «Скрыть»</strong> (только по явному тапу), даты создания и изменения, кнопки <strong>«Редактировать»</strong>, <strong>«Удалить»</strong> и «Закрыть».</li>
+  <li><strong>«Редактировать»</strong> меняет логин и пароль; оба поля пароля остаются под маской с «Показать» / «Скрыть». <strong>«Удалить»</strong> удаляет запись после подтверждения. Каждое изменение проходит системную аутентификацию и перешифровывает сейф.</li>
+  <li>В хранилище появилась секция <strong>«Никогда не предлагать для сайтов»</strong>: список origin, сохранённых через «Никогда для сайта», с кнопкой <strong>«Убрать»</strong> у каждого — сайту снова можно предлагать сохранение без очистки данных приложения.</li>
+</ul>
+
+<h3>🔑 Экспорт и импорт паролей</h3>
+<ul class="clean">
+  <li>Новый экспорт <strong>«Зашифрованный JSON»</strong>: записи шифруются <strong>AES-256-GCM</strong> на ключе, полученном из пароля экспорта через <strong>PBKDF2-HMAC-SHA256, 210 000 итераций</strong> (16-байтная случайная соль, 12-байтный случайный IV, AAD <code>ladybird-passwords:v1</code>). Конверт — <code>ladybird-passwords</code> v1 с полями <code>encrypted: true</code>, <code>kdf</code>, <code>iterations</code>, <code>salt</code>, <code>cipher</code>, <code>iv</code>, <code>ciphertext</code>. Пароль экспорта вводится дважды и нигде не хранится.</li>
+  <li>Открытые <strong>JSON v1</strong> и <strong>CSV</strong> остались, но только после отдельного подтверждения, что файл будет содержать пароли в открытом виде. <strong>Импорт</strong> понимает зашифрованный JSON (диалог пароля; при неверном пароле — inline-ошибка, хранилище не меняется), а также открытые JSON v1 и CSV. Разбор и расшифровка идут в фоновом потоке, чтобы UI не замирал на 210 000 итераций PBKDF2; дубли по-прежнему обновляются по <code>(origin, username)</code> с отчётом добавлено / обновлено / пропущено.</li>
+  <li><code>TenVaultBackend</code> добавлен как <strong>заглушка контракта</strong> (<code>PasswordBackend</code> с <code>id = "tenvault"</code>), методы бросают <code>BackendNotImplemented</code> / описаны для будущего контракта M5+. В 0.3.3 активен только локальный шифрованный сейф.</li>
+</ul>
+
+<h3>🪟 Диалоги паролей и idle-lock</h3>
+<ul class="clean">
+  <li>Все диалоги паролей — «Данные входа», редактирование, новая запись, пароли экспорта и импорта — теперь <strong>непрозрачные скруглённые Lucent-карточки с затемнением фона и прокруткой</strong> вместо прозрачных AlertDialog, сквозь которые просвечивал список («текст поверх текста»). <code>FLAG_SECURE</code> сохранён.</li>
+  <li>Баг маски пароля исправлен (<code>setSingleLine</code> применяется до <code>inputType</code>, используется <code>PasswordTransformationMethod</code>), поэтому пароли маскируются во всех полях, включая поле старого пароля в «Редактировать».</li>
+  <li><strong>Idle-lock — 60 с от последнего касания или ввода:</strong> <code>onTouch</code> / клавиши / ввод текста и <code>onResume</code> вызывают <code>touch()</code> и перезапускают таймер, так что тапы и прокрутка продлевают сессию. Открытые диалоги, шторки, SAF-пикер, работающий BiometricPrompt и фоновое шифрование/расшифровка <strong>удерживают</strong> таймер; <code>onStop</code> блокирует только при реальном уходе (не во время промпта или SAF). Пилюля и шторки больше не мигают при блокировке, а подстановка проверяет, что сессия всё ещё разблокирована.</li>
+</ul>
+
+<h3>🅰️ font-width @font-face</h3>
+<ul class="clean">
+  <li>Краш на <code>@font-face { font-width: 75% 125%; }</code> исправлен. Добавлены <code>FontWidthRange { min, max }</code> и <code>compute_width_descriptor()</code>: <code>auto</code> → диапазон по умолчанию, одно значение → <code>[w, w]</code>, два значения → <code>[min, max]</code> (обратный порядок нормализуется).</li>
+  <li>Ось <code>wdth</code> зажимается в диапазон <code>[75,125]</code> (или диапазон дескриптора) <strong>в обоих путях подбора шрифта</strong> — точном <code>find_font</code> и переборе <code>MatchingFontCandidate</code>. Автоматический вес больше не отключает clamp; явный <code>font-variation-settings</code> <code>wdth</code> остаётся на усмотрение свойства, а шрифт без оси <code>wdth</code> перед clamp считается равным <code>100</code>.</li>
+</ul>
+
+<h3>🛡 Seccomp и W^X</h3>
+<ul class="clean">
+  <li><strong>W^X-фильтр Compositor из 0.3.2 был молча инертен:</strong> первая инструкция BPF сравнивала номер syscall, так и не загрузив его в аккумулятор, поэтому любая проверка возвращала <code>ALLOW</code> (строка в логе при этом появлялась). В 0.3.3 номер syscall загружается до первого правила — фильтр реально работает.</li>
+  <li>Фильтр теперь сочетает <strong>W^X</strong> (<code>mmap</code>/<code>mmap2</code>/<code>mprotect</code>/<code>pkey_mprotect</code> с одновременными <code>PROT_WRITE</code> и <code>PROT_EXEC</code> → <code>EACCES</code>; SysV shared memory → <code>EPERM</code>; нормальный переход <code>mprotect(W) → mprotect(RX)</code> для wasm разрешён) с <strong>deny-list ~50 опасных syscall</strong> — <code>ptrace</code>, <code>bpf</code>, <code>perf_event_open</code>, <code>io_uring_*</code>, <code>mount</code>, <code>unshare</code>, <code>keyctl</code> и др. → <code>EPERM</code>. <code>personality</code> снова разрешён.</li>
+  <li>Такой же фильтр W^X + deny-list ставится при старте в <strong>RequestServer, MediaServer, AudioServer, ImageDecoder и CameraServer</strong> (вдобавок к Compositor и существующей песочнице WebContent). У каждого сервиса свой аварийный выключатель: <code>sandbox-requestserver-wx-off.flag</code>, <code>sandbox-mediaserver-wx-off.flag</code>, <code>sandbox-audioserver-wx-off.flag</code>, <code>sandbox-imagedecoder-wx-off.flag</code>, <code>sandbox-cameraserver-wx-off.flag</code> (плюс <code>sandbox-compositor-wx-off.flag</code>); <code>sandbox-debug.flag</code> пишет отказы в лог.</li>
+</ul>
+
+<h3>🛠 MediaServer re-bind и отчёты о крашах</h3>
+<ul class="clean">
+  <li>MediaServer теперь обрабатывает <strong>повторный bind в том же процессе</strong>: новый сокет откладывается в существующий EventLoop вместо запуска второго <code>service_main</code>; <code>ConnectionFromClient::die()</code> завершает процесс только когда не осталось контроллеров, поэтому уход старого WebContent больше не убивает MediaServer, к которому только что подключилась новая страница.</li>
+  <li>Карта pid helper'ов теперь ключуется по <strong>bind-токену</strong>, а не по синтетическому pid, что убирает ложное <strong>«WebContent process crashed!»</strong> из-за совпадения pid MediaServer с записью WebContent.</li>
+  <li>Шторка краша показывается только если завершившийся процесс всё ещё отображал текущую страницу; поздний выход старого WebContent после cross-origin swap больше не рисует «Page crashed» поверх здоровой новой страницы. Реальный краш отображаемой страницы по-прежнему показывает шторку.</li>
+</ul>
+
+<h3>🔗 JNI rebind fix</h3>
+<ul class="clean">
+  <li><code>nativeRebindHelper</code> был объявлен <code>internal</code>, поэтому JVM-имя искажалось как <code>$Ladybird_standardRelease</code> и переставало совпадать с C++ JNI-экспортом. Когда Android переподключал helper-сервисы после возврата из фона или настроек (≥5 с), rebind молча не срабатывал, и через 8 с браузер запускал <code>restartBrowser</code> с <code>CLEAR_TASK</code>, теряя back stack и текущий URL (и закрывая PasswordActivity).</li>
+  <li>Функция теперь <code>public external</code> с простым именем <code>nativeRebindHelper</code>; возврат в браузер из другого приложения или настроек переподключает helper'ы без перезапуска.</li>
+</ul>
+
+<h3>💬 Обратная связь</h3>
+<ul class="clean">
+  <li>Настройки → «О браузере» → <strong>«Обратная связь»</strong>: шторка с пунктами <strong>«Сообщить о баге»</strong> (открывает выбор шаблона GitHub issues), <strong>«Обсуждения (Discussions)»</strong>, <strong>«ВКонтакте»</strong> и <strong>«Сайт»</strong>. Новые иконки <code>ic_feedback</code>, <code>ic_bug</code>, <code>ic_forum</code>, <code>ic_vk</code> (для «Сайта» — существующий глобус). Строка есть и в обычной, и в IZZY-сборке.</li>
+  <li>В репозитории появились английские шаблоны issue (bug report, feature request, config) и раздел Feedback в README; в APK они не входят.</li>
+</ul>
+</section>
+
+<section>
+<h2>Исправления</h2>
+<ul class="clean">
+  <li><strong>font-width:</strong> <code>@font-face</code> с диапазоном <code>font-width</code> больше не крашит движок; <code>wdth</code> зажимается в диапазон дескриптора в обоих путях подбора шрифта.</li>
+  <li><strong>Пароли:</strong> «Данные входа», «Показать»/«Скрыть», редактирование логина и пароля, удаление записей, управление списком «Никогда для сайта», зашифрованный экспорт и импорт с inline-ошибкой при неверном пароле.</li>
+  <li><strong>UI паролей:</strong> непрозрачные Lucent-диалоги с затемнением и прокруткой; маска пароля исправлена, «Показать»/«Скрыть» во всех полях пароля; <code>FLAG_SECURE</code> сохранён.</li>
+  <li><strong>Idle-lock паролей:</strong> 60 с от последнего касания/ввода, продлевается тапами, удерживается диалогами/шторками/SAF/промптами; <code>onStop</code> блокирует только при реальном уходе; без мигания пилюли и шторок.</li>
+  <li><strong>Seccomp/W^X:</strong> исправлен инертный фильтр Compositor; добавлен deny-list опасных syscall; W+X и SysV shm отклоняются; фильтр добавлен в RequestServer, MediaServer, AudioServer, ImageDecoder и CameraServer с персональными off-флагами.</li>
+  <li><strong>MediaServer:</strong> повторный bind в том же процессе, <code>die()</code> только без контроллеров, pid-карта по bind-токену, без ложного краша WebContent, шторка краша только для текущей страницы.</li>
+  <li><strong>JNI:</strong> <code>nativeRebindHelper</code> — <code>public external</code>; возврат из фона/настроек не вызывает <code>restartBrowser</code> и <code>CLEAR_TASK</code>.</li>
+  <li><strong>Обратная связь:</strong> строка и шторка в Настройках → «О браузере»; новые иконки.</li>
+</ul>
+</section>
+
+<section>
+<h2>Производительность</h2>
+<ul class="clean">
+  <li>Новых приростов fps в 0.3.3 нет. Дополнительная работа над кадровым насосом (<code>framecost3</code>: кэш поколений слушателей для решения о насосе и набор кандидатов replaceable-анимаций) не дала измеримого улучшения: WebContent main thread на <code>cssanim.html?n=600</code> — <strong>46,7% против 44,7%</strong> без неё.</li>
+  <li>Цифры 0.3.2 остаются эталонными: WebContent main thread 44,7%, FRAME-COST p50 1,4–1,6 мс, present p50 1,1–1,3 мс.</li>
+  <li>120 fps на Moto G60s по-прежнему не держатся под DVFS: большие ядра без касаний опускаются до ~774–835 МГц, presented fps падает до 60–61; касания включают MediaTek touch boost и возвращают 114–120 fps. Этот релиз ситуацию не меняет.</li>
+</ul>
+</section>
+
+<section>
+<h2>Проверено</h2>
+<ul class="clean">
+  <li><strong>Пароли M4 (Tecno KL7, Android 14):</strong> до фиксов UI/idle — все шаги PASS: «Данные входа» и показ пароля, «Редактировать»/«Удалить», «Никогда для сайта» → «Убрать», экспорт зашифрованного JSON без секретов в открытом виде, импорт с неверным паролем (ошибка, хранилище не тронуто) и с верным, три записи без дублей, Home/возврат — хранилище заблокировано.</li>
+  <li><strong>Seccomp-159 (сборка 3b0dfc0819, Moto G60s):</strong> фильтры реально применились у RequestServer, Compositor, WebContent×2, AudioServer, MediaServer, CameraServer; аудио, видео, камера, картинки и фон 90 с — PASS; нарушений, SIGSYS и exit 159 нет. Тогда же выяснилось, что W^X-фильтр Compositor в 0.3.2 был инертен, а у MediaServer есть отдельный баг re-bind (не seccomp) — оба исправлены в 0.3.3.</li>
+  <li><strong>Состав:</strong> 0.3.2 + fontwidth-155, pw-m4-157, seccomp-159, pwdialog-163, pwfix-164, mediaserver-165, feedback-168 и jni-rebind (HEAD <code>6e7d89c91f</code>); размер APK ~236 МБ.</li>
+</ul>
+</section>
+
+<section>
+<h2>Честные ограничения</h2>
+<div class="card"><h3>Междоменные переходы всё ещё перезапускают часть helper'ов</h3><p>На habr ↔ av MediaServer (при av → habr) и AudioServer перезапускаются: аудио и видео недоступны 5–8 с, потом работают на новой странице; в логах — 4× «не подключился за 8 секунд».</p></div>
+<div class="card"><h3>Остаточный процесс :RequestServer</h3><p>После выхода из браузера может остаться процесс <code>:RequestServer</code>.</p></div>
+<div class="card"><h3>Фильтр ImageDecoder не проверен на устройстве</h3><p>Сервис ImageDecoder на устройстве не стартует (его bind мёртв, картинки декодируются внутри WebContent), поэтому фильтр только прошёл compile-check.</p></div>
+<div class="card"><h3>W^X + deny-list — минимальная защита</h3><p>Это не полный seccomp allowlist-sandbox; per-service off-флаги отключают фильтр, если вендорскому драйверу нужен W+X или заблокированный syscall.</p></div>
+<div class="card"><h3>Пароли: границы MVP/M4</h3><p>Бэкенд TenVault существует только как заглушка контракта (<code>BackendNotImplemented</code>). Без защищённого экрана блокировки (биометрия или PIN/графический ключ/пароль) сохранение невозможно. Детект паролей покрывает верхнеуровневые HTTPS-документы и первую форму входа/регистрации на странице; iframe и Shadow DOM не сканируются, успех входа определяется эвристически. «Никогда для сайта» действует для точного origin и управляется из экрана сейфа.</p></div>
+<div class="card"><h3>120 fps и framecost3</h3><p>120 fps на Moto G60s не держатся устойчиво при DVFS: без касаний 60–61 fps на 774–835 МГц, касание поднимает до 114–120. <code>framecost3</code> измеримого прироста не дал (46,7% против 44,7%).</p></div>
+<div class="card"><h3>Без изменений с 0.3.2</h3><p>APK ~236 МБ (фактически 236 025 537 Б / 225,1 МиБ). Лимит скорости загрузок не реализован; «Продолжить» для Failed-загрузки начинает заново; pull-to-refresh использует оценку по дельте прокрутки; <code>Temporal.Duration.round()</code> бросает <code>RangeError</code> у перехода часового пояса с пропуском целого дня.</p></div>
+</section>
+
+<section>
+<h2>Файлы и проверка</h2>
+<ul class="clean">
+  <li><strong>Основной APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.3/ladybird-0.3.3-arm64.apk">ladybird-0.3.3-arm64.apk</a> · 236 025 537 Б (225,1 МиБ) · versionName 0.3.3 · versionCode 27 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.3/ladybird-0.3.3-arm64.apk">GitHub</a></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.3/ladybird-0.3.3-izzy-arm64.apk">ladybird-0.3.3-izzy-arm64.apk</a> · 236 025 537 Б (225,1 МиБ) · versionName 0.3.3-izzy · versionCode 1023 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid</li>
+  <li><strong>SHA-256 основного APK:</strong> <code>67fa1aef760180c6d116807383d5fcdb93ae967c6be20965b5c6915802c9216a</code></li>
+  <li><strong>SHA-256 izzy-сборки:</strong> <code>d39a06796459b31328396d366266ee3485b8af6a6d2586611e14a9280cb8f870</code></li>
+  <li>Android 11+, arm64; обе сборки подписаны одним сертификатом TenLux. Проверка на телефоне: <code>sha256sum ladybird-0.3.3-arm64.apk</code> или <code>sha256sum ladybird-0.3.3-izzy-arm64.apk</code> (в файловом менеджере — по контрольной сумме).</li>
+</ul>
+</section>
+
+<section>
+<h2>Ссылки</h2>
+<ul class="clean">
+  <li><a href="/">Главная страница Ladybird для Android</a> · <a href="/compat/">Совместимость сайтов</a> · <a href="/fdroid/">F-Droid-репозиторий</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.3">GitHub-релиз v0.3.3</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.3/public-notes-ru.md">Полные заметки (RU)</a></li>
+  <li>Предыдущие релизы: <a href="/release-0.3.2/">0.3.2</a> — пароли (MVP), DNS-over-HTTPS, реальный vsync и GPU-композитор; <a href="/release-0.3.1/">0.3.1</a> — права сайтов, Secure DNS (DoT), выгрузка вкладок и загрузки с паузой; <a href="https://tenlux.tech/ladybird/release-0.2.11/">0.2.11</a> — тёмная тема для сайтов, GPC, автозапуск.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird для Android</span><span><a href="/">← К странице Ladybird</a> · <a href="/release-0.3.3/en/">English</a></span></div></footer>
+</div>
+</body>
+</html>
