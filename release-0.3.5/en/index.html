@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird for Android 0.3.5 — ad blocking with our own scriptlets, Reader mode and Sandbox in view</title>
+<meta name="description" content="Ladybird for Android 0.3.5 release of 20 December 2026: fixed ad blocking with EasyPrivacy and AdGuard lists, our own BSD-2-Clause ##+js(...) scriptlets (98.65% rule coverage), Reader mode that survives restarts, Sandbox in view with opt-in violation counters, parametrized JS timeout and loadHtml JNI. Unofficial build based on the Ladybird engine; not affiliated with the Ladybird Browser Initiative. APK 79,908,588 bytes (76.2 MiB).">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.5/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.5/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.5/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.5/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird for Android 0.3.5 — ad blocking with our own scriptlets, Reader mode and Sandbox in view">
+<meta property="og:description" content="Ladybird for Android 0.3.5, released 20 December 2026: fixed ad blocking + our own scriptlets, Reader mode, Sandbox in view + violation counters. Unofficial build based on the Ladybird engine; not affiliated with the Ladybird Browser Initiative. APK 76.2 MiB.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.5/en/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; letter-spacing:-.01em; }
+  h3:first-child { margin-top:0; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  p { margin:0 0 12px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird for Android 0.3.5 (unofficial build)",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.5",
+  "datePublished": "2026-12-20",
+  "url": "https://tenlux.tech/ladybird/release-0.3.5/en/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.5-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.5/en/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "TenLux",
+    "url": "https://tenlux.tech/"
+  },
+  "description": "What's new in Ladybird for Android 0.3.5: fixed ad blocking (RU list ruAdListLocal + EasyPrivacy, AdGuard Russian, Annoyances, Cookie lists), our own BSD-2-Clause scriptlet library for ##+js(...) (22 scriptlets, 13 aliases, 5199/5270 rules = 98.65%), Reader mode (Readability 0.6.0) that survives restarts, Sandbox in view with opt-in violation counters, parametrized JS timeout and loadHtml JNI. Unofficial build based on the Ladybird engine; not affiliated with the Ladybird Browser Initiative."
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/en/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/en/">Ladybird</a><a href="/">Русский</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Release · 20 December 2026 · TenLux</div>
+  <h1>Ladybird for Android 0.3.5<br>ad blocking with our own scriptlets, Reader mode, Sandbox in view</h1>
+  <p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Released on 20 December 2026. A follow-up to 0.3.4: content blocking gets the fixed Russian list and more filter lists, <code>##+js(...)</code> scriptlet rules are injected by a first-party BSD-2-Clause scriptlet library, Reader mode extracts articles and survives restarts, developer options gain "Sandbox in view" with live processes and opt-in violation counters, the JS bridge timeout is parametrized and <code>loadHtml</code> is exposed to Kotlin.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-arm64.apk">Download APK (76.2 MiB, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.5">GitHub release v0.3.5</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/public-notes-ru.md">Full notes (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-izzy-arm64.apk">izzy build (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.5</b><span>version</span></div>
+    <div class="stat"><b>29</b><span>versionCode (izzy 1025)</span></div>
+    <div class="stat"><b>76.2 MiB</b><span>APK · 79,908,588 bytes · arm64 · Android 11+</span></div>
+    <div class="stat"><b>b0bf6ffa7382…</b><span>sha256 (standard)</span></div>
+  </div>
+</div>
+<section>
+<h2>What's new</h2>
+<h3>Ad blocking: fixed RU list id, more filter lists</h3>
+<ul class="clean">
+<li>The Russian list was stored under a list id that collided with a built-in list and was not applied reliably. It now lives under its own id <code>ruAdListLocal</code> ("RU AdList (AdGuard Russian)", fetched from <code>https://filters.adtidy.org/extension/ublock/filters/1.txt</code>). The <code>ruadlist.txt</code> from adblockplus.org is not reachable from Russia; the AdGuard Russian filter is. <strong>EasyPrivacy</strong>, <strong>AdGuard Russian</strong>, <strong>AdGuard Annoyances</strong> and <strong>AdGuard Cookie Notices</strong> are enabled next to EasyList.</li>
+<li>Existing installations with content blocking turned on are <strong>migrated to the new list set on startup</strong>: the built-in list settings are rewritten and the new lists are downloaded; if content blocking is off, nothing is switched on. The Settings strings now read "On (EasyList + EasyPrivacy + AdGuard)" and "EasyList + EasyPrivacy + RU + AdGuard, …".</li>
+</ul>
+<h3>Our own scriptlet library for <code>##+js(...)</code></h3>
+<ul class="clean">
+<li>Filter rules of the form <code>##+js(name, args...)</code> were previously parsed but could not be injected because no scriptlet resources were supplied. 0.3.5 adds a <strong>first-party TenLux scriptlet library</strong> written for this port — no third-party scriptlet code is included — licensed <strong>BSD-2-Clause</strong> and living in <code>Libraries/LibFetch/ContentBlocker/Rust/resources/own/</code>. The resource names, aliases and argument conventions follow the de-facto filter-list interface (<code>set-constant</code>, <code>set-cookie</code>, <code>abort-on-property-read</code>, …).</li>
+<li><strong>22 scriptlets and 13 aliases</strong>: <code>abort-current-script</code>, <code>abort-on-property-read</code>, <code>abort-on-property-write</code>, <code>abort-on-stack-trace</code>, <code>addEventListener-defuser</code>, <code>adjust-setInterval</code>, <code>adjust-setTimeout</code>, <code>json-prune</code>, <code>no-setInterval-if</code>, <code>no-setTimeout-if</code>, <code>no-window-open-if</code>, <code>no-xhr-if</code>, <code>prevent-fetch</code>, <code>remove-attr</code>, <code>remove-class</code>, <code>remove-cookie</code>, <code>set-attr</code>, <code>set-constant</code>, <code>set-cookie</code>, <code>set-cookie-reload</code>, <code>set-local-storage-item</code>, <code>set-session-storage-item</code>. The shared runtime <code>tl-runtime.fn</code> captures the natives it needs before page scripts run; every invocation is wrapped in <code>try/catch</code> so one failing scriptlet does not stop the others. A Node.js behavioural test suite and Rust tests cover the library.</li>
+<li><strong>Coverage: 5199 of 5270 scriptlet rules (98.65%)</strong> in the enabled lists resolve to a scriptlet in the library; the remaining 71 rules have no matching resource and are skipped.</li>
+<li>The generated <code>own-resources.json</code> is passed to adblock-rust through <code>Engine::use_resources</code> when the content blocker is created. The engine returns the scriptlets to inject for a document; <code>ContentBlocker.cpp</code> hands them to <code>Document</code>, which injects them into the page's main world before page scripts run. Function-style resources (<code>function tlSomething(args)</code>) make adblock-rust emit one guarded call per matching rule; permissions are 0 for every resource and no <code>trusted-</code> names are used.</li>
+</ul>
+<h3>Reader mode</h3>
+<ul class="clean">
+<li>The main menu now has a <strong>Reader mode</strong> item («Режим чтения») for <code>http(s)</code> pages when the tab is not on the start page and extraction is not already running. The article is extracted in the main world with <strong>Mozilla Readability 0.6.0</strong> (Apache-2.0, bundled in <code>res/raw</code> with its notice) on a cloned document, cleaned with a tag/attribute whitelist, with absolute URLs and lazy-image recovery, and returned as JSON with a <code>rid</code>. Extraction uses a 12-second evaluate timeout; the normal tab is never modified.</li>
+<li>The clean reader HTML is displayed with <code>loadHtml</code> (<code>about:srcdoc</code>) in the same tab: <strong>Back returns to the original page</strong>, reload stays in the reader, and the URL bar and session keep the source URL. Reader tabs are not discarded by the tab LRU, and Reader mode works in private tabs.</li>
+<li>The reader bar offers exit, <strong>A− / A+</strong>, a theme cycle (<strong>auto / light / sepia / dark</strong>) and <strong>share</strong>. Font size and theme are persisted in <code>BrowserPrefs</code>; <strong>Settings → Reader mode</strong> («Режим чтения») has the same text-size (15–26 px) and theme controls.</li>
+<li><strong>Reader mode now survives a restart.</strong> <code>SessionStore</code> gained an optional reader block (sanitized article HTML + metadata + original URL) for non-private tabs; the format stays backward compatible with version 1 and has per-tab and total size caps; invalid or mismatched blocks are dropped. After a cold start the reader is restored for the active tab and lazily for other tabs via <code>loadHtml</code>, rebuilt with the current font/theme preferences, and cleared on normal navigation, tab discard or a move to the start page. Back from a restored reader returns to the original URL.</li>
+<li>For Habr articles, header metadata (<code>.stats</code>, <code>.tm-article-labels</code> and similar) is stripped from the clone before Readability runs; this cleanup applies to <code>habr.com</code> only.</li>
+</ul>
+<h3>Sandbox in view, with opt-in violation counters</h3>
+<ul class="clean">
+<li>Developer options → <strong>"Sandbox: processes and seccomp"</strong> («Песочница: процессы и seccomp») opens a new screen showing the live app processes via <code>ActivityManager</code> (role/slot, real PID, PSS, uptime from <code>RunningServiceInfo</code>), the seccomp/W^X status from the installed flags, and WebContent tab/site information from the engine <code>ProcessSnapshot</code> via the <code>SandboxBridge</code> JNI (private tabs are masked). A <strong>SIGKILL demo</strong> for WebContent runs after confirmation; the deliberate kill bypasses the background-death path so the existing "Page crashed" sheet is shown, and restarting restores tabs from the session.</li>
+<li><strong>Shared violation statistics.</strong> <code>LibSandbox/SandboxStats</code> maps <code>sandbox-stats.bin</code> in the app's internal files directory <code>MAP_SHARED</code> in every sandboxed process before seccomp is installed: 24 slots (PID, slot label, profile, real install state, atomic counters <code>total/fatal/wx/deny</code>) and a 32-entry seqlock ring per slot. Records use atomics and plain stores only, so they are async-signal-safe and survive <code>_exit(159)</code>.</li>
+<li><strong>Fatal traps</strong> (<code>SIGSYS</code> → <code>handle_sandbox_violation</code>) are recorded unconditionally before exit. <strong>ERRNO refusals</strong> (W^X <code>EACCES</code> and deny-list <code>EPERM</code>) are counted only when <code>files/sandbox-count.flag</code> is present: a refusal then traps via <code>counted_refusal_trap</code>, the SIGSYS handler increments the counter and returns the same errno; by default refusals stay <code>SECCOMP_RET_ERRNO</code> (a trap with SIGSYS blocked kills the process on Android). Counting is honoured by WebContent, the Compositor and all helper services; the Compositor also honours <code>sandbox-debug.flag</code> now. The flag is <strong>off by default</strong> and has a toggle in the developer sheet.</li>
+<li>The Sandbox screen reads the stats on its polling executor and shows a <strong>Violations</strong> block: totals (total / fatal / W^X / deny-list), a per-process breakdown with the real filter state and the <strong>last 15 ring records</strong> (time, role/slot, PID, syscall name and number, kind). With no data it says "No data yet", and the hint names <code>sandbox-count.flag</code> when counting is off. <code>SandboxBridge.nativeInitStats(filesDir)</code> runs in <code>LadybirdActivity</code> before <code>initNativeCode</code>; counters start from zero per browser session and slots of dead processes from a previous session are freed. Dead slots are kept for the current session so a fatal exit stays visible, and are recycled only when all slots are busy. One-shot developer flags <code>sandbox-selftest.flag</code> and <code>sandbox-selftest-fatal.flag</code> let QA inject a W^X <code>mprotect</code> refusal, a <code>socket(AF_INET)</code> deny and a fatal <code>ptrace</code> violation.</li>
+</ul>
+<h3>JS bridge: parametrized timeout and <code>loadHtml</code> JNI</h3>
+<ul class="clean">
+<li>The native guard timer of the PW-138 <code>evaluateJavascript</code> bridge was hard-coded to 1800 ms, so a longer script silently lost its result. The Kotlin timeout is now passed through JNI and the guard is armed for <strong>timeout + 300 ms</strong>; the defaults for <code>PasswordBridge</code> and the HUD are unchanged.</li>
+<li><code>nativeLoadHtml</code> is exposed to Kotlin, backed by <code>WebView::ViewImplementation::load_html</code>: it loads an <code>about:srcdoc</code> document in the current tab and pushes a history entry, so <strong>Back returns to the original page</strong>. Reader mode uses it to display the cleaned article.</li>
+</ul>
+<h3>Unofficial build disclaimer</h3>
+<ul class="clean">
+<li><strong>Settings → About</strong> gained a static, non-clickable row: <strong>"Unofficial build"</strong> with the text <strong>"Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative."</strong> (Russian: «Неофициальная сборка» — «Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.»). It sits right below the Engine row; the existing rows are unchanged.</li>
+<li>The README, the product pages and these notes carry the same wording. The docs repository gains a <code>NOTICE</code> file: "Portions © 2026 TenLux. Ladybird engine © 2018-present the Ladybird developers, BSD-2-Clause." The project license remains BSD-2-Clause.</li>
+</ul>
+</section>
+<section>
+<h2>Fixes</h2>
+<ul class="clean">
+<li>Ad blocking: RU list id collision fixed (<code>ruAdListLocal</code>); EasyPrivacy, AdGuard Russian, AdGuard Annoyances and AdGuard Cookie Notices enabled; existing settings migrated on startup; Settings wording updated.</li>
+<li>Content blocker: <code>##+js(...)</code> scriptlet rules are injected into the document using the first-party BSD-2-Clause scriptlet library (22 scriptlets, 13 aliases, 98.65% rule coverage).</li>
+<li>Reader mode: menu item, Readability 0.6.0 extraction, reader bar (exit, A−/A+, theme, share), text/theme preferences and Settings section, persistence across restarts via SessionStore, Habr header cleanup.</li>
+<li>Sandbox: "Sandbox in view" developer screen with processes/tabs/PSS, protection status and kill demo; shared mmap stats file, 24 slots, 32-entry ring per slot, Violations block with totals and last 15 records; <code>sandbox-count.flag</code> toggle (default off).</li>
+<li>JS bridge: parametric <code>evaluateJavascript</code> timeout (timeout + 300 ms guard), <code>nativeLoadHtml</code> / <code>loadHtml</code> JNI.</li>
+<li>About: unofficial-build disclaimer row in both languages.</li>
+</ul>
+</section>
+<section>
+<h2>Known limitations</h2>
+<ul class="clean">
+<li><strong>Scriptlet coverage is 98.65%, not 100%.</strong> 5199 of 5270 <code>##+js(...)</code> rules in the enabled lists resolve; the remaining 71 rules are skipped because no matching scriptlet resource exists.</li>
+<li><strong>Reader mode is heuristic.</strong> It is offered for <code>http(s)</code> pages only (not the start page), uses Readability on a cloned document and may mis-extract unusual layouts; the Habr-specific header cleanup applies to <code>habr.com</code> only. Reader state is persisted for non-private tabs only and is dropped when the per-tab/total session caps are exceeded. Works in private tabs, but is not saved there.</li>
+<li><strong>Sandbox violation counting is off by default.</strong> Only fatal <code>SIGSYS</code> traps are recorded unconditionally; ERRNO refusals (W^X <code>EACCES</code>, deny-list <code>EPERM</code>) are counted only when <code>files/sandbox-count.flag</code> is enabled (developer options toggle). Statistics are per browser session and cover sandboxed processes only. The screen lives in developer options (five taps on Version in About). The seccomp filters remain a minimal W^X + deny-list mitigation, not a full allow-list sandbox.</li>
+<li><strong>Ad blocking lists come from their providers.</strong> EasyList/EasyPrivacy from easylist.to, Russian/Annoyances/Cookie lists from filters.adtidy.org. The classic <code>ruadlist.txt</code> from adblockplus.org is not reachable from Russia, so AdGuard Russian is used for the Russian list.</li>
+<li><strong>Unchanged from 0.3.4:</strong> six backing stores cost +29.7 MB Graphics and +27.7 MB total PSS compared with the four-store build in the Compositor process; 120 fps presented is measured on the Moto G60s with <code>cssanim.html?n=600</code> (rAF callbacks ~112–114/s); ICU data is trimmed to root/en/ru (+ en_US/en_GB/en_001/ru_RU) and other locales fall back to root/English; the ImageDecoder service still does not start on the device, so its seccomp filter is compile-checked only; password manager limits, no download speed limit, Failed downloads restart from scratch, pull-to-refresh uses a scroll-delta estimate, and <code>Temporal.Duration.round()</code> throws <code>RangeError</code> near a time zone transition that skips a whole day.</li>
+</ul>
+</section>
+<section>
+<h2>Upgrade notes</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>ladybird-0.3.5-arm64.apk</code>, versionName <code>0.3.5</code>, versionCode <strong>29</strong>, built-in updater. The updater manifest <code>https://tenlux.tech/ladybird/latest.json</code> now points to 0.3.5 (versionCode 29).</li>
+<li><strong>izzy build:</strong> <code>ladybird-0.3.5-izzy-arm64.apk</code>, versionName <code>0.3.5-izzy</code>, versionCode <strong>1025</strong>, <code>IZZY_BUILD=true</code> — no built-in updater and no REQUEST_INSTALL_PACKAGES; updates come from F-Droid. Both builds are arm64, Android 11+ (minSdk 30, targetSdk 35) and signed with the same TenLux release certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>), so they install as an update over 0.3.4 with user data kept.</li>
+<li><strong>Ad blocking settings migrate automatically.</strong> If content blocking is enabled, 0.3.5 rewrites the built-in list set (EasyList + EasyPrivacy + RU AdList (AdGuard Russian) + AdGuard Annoyances + AdGuard Cookie Notices) on startup and downloads the new lists. If content blocking is off, it stays off.</li>
+<li><strong>Reader mode:</strong> the new Settings → Reader mode section controls text size (15–26 px) and theme; open articles from the main menu → Reader mode. Restored reader tabs return to the original URL on Back.</li>
+<li><strong>Sandbox counters:</strong> off by default. Enable "Sandbox violation counting (W^X/deny)" in developer options, or create <code>files/sandbox-count.flag</code> in the app's external files directory, if you need refusal counters.</li>
+<li><strong>Unofficial build:</strong> Ladybird for Android 0.3.5 is an unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative; not an official release.</li>
+</ul>
+</section>
+<section>
+<h2>Files and verification</h2>
+<ul class="clean">
+  <li><strong>Main APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-arm64.apk">ladybird-0.3.5-arm64.apk</a> · 79,908,588 bytes (76.2 MiB) · versionName 0.3.5 · versionCode 29 · built-in updater · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-arm64.apk">GitHub</a></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-izzy-arm64.apk">ladybird-0.3.5-izzy-arm64.apk</a> · 79,908,136 bytes (76.2 MiB) · versionName 0.3.5-izzy · versionCode 1025 · separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid</li>
+  <li><strong>Main APK SHA-256:</strong> <code>b0bf6ffa7382006071d164d1581b41bce9030044494ad8b2cf965107c9ae4442</code></li>
+  <li><strong>izzy build SHA-256:</strong> <code>6471b02328a96f5de7ba973d79a5b2a87378434dc1f7e283ffe300f02c45ae14</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; both builds are signed with the same TenLux certificate (certificate SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>). Verify on the phone: <code>sha256sum ladybird-0.3.5-arm64.apk</code> or <code>sha256sum ladybird-0.3.5-izzy-arm64.apk</code> (or compare the checksum in a file manager).</li>
+  <li><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> This is not an official release.</li>
+</ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul class="clean">
+  <li><a href="/en/">Ladybird for Android main page</a> · <a href="/compat/">Site compatibility</a> · <a href="/fdroid/">F-Droid repository</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.5">GitHub release v0.3.5</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/public-notes-ru.md">Full notes (RU)</a></li>
+  <li>Earlier releases: <a href="/release-0.3.4/en/">0.3.4</a> — 120 Hz on Moto G60s, 3× smaller APK, async image decoding; <a href="/release-0.3.3/en/">0.3.3</a> — passwords M4, font-width fix, working W^X and media/rebind stability; <a href="/release-0.3.2/en/">0.3.2</a> — passwords (MVP), DNS-over-HTTPS, real vsync and the GPU compositor; <a href="/release-0.3.1/en/">0.3.1</a> — site permissions, Secure DNS (DoT), tab discarding and downloads with pause.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird for Android — unofficial build based on the Ladybird engine</span><span><a href="/en/">← Back to Ladybird</a> · <a href="/release-0.3.5/">Русский</a></span></div></footer>
+</div>
+</body>
+</html>

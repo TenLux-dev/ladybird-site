@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird для Android 0.3.5 — свои скриплеты, режим чтения и «Песочница на виду»</title>
+<meta name="description" content="Релиз Ladybird для Android 0.3.5 от 20.12.2026: исправленный адблок (RU-список ruAdListLocal + EasyPrivacy, AdGuard Russian, Annoyances, Cookie), своя BSD-2-Clause библиотека скриплетов ##+js(...) (22 скриплета, 13 алиасов, 5199/5270 правил = 98,65%), режим чтения на Readability 0.6.0 с сохранением после рестарта, «Песочница на виду» со счётчиками нарушений, параметризованный JS-timeout и loadHtml JNI. Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative. APK 79 908 588 Б (76,2 МиБ).">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.5/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.5/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.5/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.5/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird для Android 0.3.5 — свои скриплеты, режим чтения и «Песочница на виду»">
+<meta property="og:description" content="Релиз Ladybird для Android 0.3.5 от 20.12.2026: исправленный адблок и свои скриплеты, режим чтения, «Песочница на виду» со счётчиками нарушений. Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative. APK 76,2 МиБ.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.5/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; letter-spacing:-.01em; }
+  h3:first-child { margin-top:0; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  p { margin:0 0 12px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird для Android 0.3.5 (неофициальная сборка)",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.5",
+  "datePublished": "2026-12-20",
+  "url": "https://tenlux.tech/ladybird/release-0.3.5/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.5-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.5/",
+  "inLanguage": "ru",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "TenLux",
+    "url": "https://tenlux.tech/"
+  },
+  "description": "Что нового в Ladybird для Android 0.3.5: исправленный адблок (RU-список ruAdListLocal + EasyPrivacy, AdGuard Russian, Annoyances, Cookie), своя BSD-2-Clause библиотека скриплетов ##+js(...) (22 скриплета, 13 алиасов, 5199/5270 правил = 98,65%), режим чтения на Readability 0.6.0 с сохранением после рестарта, «Песочница на виду» со счётчиками нарушений, параметризованный JS-timeout и loadHtml JNI. Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative."
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/">Ladybird</a><a href="/en/">English</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Релиз · 20.12.2026 · TenLux</div>
+  <h1>Ladybird для Android 0.3.5<br>свои скриплеты, режим чтения и «Песочница на виду»</h1>
+  <p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Вышел 20 декабря 2026 года. Поверх 0.3.4: исправлен адблок и включены новые списки, правила <code>##+js(...)</code> инжектятся собственной BSD-2-Clause библиотекой скриплетов, режим чтения извлекает статьи и переживает рестарт, в «Для разработчиков» появилась «Песочница на виду» с живыми процессами и счётчиками нарушений, а таймаут JS-моста стал параметризованным и в Kotlin добавлен <code>loadHtml</code>.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-arm64.apk">Скачать APK (76,2 МиБ, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.5">GitHub-релиз v0.3.5</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/public-notes-ru.md">Полные заметки (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-izzy-arm64.apk">izzy-сборка (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.5</b><span>версия</span></div>
+    <div class="stat"><b>29</b><span>versionCode (izzy 1025)</span></div>
+    <div class="stat"><b>76,2 МиБ</b><span>APK · 79 908 588 Б · arm64 · Android 11+</span></div>
+    <div class="stat"><b>b0bf6ffa7382…</b><span>sha256 (standard)</span></div>
+  </div>
+</div>
+<section>
+<h2>Что нового</h2>
+<ul class="clean">
+<li><strong>Адблок: исправлен RU-список и включены новые списки</strong> 🛡 — русский список хранился под id, который конфликтовал со встроенным, и применялся ненадёжно. Теперь у него свой id <code>ruAdListLocal</code> («RU AdList (AdGuard Russian)», <code>https://filters.adtidy.org/extension/ublock/filters/1.txt</code>; <code>ruadlist.txt</code> с adblockplus.org из России недоступен, а AdGuard Russian открывается стабильно). Включены <strong>EasyPrivacy</strong>, <strong>AdGuard Russian</strong>, <strong>AdGuard Annoyances</strong> и <strong>AdGuard Cookie Notices</strong> вместе с EasyList. Существующие настройки блокировки мигрируют на новый набор при старте: если адблок был включён, встроенный список переписывается и новые списки скачиваются; если выключен — ничего не включается. В настройках теперь «Вкл (EasyList + EasyPrivacy + AdGuard)» и «EasyList + EasyPrivacy + RU + AdGuard, …».</li>
+<li><strong>Своя библиотека скриплетов для <code>##+js(...)</code></strong> 🧩 — правила <code>##+js(name, args...)</code> раньше разбирались, но не инжектились, потому что движку не передавались ресурсы. В 0.3.5 появилась <strong>собственная библиотека скриплетов TenLux</strong> (без стороннего кода скриплетов), лицензия <strong>BSD-2-Clause</strong>, код в <code>Libraries/LibFetch/ContentBlocker/Rust/resources/own/</code>. Имена, алиасы и конвенции аргументов следуют де-факто интерфейсу фильтр-листов (<code>set-constant</code>, <code>set-cookie</code>, <code>abort-on-property-read</code>, …).</li>
+<ul class="clean" style="margin-top:6px">
+<li><strong>22 скриплета и 13 алиасов</strong>: <code>abort-current-script</code>, <code>abort-on-property-read</code>, <code>abort-on-property-write</code>, <code>abort-on-stack-trace</code>, <code>addEventListener-defuser</code>, <code>adjust-setInterval</code>, <code>adjust-setTimeout</code>, <code>json-prune</code>, <code>no-setInterval-if</code>, <code>no-setTimeout-if</code>, <code>no-window-open-if</code>, <code>no-xhr-if</code>, <code>prevent-fetch</code>, <code>remove-attr</code>, <code>remove-class</code>, <code>remove-cookie</code>, <code>set-attr</code>, <code>set-constant</code>, <code>set-cookie</code>, <code>set-cookie-reload</code>, <code>set-local-storage-item</code>, <code>set-session-storage-item</code>. Общий runtime <code>tl-runtime.fn</code> захватывает нужные нативные функции до скриптов страницы; каждый вызов обёрнут в <code>try/catch</code>, чтобы сбой одного скриплета не останавливал остальные. Есть Node.js-тесты поведения и Rust-тесты.</li>
+<li><strong>Покрытие: 5199 из 5270 правил (98,65%)</strong> во включённых списках находят скриплет в библиотеке; оставшиеся 71 правило без ресурса пропускаются.</li>
+<li>Сгенерированный <code>own-resources.json</code> передаётся в adblock-rust через <code>Engine::use_resources</code> при создании блокировщика; движок возвращает скрипты для документа, <code>ContentBlocker.cpp</code> передаёт их в <code>Document</code>, и они инжектятся в main world страницы до её скриптов. Function-style ресурсы (<code>function tlSomething(args)</code>) заставляют adblock-rust генерировать один защищённый вызов на правило; permission = 0 у всех ресурсов, имён <code>trusted-</code> нет.</li>
+</ul>
+</ul>
+<ul class="clean">
+<li><strong>Режим чтения</strong> 📖 — в главном меню появился пункт <strong>«Режим чтения»</strong> для <code>http(s)</code>-страниц, когда вкладка не на стартовой и извлечение ещё не идёт. Статья извлекается в main world через <strong>Mozilla Readability 0.6.0</strong> (Apache-2.0, лежит в <code>res/raw</code> с notice) на клоне документа, чистится whitelist'ом тегов/атрибутов, с абсолютными URL и восстановлением ленивых картинок, и возвращается как JSON с <code>rid</code>. Таймаут evaluate — 12 с; исходная вкладка не меняется.</li>
+<ul class="clean" style="margin-top:6px">
+<li>Чистый HTML показывается через <code>loadHtml</code> (<code>about:srcdoc</code>) в той же вкладке: <strong>Back возвращает на исходную страницу</strong>, reload остаётся в ридере, адресная строка и сессия хранят исходный URL. Вкладки ридера не выгружаются tab LRU; режим работает и в приватных вкладках.</li>
+<li>Панель ридера: выход, <strong>A− / A+</strong>, цикл темы (<strong>авто / светлая / сепия / тёмная</strong>), <strong>поделиться</strong>. Размер шрифта и тема хранятся в <code>BrowserPrefs</code>; в настройках появился раздел <strong>«Режим чтения»</strong> с теми же размером текста (15–26 px) и темой.</li>
+<li><strong>Ридер переживает рестарт.</strong> В <code>SessionStore</code> добавлен опциональный reader-блок (санитизированный HTML статьи + метаданные + исходный URL) для не-приватных вкладок; формат обратно совместим с версией 1, есть лимиты на вкладку и общий объём, невалидные/несовпадающие блоки отбрасываются. После холодного старта ридер восстанавливается для активной вкладки и лениво для остальных через <code>loadHtml</code>, пересобирается с текущими шрифтом/темой и очищается при обычной навигации, выгрузке вкладки или уходе на стартовую. Back из восстановленного ридера ведёт на исходный URL.</li>
+<li>Для статей Habr метаданные шапки (<code>.stats</code>, <code>.tm-article-labels</code> и т.п.) вырезаются из клона до Readability; чистка только для <code>habr.com</code>.</li>
+</ul>
+</ul>
+<ul class="clean">
+<li><strong>«Песочница на виду» и счётчики нарушений</strong> 🧪 — в «Для разработчиков» появился экран <strong>«Песочница: процессы и seccomp»</strong>: живые процессы приложения через <code>ActivityManager</code> (роль/слот, реальный PID, PSS, uptime из <code>RunningServiceInfo</code>), статус seccomp/W^X по установленным флагам, информация о вкладках/сайтах WebContent из <code>ProcessSnapshot</code> движка через <code>SandboxBridge</code> JNI (приватные вкладки маскируются) и <strong>SIGKILL-демо</strong> для WebContent с подтверждением. Намеренный kill обходит путь фоновой смерти, поэтому показывается существующая шторка «Page crashed», а рестарт восстанавливает вкладки из сессии.</li>
+<ul class="clean" style="margin-top:6px">
+<li><strong>Общая статистика нарушений.</strong> <code>LibSandbox/SandboxStats</code> маппит <code>sandbox-stats.bin</code> во внутреннем filesDir приложения <code>MAP_SHARED</code> в каждом sandbox-процессе до установки seccomp: <strong>24 слота</strong> (PID, метка слота, профиль, реальное состояние установки, атомарные счётчики <code>total/fatal/wx/deny</code>) и <strong>32-записный seqlock-ring</strong> на слот. Записи только через атомики и обычные store — async-signal-safe, переживают <code>_exit(159)</code>.</li>
+<li><strong>Фатальные трепы</strong> (<code>SIGSYS</code> → <code>handle_sandbox_violation</code>) пишутся безусловно. <strong>ERRNO-отказы</strong> (W^X <code>EACCES</code>, deny-list <code>EPERM</code>) считаются только при наличии <code>files/sandbox-count.flag</code>: тогда отказ трепается через <code>counted_refusal_trap</code>, обработчик SIGSYS увеличивает счётчик и возвращает тот же errno; по умолчанию отказы остаются <code>SECCOMP_RET_ERRNO</code> (треп при заблокированном SIGSYS убивает процесс на Android). Подсчёт учитывают WebContent, Compositor и все helper-сервисы; Compositor теперь учитывает и <code>sandbox-debug.flag</code>. Флаг <strong>по умолчанию выключен</strong>, в шторке разработчика есть тумблер.</li>
+<li>Экран «Песочница» читает статистику в polling-executor и рисует блок <strong>«Нарушения»</strong>: итоги (total / fatal / W^X / deny-list), разбивка по процессам с реальным состоянием фильтра и <strong>последние 15 записей ring</strong> (время, роль/слот, PID, имя и номер syscall, вид). Нет данных — «Пока нет данных»; при выключенном подсчёте подсказка называет <code>sandbox-count.flag</code>. <code>SandboxBridge.nativeInitStats(filesDir)</code> вызывается в <code>LadybirdActivity</code> до <code>initNativeCode</code>: счётчики стартуют с нуля на сессию браузера, слоты умерших процессов прошлой сессии освобождаются. Мёртвые слоты держатся до конца сессии, чтобы фатальный выход оставался виден, и переиспользуются только когда заняты все. Одноразовые dev-флаги <code>sandbox-selftest.flag</code> и <code>sandbox-selftest-fatal.flag</code> позволяют QA впрыгнуть W^X-отказ <code>mprotect</code>, deny <code>socket(AF_INET)</code> и фатальный <code>ptrace</code>.</li>
+</ul>
+</ul>
+<ul class="clean">
+<li><strong>JS-мост: параметризованный таймаут и <code>loadHtml</code> JNI</strong> ⏱ — нативный guard-таймер моста <code>evaluateJavascript</code> (PW-138) был зашит как 1800 мс, и длинный скрипт молча терял результат. Теперь таймаут из Kotlin передаётся через JNI, а guard взводится на <strong>timeout + 300 мс</strong>; значения по умолчанию для <code>PasswordBridge</code> и HUD не изменились. Добавлен <code>nativeLoadHtml</code> на <code>WebView::ViewImplementation::load_html</code>: грузит <code>about:srcdoc</code>-документ в текущую вкладку и кладёт запись в историю, так что <strong>Back возвращает на исходную страницу</strong> (используется режимом чтения).</li>
+<li><strong>Дисклеймер «неофициальная сборка»</strong> 📄 — в «Настройках → О браузере» появилась статическая некликабельная строка <strong>«Неофициальная сборка»</strong> с текстом <strong>«Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.»</strong> (EN: "Unofficial build" — "Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative."). Она стоит сразу под строкой «Движок»; остальные строки не изменены. Те же формулировки — в README, на страницах сайта и в заметках. В docs-репо добавлен <code>NOTICE</code>: «Portions © 2026 TenLux. Ladybird engine © 2018-present the Ladybird developers, BSD-2-Clause.» Лицензия проекта остаётся BSD-2-Clause.</li>
+</ul>
+</section>
+<section>
+<h2>Проверка</h2>
+<ul class="clean">
+<li><strong>Финальная релизная сборка (standard, vc 29, 0.3.5):</strong> установка на Moto G60s <code>adb install -r</code> — Success; <code>dumpsys package</code> — versionName 0.3.5, versionCode 29; первый cold start на habr — LaunchState COLD, TotalTime 1421 мс, статья загрузилась (OCR), helper-процессы поднялись; в логе нет FATAL/SIGSEGV/VERIFICATION FAILED/UnsatisfiedLinkError/cannot locate symbol.</li>
+<li><strong>About на устройстве (OCR):</strong> «Версия 0.3.5», «Движок — Ladybird с Android-портом», строка «Неофициальная сборка — Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.»; обе строки (<code>settings_unofficial</code>, <code>settings_unofficial_title</code>) присутствуют в ресурсах APK в RU и EN.</li>
+<li><strong>Режим чтения на устройстве (OCR):</strong> статья habr открылась в чистом виде с панелью ридера (A− / A+, тема, поделиться), без шапки-метаданных и рекламных блоков.</li>
+<li><strong>Функции 0.3.5 проверены лидом и субагентами на Moto до релизной сборки:</strong> адблок и скриплеты (покрытие 5199/5270 = 98,65%), Reader mode (включая рестарт), «Песочница на виду» и счётчики нарушений, JS timeout/loadHtml.</li>
+<li><strong>Подпись и артефакты:</strong> оба APK прошли <code>apksigner verify</code> — сертификат TenLux (<code>CN=TenLux, O=TenLux</code>, SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>), 45 <code>.so</code>, arm64, minSdk 30 / targetSdk 35. standard: versionName 0.3.5, versionCode 29, <strong>79 908 588 Б (76,2 МиБ)</strong>, sha256 <code>b0bf6ffa7382006071d164d1581b41bce9030044494ad8b2cf965107c9ae4442</code>. izzy: versionName 0.3.5-izzy, versionCode 1025, <strong>79 908 136 Б (76,2 МиБ)</strong>, sha256 <code>6471b02328a96f5de7ba973d79a5b2a87378434dc1f7e283ffe300f02c45ae14</code>.</li>
+<li><strong>Состав:</strong> <code>2193899d92a</code> (0.3.4) + 8 коммитов до <code>59f43c55176</code> + release-коммит <code>77b79dbb4c0</code> (versionCode 29); в публичной серии патчей — 244 патча (добавлены 0240–0244).</li>
+</ul>
+</section>
+<section>
+<h2>Ограничения</h2>
+<ul class="clean">
+<li><strong>Покрытие скриплетов — 98,65%, не 100%.</strong> 5199 из 5270 правил <code>##+js(...)</code> во включённых списках находят ресурс; оставшиеся 71 правило пропускаются.</li>
+<li><strong>Режим чтения — эвристика.</strong> Предлагается только для <code>http(s)</code>-страниц (не для стартовой), использует Readability на клоне документа и может ошибиться на необычной вёрстке; чистка шапки Habr — только для <code>habr.com</code>. Состояние ридера сохраняется только для не-приватных вкладок и отбрасывается при превышении лимитов сессии на вкладку/общий объём. В приватных вкладках работает, но не сохраняется.</li>
+<li><strong>Подсчёт нарушений песочницы выключен по умолчанию.</strong> Безусловно пишутся только фатальные <code>SIGSYS</code>-трепы; ERRNO-отказы (W^X <code>EACCES</code>, deny-list <code>EPERM</code>) считаются только при <code>files/sandbox-count.flag</code> (тумблер в «Для разработчиков»). Статистика — на сессию браузера и только по sandbox-процессам. Экран — в «Для разработчиков» (5 тапов по «Версия» в «О браузере»). Фильтры seccomp остаются минимальной защитой W^X + deny-list, а не полным allow-list sandbox.</li>
+<li><strong>Списки адблока приходят от провайдеров:</strong> EasyList/EasyPrivacy с easylist.to, российский/Annoyances/Cookie — с filters.adtidy.org; классический <code>ruadlist.txt</code> с adblockplus.org из России недоступен, поэтому для RU-списка используется AdGuard Russian.</li>
+<li><strong>Без изменений с 0.3.4:</strong> 6 backing stores стоят +29,7 МБ Graphics и +27,7 МБ total PSS относительно 4-store сборки в процессе Compositor; 120 fps presented измерены на Moto G60s с <code>cssanim.html?n=600</code> (rAF ~112–114/с); ICU урезана до root/en/ru (+ en_US/en_GB/en_001/ru_RU), остальные локали падают на root/English; сервис ImageDecoder на устройстве не стартует, его seccomp-фильтр проверен только компиляцией; ограничения паролей, нет лимита скорости загрузок, Failed-загрузки начинаются заново, pull-to-refresh — оценка по прокрутке, <code>Temporal.Duration.round()</code> бросает <code>RangeError</code> у перехода часового пояса с пропуском целого дня.</li>
+</ul>
+</section>
+<section>
+<h2>Файлы и проверка</h2>
+<ul class="clean">
+  <li><strong>Основной APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-arm64.apk">ladybird-0.3.5-arm64.apk</a> · 79 908 588 Б (76,2 МиБ) · versionName 0.3.5 · versionCode 29 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-arm64.apk">GitHub</a></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/ladybird-0.3.5-izzy-arm64.apk">ladybird-0.3.5-izzy-arm64.apk</a> · 79 908 136 Б (76,2 МиБ) · versionName 0.3.5-izzy · versionCode 1025 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid</li>
+  <li><strong>SHA-256 основного APK:</strong> <code>b0bf6ffa7382006071d164d1581b41bce9030044494ad8b2cf965107c9ae4442</code></li>
+  <li><strong>SHA-256 izzy-сборки:</strong> <code>6471b02328a96f5de7ba973d79a5b2a87378434dc1f7e283ffe300f02c45ae14</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; обе сборки подписаны одним сертификатом TenLux (SHA-256 сертификата <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>). Проверка на телефоне: <code>sha256sum ladybird-0.3.5-arm64.apk</code> или <code>sha256sum ladybird-0.3.5-izzy-arm64.apk</code> (в файловом менеджере — по контрольной сумме).</li>
+  <li><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Это не официальный релиз.</li>
+</ul>
+</section>
+<section>
+<h2>Ссылки</h2>
+<ul class="clean">
+  <li><a href="/">Главная страница Ladybird для Android</a> · <a href="/compat/">Совместимость сайтов</a> · <a href="/fdroid/">F-Droid-репозиторий</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.5">GitHub-релиз v0.3.5</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.5/public-notes-ru.md">Полные заметки (RU)</a></li>
+  <li>Предыдущие релизы: <a href="/release-0.3.4/">0.3.4</a> — 120 Гц на Moto G60s, APK в 3 раза меньше, асинхронный декод картинок; <a href="/release-0.3.3/">0.3.3</a> — пароли M4, фикс font-width, рабочий W^X и стабильность media/rebind; <a href="/release-0.3.2/">0.3.2</a> — пароли (MVP), DNS-over-HTTPS, реальный vsync и GPU-композитор; <a href="/release-0.3.1/">0.3.1</a> — права сайтов, Secure DNS (DoT), выгрузка вкладок и загрузки с паузой.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird для Android — неофициальная сборка на движке Ladybird</span><span><a href="/">← К странице Ladybird</a> · <a href="/release-0.3.5/en/">English</a></span></div></footer>
+</div>
+</body>
+</html>
