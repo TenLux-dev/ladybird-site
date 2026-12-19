@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird для Android 0.3.2 — пароли, DNS-over-HTTPS, скорость и реальный vsync</title>
+<meta name="description" content="Релиз Ladybird для Android 0.3.2 от 19.12.2026: менеджер паролей, DNS-over-HTTPS, renderer v2 по умолчанию, реальный vsync и дешевле кадр анимаций, тумблер GPU-композитора, W^X для Compositor, исправления загрузок и pull-to-refresh. APK 235 840 992 Б (224,9 МиБ).">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.2/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.2/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.2/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.2/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird для Android 0.3.2 — пароли, DNS-over-HTTPS, скорость и реальный vsync">
+<meta property="og:description" content="Релиз Ladybird для Android 0.3.2 от 19.12.2026: менеджер паролей, DNS-over-HTTPS, реальный vsync, GPU-композитор, W^X для Compositor и исправления загрузок. APK 224,9 МиБ.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.2/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; letter-spacing:-.01em; }
+  h3:first-child { margin-top:0; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  p { margin:0 0 12px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird для Android 0.3.2",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.2",
+  "datePublished": "2026-12-19",
+  "url": "https://tenlux.tech/ladybird/release-0.3.2/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.2-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.2/",
+  "inLanguage": "ru",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/" },
+  "description": "Что нового в Ladybird для Android 0.3.2: менеджер паролей, DNS-over-HTTPS, реальный vsync, GPU-композитор, W^X для Compositor, исправления загрузок и pull-to-refresh."
+}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/">Ladybird</a><a href="/en/">English</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Релиз · 19.12.2026 · TenLux</div>
+  <h1>Ladybird для Android 0.3.2<br>пароли, DNS-over-HTTPS, скорость и реальный vsync</h1>
+  <p class="lead">Вышел 19 декабря 2026 года. Встроенный менеджер паролей (MVP), DNS-over-HTTPS в Secure DNS, renderer v2 по умолчанию, реальный vsync и более дешёвые кадры анимаций, тумблер GPU-композитора, W^X для :Compositor, исправления загрузок и pull-to-refresh, 46 новых иконок.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-arm64.apk">Скачать APK (224,9 МиБ, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.2">GitHub-релиз v0.3.2</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/public-notes-ru.md">Полные заметки (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-izzy-arm64.apk">izzy-сборка (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.2</b><span>версия</span></div>
+    <div class="stat"><b>26</b><span>versionCode (izzy 1023)</span></div>
+    <div class="stat"><b>224,9 МиБ</b><span>APK · 235 840 992 Б · arm64 · Android 11+</span></div>
+    <div class="stat"><b>e17a8f8030f7…</b><span>sha256 (standard)</span></div>
+  </div>
+</div>
+
+<section>
+<h2>Что нового</h2>
+<h3>🔐 Пароли (MVP)</h3>
+<ul class="clean">
+  <li><strong>Локальный сейф.</strong> Настройки → «Пароли»: логины и пароли хранятся локально. Записи шифруются <strong>AES-256-GCM</strong>; ключ генерируется и хранится в <strong>Android Keystore</strong>, разблокировка — через <strong>BiometricPrompt</strong> (отпечаток при сильной биометрии, иначе PIN/графический ключ/пароль устройства). Экран сейфа — <code>FLAG_SECURE</code> (без скриншотов и превью в недавних). Сейф пишется атомарно (temp → fsync → rename), предыдущая версия остаётся как <code>vault.bak</code>; папка <code>passwords/</code> исключена из облачного бэкапа Android и переноса на устройство.</li>
+  <li><strong>Экран сейфа:</strong> список, поиск, добавление, удаление, «Заблокировать», экспорт и импорт. Экспорт — JSON v1 или CSV (RFC 4180) в открытом виде, перед ним явное предупреждение. Импорт принимает JSON/CSV, обновляет дубли по <code>(origin, username)</code> и сообщает: добавлено / обновлено / пропущено. Сейф блокируется при уходе с экрана или из браузера, при выключении экрана и через 60 с бездействия.</li>
+  <li><strong>В браузере (HTTPS):</strong> после входа или регистрации шторка предлагает «Сохранить пароль?», а при другом пароле для известного логина — «Обновить пароль?». Показывает origin, логин и замаскированный пароль; «Не сейчас» пропускает, «Никогда для сайта» отключает предложения для этого origin. При заблокированном сейфе сохранение/обновление сначала просит разблокировку; долгий биометрический промпт больше не роняет сессию. Приватные вкладки не показывают пилюлю, не предлагают сохранить и ничего не записывают.</li>
+  <li><strong>Пилюля «Пароль».</strong> Фокус на поле пароля в форме входа показывает пилюлю с иконкой ключа. Тап (с разблокировкой при необходимости) выводит сохранённые логины для этого HTTPS-origin; выбор подставляет логин и пароль <strong>без отправки формы</strong>. Заблокированный сейф тоже показывает пилюлю и ведёт к разблокировке.</li>
+  <li><strong>Генератор пароля.</strong> На регистрации и формах нового пароля пилюля читается «Сгенерировать пароль». Генерирует 18 символов с хотя бы одной заглавной, строчной, цифрой и символом, исключая похожие <code>0 O o 1 l I</code>, и заполняет поля нового пароля и подтверждения (текущий пароль не трогает). Моноширинная шторка показывает пароль с кнопками «Другой» / «Скопировать» / «Готово»: «Другой» заменяет пароль в полях, «Скопировать» помечает буфер как чувствительный на Android 13+. Сгенерированный пароль сохраняется через обычную шторку сохранения/обновления.</li>
+</ul>
+
+<h3>🌐 DNS-over-HTTPS (Secure DNS)</h3>
+<ul class="clean">
+  <li>Настройки → Приватность → «Secure DNS»: теперь восемь вариантов — Выкл / <strong>Cloudflare DoH</strong> / <strong>Google DoH</strong> / <strong>Quad9 DoH</strong> / Cloudflare DoT (1.1.1.1) / Google DoT (dns.google) / Quad9 DoT (9.9.9.9) / Свой сервер (DoT, <code>host:port</code>, порт 853 по умолчанию).</li>
+  <li>DoH реализован по RFC 8484: POST с <code>application/dns-message</code> по HTTPS через libcurl к <code>cloudflare-dns.com</code>, <code>dns.google</code> или <code>dns.quad9.net</code>, порт 443, путь <code>/dns-query</code>.</li>
+  <li>Для DoH работают те же <strong>kill-switch</strong> (включён по умолчанию), опциональный переключатель «Fallback на системный DNS, если сервер недоступен» и экран <strong>«Secure DNS недоступен»</strong> с кнопками «Повторить» / «Разрешить системный DNS» / «Настройки Secure DNS», что и для DoT. После выбора сервера появляется предложение перезапуска (можно перезапустить сразу или позже); строка настроек показывает текущий выбор.</li>
+  <li>Проверено на Moto G60s: выбор Cloudflare DoH в UI → в лог <code>Setting DNS server to https://cloudflare-dns.com:443/dns-query (without local dnssec)</code>, habr открывается, крашей нет. С недоступным DoH <code>192.0.2.1:443</code> и выключенным fallback показывается экран «Secure DNS недоступен».</li>
+</ul>
+
+<h3>⚡ Скорость: реальный vsync и дешевле кадр</h3>
+<ul class="clean">
+  <li><strong>Реальный vsync.</strong> Новый <code>ChoreographerVSyncScheduler</code> для Android-композитора: тики от <code>AChoreographer</code> (<code>AChoreographer_postFrameCallback64</code>, через dlopen) в отдельном потоке <code>ALooper</code> вместо фиксированного таймера. Поток vsync паркуется в простое. Если Choreographer недоступен, первый vsync-проб не пришёл или включён developer switch — фолбэк на <code>TimerVSyncScheduler</code>.</li>
+  <li>Проверено на Moto G60s, 120 Гц: <code>VSYNC: Choreographer scheduler started</code>, <code>request_vsync refresh_rate=120</code>, <code>VSYNC-TICK delta_ns≈8.32 ms</code>; крашей нет.</li>
+  <li>Developer switches: <code>vsync-choreographer-off.flag</code> в <code>files/</code> приложения или <code>LADYBIRD_VSYNC=timer</code> — принудительный таймер; <code>vsync-trace.flag</code> или <code>LADYBIRD_VSYNC_TRACE=1</code> — лог дельт по тикам.</li>
+  <li><strong>Дешевле кадр.</strong> Main-thread работа пропускается для бесконечных compositor-driven анимаций, у которых тик уже пропущен (timeline, <code>procedures.update()</code>, события CSS-анимаций), и для стабильно приостановленных анимаций. Флаг сбрасывается любой процедурой анимации (play, pause, seek, cancel, reverse, updateTiming) и при настройке наблюдения/слушателей, поэтому события анимаций, <code>getComputedStyle()</code>, pause/play/seek и конечные анимации продолжают работать.</li>
+  <li><strong>QuadPlan-кэш попадает на анимациях:</strong> ключ использует копию без animation samples (<code>copy_without_animation_samples()</code>) вместо номера сэмпла, поэтому план для страницы с 600 анимациями больше не пересобирается каждый кадр. Run→quad CSR и кандидаты opaque big-fill строятся один раз на план, хэш display-list считается один раз на неизменяемый список; <code>draw_quad_plan</code> переиспользует scratch-буферы; split-таймеры в наносекундах.</li>
+  <li><strong>Замер на Moto G60s</strong> (<code>cssanim.html?n=600</code>, 600 transform-анимаций + rAF): WebContent main-thread CPU <strong>56,6% → 44,7%</strong>, FRAME-COST p50 <strong>2,4 → 1,4–1,6 мс</strong>, present p50 <strong>~2,1 → 1,1–1,3 мс</strong>.</li>
+</ul>
+
+<h3>Renderer v2 по умолчанию</h3>
+<ul class="clean">
+  <li>Быстрый путь renderer v2 (QuadPlan cache, content cache, one-layer/damage) теперь <strong>включён по умолчанию</strong>, включая чистую установку без флагов. Отключение — файл <code>renderer-v2-off.flag</code> в <code>files/</code> приложения (или legacy <code>renderer-v2.flag</code> = <code>0</code>/<code>off</code>/<code>false</code>) и полный перезапуск. <code>gpu-compositor-off.flag</code> остаётся отдельным переключателем GPU/CPU.</li>
+  <li>Legacy <code>renderer-v2.flag</code> по-прежнему принимается и держит renderer v2 включённым; удаление флага больше не выключает быстрый путь.</li>
+</ul>
+
+<h3>🖥 GPU-композитор и тумблер аппаратного ускорения</h3>
+<ul class="clean">
+  <li>GPU-композитинг (Skia Ganesh на Vulkan с zero-copy AHB-презентацией) включён по умолчанию. Настройки → «Вид» → <strong>«Аппаратное ускорение (GPU-композитор)»</strong>: Вкл/Выкл, переключение перезапускает браузер. «Выкл» создаёт <code>gpu-compositor-off.flag</code> и использует CPU bitmap-путь; включение обратно удаляет off/on/failed-флаги и повторяет попытку GPU. <code>gpu-compositor-active.flag</code> — маркер состояния, а не переключатель.</li>
+  <li>Замер на Moto G60s, GPU против CPU fallback: <code>cssanim.html?n=600</code> — <strong>61–62 против ~29</strong> presented fps (~2,1×); <code>ugly-mixed.html</code> — <strong>120 против ~79–80</strong> fps. На CPU-пути тестовый HUD показывает <code>presented: n/a</code>.</li>
+</ul>
+
+<h3>🛠 Память и устойчивость</h3>
+<ul class="clean">
+  <li>Бюджет декодированных кадров картинок, которые не отрисовываются, снижен с 128 MiB до <strong>16 MiB</strong>. На ленте из 24 картинок RSS после скрытия ленты упал с <strong>394 до 227 МБ</strong>; после возврата все 24 загрузились.</li>
+  <li><code>Temporal.Duration.round()</code> у границ часовых поясов больше не крашит: округляет корректно или бросает <code>RangeError</code>, если часовой пояс пропускает целый день. QA: 16/16.</li>
+  <li>Async-генераторы возобновляются после stack overflow: <code>next()</code>, <code>return()</code> и <code>throw()</code> больше не оставляют промисы висеть. QA: 1500/1500, 300 overflow-ошибок обработано.</li>
+  <li>Битые CSS-селекторы в групповых правилах (<code>@media</code>, <code>@supports</code>, <code>@layer</code>, <code>@container</code>, вложенные правила) отбрасываются, как и на верхнем уровне; больше не проглатывают следующие правила. QA: 36/36.</li>
+  <li>Неудачный запуск Compositor повторяется через секунду вместо краша браузера; повторные неудачи идут по существующему crash-restart-бюджету и заканчиваются CPU-отрисовкой. Счётчик crash-loop считает только краши подряд: если Compositor проработал ≥60 с, счётчик сбрасывается. (На устройстве не проверялось — см. ограничения.)</li>
+</ul>
+
+<h3>🛡 Безопасность: W^X для :Compositor</h3>
+<ul class="clean">
+  <li>Android-процесс <code>:Compositor</code> при старте ставит W^X-only seccomp-фильтр: <code>mmap</code>, <code>mmap2</code>, <code>mprotect</code>, <code>pkey_mprotect</code> с одновременно <code>PROT_WRITE</code> и <code>PROT_EXEC</code> получают <code>EACCES</code>; SysV shared memory (<code>shmget</code>/<code>shmat</code>/<code>shmdt</code>/<code>shmctl</code>) и <code>personality(READ_IMPLIES_EXEC)</code> запрещены. Нормальный переход <code>mprotect(W) → mprotect(RX)</code>, используемый wasm, разрешён.</li>
+  <li>Песочница WebContent больше не разрешает pkey-based W+X и запрещает W+X так же. Оставшиеся W+X-исключения в desktop policy компилируются только для desktop. Ожидаемая строка в logcat: <code>SANDBOX-WX: writable+executable memory refused</code>. Аварийный выключатель — <code>files/sandbox-compositor-wx-off.flag</code>.</li>
+</ul>
+
+<h3>⬇️ Загрузки</h3>
+<ul class="clean">
+  <li>Ложная шторка «Загрузка уже идёт» убрана: устаревший счётчик удалён, проверка использует реальное состояние движка (InProgress / Paused).</li>
+  <li>Шторка установки уже скачанного файла: «Файл уже скачан. Установить приложение?» с кнопками «Установить» / «Не сейчас». «Не сейчас», закрытие шторки и Back только закрывают её; скачанный файл больше не удаляется.</li>
+  <li>Экран «Загрузки» обновляется сразу после удаления, отмены или завершения загрузки — устаревших строк не остаётся.</li>
+  <li>События движка загрузок пишутся в logcat под тегом <code>LBDownload</code>: <code>download_added</code>, <code>download_updated</code>, <code>download_removed</code>.</li>
+</ul>
+
+<h3>🎨 Pull-to-refresh, иконки и тестовый HUD</h3>
+<ul class="clean">
+  <li>Pull-to-refresh запускается только когда страница у верха и жест направлен вниз. Прокрутка вверх после прокрутки вниз (в т. ч. сразу после флинга вниз) возвращает страницу, а не показывает пилюлю обновления; потянуть вниз у верха по-прежнему обновляет, а возврат к верху в пределах одного жеста снова взводит refresh. (Позиция у верха — всё ещё оценка по дельте прокрутки, а не реальный scroll offset из движка.)</li>
+  <li>46 новых векторных иконок: буквенные аватары-заглушки в меню, шторках и настройках заменены на подходящие иконки (закладка, вставка, поиск по странице, версия для ПК, DNS, палитра, тема, ключ, щит, батарея и т. д.). Выбранный пункт отмечается галочкой вместо точки; статусы фоновой работы — иконками check/cancel/help вместо текстовых глифов; у Cloudflare / Google / Quad9 — узнаваемые значки провайдеров; вкладки и частые сайты без favicon получают глобус. Иконка инкогнито — нарисованные шляпа, очки и плащ, используется для строки приватной вкладки в переключателе, кнопки вкладок и пункта «Новая приватная вкладка». Пилюля паролей и шторки используют векторные иконки вместо эмодзи ключа.</li>
+  <li>Тестовые страницы <code>cssanim.html</code> и <code>ugly-mixed.html</code>: в HUD вторая строка <code>presented: &lt;fps&gt;</code> рядом с <code>rAF: &lt;fps&gt;</code>. Значения — из реальных swapchain-презентов композитора по существующему control IPC раз в секунду; <code>n/a</code> на CPU-пути или без статистики; если обновления прекратились на 3 с, тоже <code>n/a</code>.</li>
+</ul>
+</section>
+
+<section>
+<h2>Исправления</h2>
+<ul class="clean">
+  <li><strong>Загрузки:</strong> ложная шторка «Загрузка уже идёт» убрана; «Не сейчас» больше не удаляет скачанный файл; список «Загрузок» обновляется сразу после удаления/отмены; события <code>LBDownload</code> для add/update/remove.</li>
+  <li><strong>Secure DNS:</strong> добавлены DoH-пресеты; kill-switch, fallback и экран «Secure DNS недоступен» распространены на DoH; DoT-пресеты и «Свой сервер» сохранены. Сломанный <code>https</code>-конфиг без <code>path</code> считается системным DNS на обеих сторонах и больше не вызывает ложный kill-switch.</li>
+  <li><strong>Пароли:</strong> разблокировка не слетает во время долгого BiometricPrompt (промпт 105 с — пароль сохранён); заблокированная пилюля ведёт к разблокировке; при заблокированном сейфе для известного логина показывается «Обновить пароль?» и тост «Пароль обновлён» (через несекретный <code>PasswordIndex</code> с id, origin и username).</li>
+  <li><strong>Pull-to-refresh:</strong> оценка прокрутки использовала дельту пальца с неверным знаком; теперь используется wheel-дельта, и PTR дополнительно требует быть у верха в момент движения.</li>
+  <li><strong>Renderer v2:</strong> включён по умолчанию; <code>renderer-v2-off.flag</code> отключает.</li>
+  <li><strong>Compositor:</strong> неудачный запуск повторяется через секунду, а не фатален; crash-loop сбрасывается после 60 с стабильной работы; W^X-only seccomp-фильтр для <code>:Compositor</code>; pkey-based W+X убран из песочницы WebContent.</li>
+  <li><strong>Анимации:</strong> флаг пропуска кадра сбрасывается на play/pause/seek — пропущенная, а затем приостановленная или возобновлённая анимация не замирает.</li>
+  <li><strong>CSS:</strong> битые селекторы в групповых правилах отбрасываются, а не ломают следующие правила.</li>
+  <li><strong>Temporal.Duration.round():</strong> нет краша у границ часовых поясов; корректное округление, <code>RangeError</code> только если пропущен целый день.</li>
+  <li><strong>Async-генераторы:</strong> возобновляются после stack overflow; последующие <code>next()</code>/<code>return()</code>/<code>throw()</code> оседают.</li>
+  <li><strong>Память:</strong> декодированные кадры отбрасываются при 16 MiB вместо 128 MiB.</li>
+  <li><strong>GPU:</strong> тумблер аппаратного ускорения пишет/удаляет проверенный <code>gpu-compositor-off.flag</code> и перезапускает процесс; включение обратно также очищает <code>gpu-compositor-failed.flag</code> для новой попытки GPU.</li>
+</ul>
+</section>
+
+<section>
+<h2>Производительность</h2>
+<p class="sub">Moto G60s, 120 Гц, <code>cssanim.html?n=600</code>, renderer v2 включён:</p>
+<table class="perf">
+<thead><tr><th>Метрика</th><th>Было</th><th>Стало</th></tr></thead>
+<tbody>
+<tr><td>WebContent main-thread CPU</td><td>56,6%</td><td>44,7%</td></tr>
+<tr><td>FRAME-COST p50</td><td>2,4 мс</td><td>1,4–1,6 мс</td></tr>
+<tr><td>present p50</td><td>~2,1 мс</td><td>1,1–1,3 мс</td></tr>
+</tbody>
+</table>
+<ul class="clean">
+  <li>Прирост анимаций — из пропуска main-thread проходов (timeline/procedures/CSS-события) для пропущенных compositor-driven и paused анимаций и из попаданий QuadPlan-кэша, кэшированных run-CSR/big-fill кандидатов, переиспользуемых scratch-буферов и ns-таймеров.</li>
+  <li>Реальный vsync заменил таймер и даёт тики с частотой дисплея (120 Гц на Moto), но сам по себе не является исправлением fps.</li>
+  <li>GPU-композитор против CPU fallback на Moto: <code>cssanim.html?n=600</code> — 61–62 против ~29 presented fps; <code>ugly-mixed.html</code> — 120 против ~79–80 fps. GPU по умолчанию; CPU — новый тумблер в настройках (или <code>gpu-compositor-off.flag</code>).</li>
+  <li>120 fps на Moto G60s без касаний нестабильны: первые ~26 с — 97–112 fps, затем большие ядра сбрасываются до 835 МГц и presented fps возвращается к 60–61. Касания включают MediaTek touch boost (2050 МГц) и возвращают 114–120 fps. Устойчивых 120 fps на 774–835 МГц пока нет.</li>
+  <li>Регресс изменений анимаций (pause/play/inline, seek, cancel, restart, <code>animationend</code>, <code>getComputedStyle</code> в rAF 580/580, <code>setInterval</code> 99%, визуальное движение, habr): 11/11 PASS; LBSwap 95–120.</li>
+  <li>Счётчики <code>QUADPLAN-CACHE</code> — только диагностика (gpu-diag), в обычных запусках выключены.</li>
+</ul>
+</section>
+
+<section>
+<h2>Проверено</h2>
+<ul class="clean">
+  <li><strong>Moto G60s, 120 Гц:</strong> на <code>cssanim?n=600</code> WebContent main 56,6% → 44,7%, FRAME-COST p50 1,42–1,58 мс, present p50 1,14–1,31 мс; <code>VSYNC: Choreographer scheduler started</code>, <code>request_vsync refresh_rate=120</code>, <code>VSYNC-TICK delta_ns≈8324xxx</code> (120 Гц); крашей нет. Первые ~26 с LBSwap 97–112 fps, затем 60–61 на 835 МГц, после касаний (MTK touch boost) снова 114–120.</li>
+  <li><strong>GPU vs CPU:</strong> <code>cssanim?n=600</code> — 61–62 против ~29 presented fps; <code>ugly-mixed</code> — 120 против ~79–80. Регресс анимаций 11/11 PASS.</li>
+  <li><strong>Secure DNS:</strong> Cloudflare DoH выбран в UI → <code>Setting DNS server to https://cloudflare-dns.com:443/dns-query (without local dnssec)</code>, habr открывается, крашей нет; kill-switch с недоступным <code>192.0.2.1:443</code> и выключенным fallback → заглушка «Secure DNS недоступен».</li>
+  <li><strong>Пароли (Tecno KL7, Android 14):</strong> сейф на биометрии; сохранение с промптом &gt;100 с → тост «Пароль сохранён»; обновление пароля → «Пароль обновлён»; locked-пилюля → разблокировка → подстановка; генератор 18 символов («Другой» / «Скопировать» / «Готово») → регистрация → сохранение. Секретов в logcat нет.</li>
+  <li><strong>Апстрим-фиксы:</strong> Temporal 16/16, async-генераторы 1500/1500, CSS 36/36, картинки RSS 394 → 227 МБ после скрытия, habr открывается.</li>
+</ul>
+</section>
+
+<section>
+<h2>Честные ограничения</h2>
+<div class="card"><h3>@font-face с диапазоном font-width по-прежнему крашит</h3><p>Апстрим-фикс не собрался в этом дереве и был откатан, поэтому в 0.3.2 его нет.</p></div>
+<div class="card"><h3>Пароли — MVP</h3><p>Записи нельзя редактировать в сейфе (обновление — через «Обновить пароль?» в браузере или импорт). Экспорт только открытый JSON/CSV, шифрованного экспорта нет. Контракт бэкенда TenVault ещё не реализован — только локальный сейф. Без защищённой блокировки экрана (биометрия или PIN/графический ключ/пароль) сохранение невозможно: приложение отказывается создавать сейф и показывает ошибку. У списка «Никогда для сайта» пока нет управления (сбрасывается очисткой данных приложения). Детект паролей — верхнеуровневые HTTPS-документы и первая форма входа/регистрации на странице; iframe и Shadow DOM не сканируются, успешный вход определяется эвристически по смене URL или исчезновению формы пароля.</p></div>
+<div class="card"><h3>DoH: без Auto/DDR и CNAME</h3><p>Авто-определение транспорта (Auto/DDR) и резолв CNAME не входят. DoH доступен через пресеты Cloudflare, Google и Quad9; свой DoH-хост/путь можно задать только правкой <code>Settings.json</code>, не из интерфейса.</p></div>
+<div class="card"><h3>120 fps на Moto G60s нестабильны без касаний</h3><p>97–112 fps первые ~26 с, затем 60–61 fps на 774–835 МГц; MediaTek touch boost возвращает 114–120 fps, пока экран трогают. Устойчивых 120 fps на 774–835 МГц нет.</p></div>
+<div class="card"><h3>Загрузки</h3><p>Лимит скорости загрузок не реализован (в движке нет throttle). «Продолжить» для Failed-загрузки начинает её с нуля; реальное докачивание работает для Paused-загрузок при поддержке range. APK около 235 МБ — фактически 235 840 992 Б (224,9 МиБ).</p></div>
+<div class="card"><h3>Compositor: повтор запуска и W^X</h3><p>Повтор запуска Compositor и счётчик crash-loop включены в сборку, но на устройстве не проверялись. W^X-фильтр Compositor — минимальная seccomp-политика (блокирует только W+X-маппинги, SysV shared memory и <code>READ_IMPLIES_EXEC</code>), а не полная Android-песочница; остальные helper-процессы без seccomp. Если GPU-драйверу нужен W+X — выключить <code>files/sandbox-compositor-wx-off.flag</code>.</p></div>
+<div class="card"><h3>Pull-to-refresh — оценка по дельте прокрутки</h3><p>Движок не отдаёт реальный scroll offset через JNI: на коротких/нескроллируемых страницах первый pull после свайпа вверх может понадобиться длиннее или повторить; устаревшая оценка после history или in-page navigation может дать ранний или пропущенный refresh.</p></div>
+<div class="card"><h3>Temporal.Duration.round() у пропуска целого дня</h3><p>Бросает <code>RangeError</code> для длительностей у перехода часового пояса, пропускающего целый день (например, Samoa/Apia); апстрим следует текущему Temporal proposal до стабилизации спецификации.</p></div>
+</section>
+
+<section>
+<h2>Файлы и проверка</h2>
+<ul class="clean">
+  <li><strong>Основной APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-arm64.apk">ladybird-0.3.2-arm64.apk</a> · 235 840 992 Б (224,9 МиБ) · versionName 0.3.2 · versionCode 26 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-arm64.apk">GitHub</a></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-izzy-arm64.apk">ladybird-0.3.2-izzy-arm64.apk</a> · 235 840 992 Б (224,9 МиБ) · versionName 0.3.2-izzy · versionCode 1023 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid</li>
+  <li><strong>SHA-256 основного APK:</strong> <code>e17a8f8030f75ec6787bda34de333a9c9b261478736092374c2a0eb2acfc5626</code></li>
+  <li><strong>SHA-256 izzy-сборки:</strong> <code>c0a1ee20f987f5cb745e36adb89ba7c9fe8729d0c964479d97c5a9ef0ff86ce7</code></li>
+  <li>Android 11+, arm64; обе сборки подписаны одним сертификатом TenLux. Проверка на телефоне: <code>sha256sum ladybird-0.3.2-arm64.apk</code> или <code>sha256sum ladybird-0.3.2-izzy-arm64.apk</code> (в файловом менеджере — по контрольной сумме).</li>
+</ul>
+</section>
+
+<section>
+<h2>Ссылки</h2>
+<ul class="clean">
+  <li><a href="/">Главная страница Ladybird для Android</a> · <a href="/compat/">Совместимость сайтов</a> · <a href="/fdroid/">F-Droid-репозиторий</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.2">GitHub-релиз v0.3.2</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/public-notes-ru.md">Полные заметки (RU)</a></li>
+  <li>Предыдущие релизы: <a href="/release-0.3.1/">0.3.1</a> — права сайтов, Secure DNS (DoT), выгрузка вкладок и загрузки с паузой; <a href="https://tenlux.tech/ladybird/release-0.2.11/">0.2.11</a> — тёмная тема для сайтов, GPC, автозапуск; <a href="https://tenlux.tech/ladybird/release-0.2.10/">0.2.10</a> — скорость 2D-анимаций.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird для Android</span><span><a href="/">← К странице Ladybird</a> · <a href="/release-0.3.2/en/">English</a></span></div></footer>
+</div>
+</body>
+</html>

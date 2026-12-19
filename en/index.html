@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ladybird 0.3.1 for Android — a TenLux browser</title>
-<meta name="description" content="Unofficial Ladybird 0.3.1 engine port for Android: native LibWeb, Vulkan compositor, site permissions, Secure DNS, tab discarding and downloads with pause. 224.5 MiB (235,400,082 bytes) APK, no store needed.">
+<title>Ladybird 0.3.2 for Android — a TenLux browser</title>
+<meta name="description" content="Unofficial Ladybird 0.3.2 engine port for Android: native LibWeb, password manager, DNS-over-HTTPS, real vsync, GPU compositor, site permissions and downloads with pause. 224.9 MiB (235,840,992 bytes) APK, no store needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tenlux.tech/ladybird/en/">
 <meta property="og:site_name" content="TenLux">
-<meta property="og:title" content="Ladybird 0.3.1 for Android — a TenLux browser">
-<meta property="og:description" content="Unofficial Ladybird 0.3.1 engine port for Android: native LibWeb, Vulkan compositor, site permissions, Secure DNS, tab discarding and downloads with pause. 224.5 MiB (235,400,082 bytes) APK, no store needed.">
+<meta property="og:title" content="Ladybird 0.3.2 for Android — a TenLux browser">
+<meta property="og:description" content="Unofficial Ladybird 0.3.2 engine port for Android: native LibWeb, password manager, DNS-over-HTTPS, real vsync, GPU compositor, site permissions and downloads with pause. 224.9 MiB (235,840,992 bytes) APK, no store needed.">
 <meta property="og:image" content="https://tenlux.tech/ladybird/og-0.2.0-en.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ladybird 0.3.1 for Android — a TenLux browser">
-<meta name="twitter:description" content="Unofficial Ladybird 0.3.1 engine port for Android: native LibWeb, Vulkan compositor, site permissions, Secure DNS, tab discarding and downloads with pause. 224.5 MiB (235,400,082 bytes) APK, no store needed.">
+<meta name="twitter:title" content="Ladybird 0.3.2 for Android — a TenLux browser">
+<meta name="twitter:description" content="Unofficial Ladybird 0.3.2 engine port for Android: native LibWeb, password manager, DNS-over-HTTPS, real vsync, GPU compositor, site permissions and downloads with pause. 224.9 MiB (235,840,992 bytes) APK, no store needed.">
 <meta name="twitter:image" content="https://tenlux.tech/ladybird/og-0.2.0-en.png">
 <link rel="canonical" href="https://tenlux.tech/ladybird/en/">
 <link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/">
@@ -171,9 +171,9 @@
   "name": "Ladybird for Android",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "Android 11+",
-  "softwareVersion": "0.3.1",
+  "softwareVersion": "0.3.2",
   "url": "https://tenlux.tech/ladybird/en/",
-  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.1-arm64.apk",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.2-arm64.apk",
   "inLanguage": "en",
   "isAccessibleForFree": true,
   "publisher": {
@@ -195,7 +195,7 @@
    "name": "How do I download and install Ladybird on Android?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Fetch the 224.5 MiB (235,400,082 bytes) APK from the download page and run it. Android will ask you to allow installation from unknown sources for your file manager. Alternatively, add the TenLux F-Droid repository and let the client pull new builds for you."
+    "text": "Fetch the 224.9 MiB (235,840,992 bytes) APK from the download page and run it. Android will ask you to allow installation from unknown sources for your file manager. Alternatively, add the TenLux F-Droid repository and let the client pull new builds for you."
    }
   },
   {
@@ -216,7 +216,7 @@
   },
   {
    "@type": "Question",
-   "name": "Why does the APK weigh 224.5 MiB?",
+   "name": "Why does the APK weigh 224.9 MiB?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "It carries a full independent rendering engine, a Vulkan/Skia compositor and the embedded EasyList filter lists. The code does not lean on system browser libraries, so dependencies are linked statically. That bulk is the cost of running without outside components."
@@ -235,7 +235,7 @@
    "name": "Does the browser collect my data?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "History, searches and device identifiers are not sent anywhere. The network is used for the site you open, the version check against the update server and — when Secure DNS is enabled — queries to the DNS server you chose. There is no telemetry and no advertising ID; crash reports leave the device only when you send them."
+    "text": "History, searches and device identifiers are not sent anywhere. Saved passwords stay only on the device in the encrypted vault (AES-256-GCM, key in Android Keystore) and are never sent anywhere. The network is used for the site you open, the version check against the update server and — when Secure DNS (DoT or DoH) is enabled — queries to the DNS server you chose. There is no telemetry and no advertising ID; crash reports leave the device only when you send them."
    }
   },
   {
@@ -274,16 +274,16 @@
 
 <div class="hero wrap">
   <img class="hero-phone" src="/hero-phones-owner.png" alt="Ladybird для Android" width="420" height="390" loading="eager">
-  <span class="eyebrow">● TenLux build · 0.3.1 · arm64</span>
+  <span class="eyebrow">● TenLux build · 0.3.2 · arm64</span>
   <h1>Ladybird for Android — an independent engine<br><span class="accent">in your pocket</span></h1>
   <p class="lead">
-    Not Chromium and not WebKit: our own LibWeb engine. Tabs, history, popups, downloads with pause and resume, site permissions and Secure DNS, H.264/H.265 video and audio, fullscreen playback, color emoji — in the dark Lucent interface.
+    Not Chromium and not WebKit: our own LibWeb engine. Tabs, history, downloads with pause and resume, site permissions, a password manager and DNS-over-HTTPS, H.264/H.265 video and audio, GPU compositor with real vsync — in the dark Lucent interface.
   </p>
   <div class="actions">
     <a class="btn" href="#download">Download APK</a>
     <a class="btn ghost" href="#features">What works</a>
   </div>
-  <p class="meta">Android 11+ · arm64 · 224.5 MiB · signed by TenLux · free</p>
+  <p class="meta">Android 11+ · arm64 · 224.9 MiB · signed by TenLux · free</p>
   <figure class="shot">
     <img src="../screenshots/05-desktop-github.png" alt="Ladybird for Android showing GitHub in desktop site mode" loading="lazy">
   </figure>
@@ -291,51 +291,68 @@
 
 <section id="new">
   <div class="wrap">
-    <h2>What's new in 0.3.1</h2>
-    <p class="sub">Site permissions, Secure DNS, reliable sessions with tab discarding, and downloads with pause. APK 235,400,082 bytes (224.5 MiB).</p>
+    <h2>What's new in 0.3.2</h2>
+    <p class="sub">A password manager, DNS-over-HTTPS, real vsync, the GPU compositor and W^X for Compositor. Released 19 December 2026. APK 235,840,992 bytes (224.9 MiB).</p>
     <div class="grid">
-      <div class="card"><h3>🏠 Home button</h3><p>A new Home button on the bottom bar next to Reload returns the current tab to the start page.</p></div>
-      <div class="card"><h3>Site permissions</h3><p>Settings → "Site permissions": a list of sites with saved decisions, search, and four permissions per site — camera, geolocation, microphone, notifications — with Ask / Allow / Block. Revoking one permission no longer resets the other permissions of that site; "Reset all" clears every decision. Choosing Allow asks for the Android runtime permission first, and the permission prompt card closes properly when the page cancels the request.</p></div>
-      <div class="card"><h3>Secure DNS (DNS-over-TLS)</h3><p>Settings → Privacy → "Secure DNS": Off / Cloudflare 1.1.1.1 / Google dns.google / Quad9 9.9.9.9 / Custom server (<code>host:port</code>, default port 853); applies after a restart. Kill-switch is ON by default: if the secure DNS server is unreachable, the browser does not fall back to the system DNS. Optional "Fallback to system DNS if server is unreachable" for captive portals and networks that block port 853. When the kill-switch is active and the main frame fails to load, a clear "Secure DNS is unavailable" screen shows the server address and buttons: Retry, Allow system DNS (turns fallback on and restarts) and Secure DNS settings.</p></div>
-      <div class="card"><h3>Sessions and tab discarding</h3><p>The new atomic session store saves URLs, titles, the active tab and tab order; private tabs are never written. Restore is lazy: the active tab loads first, the rest on demand. Inactive tabs can be discarded on memory pressure or after a timeout (Off / 30 min / 2 h / 24 h) — the least recently used hidden tabs are freed first. The active tab, audio playback, open dialogs and permission prompts are protected. Returning to a discarded tab reloads it from its URL; intentional discarding never shows the false "Page crashed" sheet.</p></div>
-      <div class="card"><h3>Downloads</h3><p>Settings → Downloads → "Download threads": 1 / 2 / 4 / Auto (4), applied to the engine's FileDownloader without a restart (multi-connection downloading when the server supports it). The Downloads screen shows progress %, speed, connection count, status/error and buttons Pause, Continue, Cancel and Dismiss. Paused downloads are restored after a restart.</p></div>
+      <div class="card"><h3>🔐 Passwords (MVP)</h3><p>Settings → Passwords: a local encrypted vault for logins (AES-256-GCM, key in Android Keystore, unlock by biometrics or PIN/pattern/password, <code>FLAG_SECURE</code>). In the browser — "Save password?" / "Update password?" sheets, the Password pill fills login and password without submitting the form, Not now and Never for this site; private tabs are never stored. The 18-character generator (upper, lower, digits, symbols; no look-alikes 0/O/o/1/l/I) with Another / Copy / Done fills the new-password fields itself.</p></div>
+      <div class="card"><h3>🌐 DNS-over-HTTPS</h3><p>Secure DNS now offers Cloudflare DoH, Google DoH and Quad9 DoH next to the DoT options and Custom server; DoH is RFC 8484 (POST <code>application/dns-message</code> over HTTPS). The same kill-switch (on by default), system-DNS fallback and "Secure DNS is unavailable" screen apply.</p></div>
+      <div class="card"><h3>⚡ Speed: real vsync</h3><p>Choreographer on a dedicated ALooper thread with timer fallback; main-thread work skipped for infinite compositor-driven and paused animations; the QuadPlan cache hits on animations again. On Moto G60s <code>cssanim?n=600</code>: WebContent main CPU 56.6% → 44.7%, FRAME-COST p50 2.4 → 1.4–1.6 ms, present p50 ~2.1 → 1.1–1.3 ms. Renderer v2 is on by default (opt out with <code>renderer-v2-off.flag</code>).</p></div>
+      <div class="card"><h3>🖥 GPU compositor</h3><p>On by default. Settings → View now has a "Hardware acceleration (GPU compositor)" toggle (On/Off, restarts the browser). On Moto <code>cssanim?n=600</code> — 61–62 presented fps vs ~29 on CPU; <code>ugly-mixed</code> — 120 vs ~79–80.</p></div>
+      <div class="card"><h3>🛠 Memory and stability</h3><p>Decoded image frame budget 16 MiB: RSS after hiding a 24-image feed 394 → 227 MB. <code>Temporal.Duration.round</code> 16/16, async generators 1500/1500, malformed CSS selectors in group rules 36/36. A failed Compositor launch is retried after one second; the crash-loop counter counts only crashes in quick succession (resets after 60 s).</p></div>
+      <div class="card"><h3>🛡 Security: W^X for Compositor</h3><p><code>:Compositor</code> installs a W^X-only seccomp filter at startup: writable+executable memory is refused (W+X → EACCES), SysV shared memory and READ_IMPLIES_EXEC are refused; <code>:WebContent</code> can no longer bypass W^X via pkey. Emergency off switch — <code>sandbox-compositor-wx-off.flag</code>.</p></div>
+      <div class="card"><h3>⬇️ Downloads</h3><p>The false "A download is already in progress" sheet is gone. The install prompt now reads "The file has already been downloaded. Install the app?" with Install / Not now; Not now no longer deletes the file. The Downloads list refreshes immediately; engine events go to logcat (<code>LBDownload</code>).</p></div>
+      <div class="card"><h3>🎨 UI and HUD</h3><p>46 new vector icons replace letter placeholders, a dedicated incognito icon; pull-to-refresh triggers only at the top and on a downward gesture; test pages show <code>presented</code> fps next to <code>rAF</code> in the HUD.</p></div>
     </div>
-    <p class="sub" style="margin-top:16px"><a href="/release-0.3.1/en/">Release 0.3.1 page: what changed, links, mentions →</a></p>
+    <p class="sub" style="margin-top:16px"><a href="/release-0.3.2/en/">Release 0.3.2 page: what's new, fixes, verification, links →</a></p>
     <details id="release-notes" class="relnotes">
-      <summary>Full release notes for 0.3.1 (EN)</summary>
+      <summary>Full release notes for 0.3.2 (EN)</summary>
       <div>
-        <p>Site permissions, Secure DNS, sessions with tab discarding and faster downloads. Released 18 December 2026. APK 235,400,082 bytes (224.5 MiB).</p>
+        <p>Released 19 December 2026: a built-in password manager (MVP), DNS-over-HTTPS, renderer v2 by default, real vsync and cheaper animation frames, a GPU compositor toggle, W^X for :Compositor, download and pull-to-refresh fixes, and 46 new icons. APK 235,840,992 bytes (224.9 MiB).</p>
         <h2>What's new</h2>
         <ul class="clean">
-          <li><strong>🏠 Home button</strong> on the bottom bar next to Reload — takes the current tab back to the start page.</li>
-          <li><strong>Site permissions.</strong> Settings → Site permissions: a list of sites, search, four permissions (camera, geolocation, microphone, notifications) with Ask / Allow / Block, granular revoke and "Reset all". Choosing Allow asks for the Android runtime permission first. Revoking a single permission no longer resets the other permissions of that site; the permission prompt card closes properly when the page cancels the request.</li>
-          <li><strong>Secure DNS (DNS-over-TLS).</strong> Settings → Privacy → Secure DNS: Off / Cloudflare 1.1.1.1 / Google dns.google / Quad9 9.9.9.9 / Custom server (<code>host:port</code>, default port 853); applies after a restart. Kill-switch is ON by default — no fallback to the system DNS. Optional "Fallback to system DNS if server is unreachable" for captive portals and networks that block port 853. When the server is unreachable, a "Secure DNS is unavailable" screen shows the server address and an explanation, with Retry, Allow system DNS and Secure DNS settings buttons.</li>
-          <li><strong>Sessions and tab discarding.</strong> Atomic save of URLs, titles, the active tab and tab order; private tabs are never written. Restore is lazy: the active tab loads first, the rest on demand. Inactive tabs are discarded on memory pressure or by timer (Off / 30 min / 2 h / 24 h), least recently used first; the active tab, audio, open dialogs and permission prompts are protected. Returning to a discarded tab reloads it from its URL; intentional discarding never shows the false "Page crashed" sheet.</li>
-          <li><strong>Downloads.</strong> Settings → Downloads → Download threads: 1 / 2 / 4 / Auto (4), applied without a restart (multi-connection when the server supports it). The Downloads screen shows progress %, speed, connection count, status/error and Pause / Continue / Cancel / Dismiss buttons. Paused downloads are restored after a restart.</li>
+          <li><strong>Passwords (MVP).</strong> Settings → Passwords: a local vault for logins and passwords (AES-256-GCM, key in Android Keystore, unlock by biometrics or PIN/pattern/password, <code>FLAG_SECURE</code>, atomic write, <code>vault.bak</code>, excluded from cloud backup). In the browser — "Save password?" / "Update password?" sheets, the Password pill fills login and password without submitting the form, Not now and Never for this site; private tabs are never stored. The 18-character generator (all four classes, no look-alikes <code>0/O/o/1/l/I</code>) with Another / Copy / Done fills the new-password fields itself. A long biometric prompt no longer drops the session.</li>
+          <li><strong>DNS-over-HTTPS.</strong> Secure DNS now offers Cloudflare DoH, Google DoH and Quad9 DoH next to the DoT options and Custom server; DoH is RFC 8484 (POST <code>application/dns-message</code> over HTTPS). The same kill-switch (on by default), system-DNS fallback and "Secure DNS is unavailable" screen apply. Verified: Cloudflare DoH → habr opens; unreachable <code>192.0.2.1:443</code> with fallback off → the screen appears.</li>
+          <li><strong>Speed and vsync.</strong> Real vsync (<code>ChoreographerVSyncScheduler</code> on a dedicated ALooper thread, timer fallback); main-thread work skipped for infinite compositor-driven and paused animations with the skip flag reset on play/pause/seek; the QuadPlan cache hits on animations again. On Moto G60s <code>cssanim?n=600</code>: WebContent main CPU 56.6% → 44.7%, FRAME-COST p50 2.4 → 1.4–1.6 ms, present p50 ~2.1 → 1.1–1.3 ms. Renderer v2 is on by default (opt out with <code>renderer-v2-off.flag</code>).</li>
+          <li><strong>GPU compositor.</strong> On by default; Settings → View has a "Hardware acceleration (GPU compositor)" toggle (On/Off, restarts the browser). On Moto <code>cssanim?n=600</code> — 61–62 vs ~29 presented fps; <code>ugly-mixed</code> — 120 vs ~79–80.</li>
+          <li><strong>Memory and stability.</strong> Decoded image frame budget 16 MiB (RSS after hiding a 24-image feed 394 → 227 MB); <code>Temporal.Duration.round</code> 16/16; async generators 1500/1500; malformed CSS selectors in group rules 36/36; a failed Compositor launch is retried after one second; the crash-loop counter resets after 60 s of stable uptime.</li>
+          <li><strong>Security.</strong> <code>:Compositor</code> installs a W^X-only seccomp filter: W+X → EACCES, SysV shared memory and <code>READ_IMPLIES_EXEC</code> are refused; <code>:WebContent</code> can no longer bypass W^X via pkey. Emergency off switch — <code>sandbox-compositor-wx-off.flag</code>.</li>
+          <li><strong>Downloads.</strong> The false "A download is already in progress" sheet is gone; the install prompt reads "The file has already been downloaded. Install the app?" with Install / Not now, and Not now no longer deletes the file; the Downloads list refreshes immediately; engine events go to logcat (<code>LBDownload</code>).</li>
+          <li><strong>Interface.</strong> 46 new vector icons replace letter placeholders, a dedicated incognito icon (fedora, glasses, trench coat); pull-to-refresh triggers only at the top and on a downward gesture; test pages show <code>presented</code> fps next to <code>rAF</code> in the HUD.</li>
         </ul>
-        <h2>Verified on Moto G60s</h2>
+        <h2>Fixes</h2>
         <ul class="clean">
-          <li>120 Hz; CSS animations 114/112 FPS;</li>
-          <li>Secure DNS via Cloudflare → habr opens;</li>
-          <li>kill-switch (192.0.2.1:853) → "Secure DNS is unavailable" screen → Allow system DNS → page loads;</li>
-          <li>the session is restored after force-stop;</li>
-          <li>download threads are applied (connections=4);</li>
-          <li>no crashes.</li>
+          <li><strong>Downloads:</strong> no more false "A download is already in progress" sheet; Not now no longer deletes an already downloaded file; the Downloads list updates immediately after delete/cancel; <code>LBDownload</code> events for add/update/remove.</li>
+          <li><strong>Secure DNS:</strong> DoH presets added; kill-switch, fallback and the "Secure DNS is unavailable" screen extended to DoH; DoT presets and Custom server kept. A broken <code>https</code> config without <code>path</code> is treated as system DNS on both sides and no longer raises a false kill-switch.</li>
+          <li><strong>Passwords:</strong> unlocking stays alive during a long BiometricPrompt (a 105 s prompt saved successfully); the locked pill leads to unlock; with a locked vault the prompt says "Update password?" and the toast "Password updated" for a known login.</li>
+          <li><strong>Pull-to-refresh:</strong> the scroll estimate used the finger delta with the wrong sign; it now uses the wheel delta, and PTR is gated on being at the top at the moment of the move.</li>
+          <li><strong>Compositor:</strong> a failed launch is retried after one second instead of being fatal; the crash-loop counter resets after 60 s of stable uptime; a W^X-only seccomp filter for <code>:Compositor</code>; pkey-based W+X removed from the WebContent sandbox.</li>
+          <li><strong>Animations:</strong> the per-frame skip flag is reset on play/pause/seek, so a skipped then paused or resumed animation does not freeze. <strong>CSS:</strong> malformed selectors in group rules are dropped. <strong>Temporal:</strong> no crash near time zone transitions. <strong>Async generators:</strong> resumable after a stack overflow. <strong>Memory:</strong> decoded frames are discarded at 16 MiB instead of 128 MiB.</li>
+        </ul>
+        <h2>Verified</h2>
+        <ul class="clean">
+          <li><strong>Moto G60s, 120 Hz:</strong> on <code>cssanim?n=600</code> WebContent main 56.6% → 44.7%, FRAME-COST p50 1.42–1.58 ms, present p50 1.14–1.31 ms; <code>VSYNC: Choreographer scheduler started</code>, <code>request_vsync refresh_rate=120</code>, <code>VSYNC-TICK delta_ns≈8324xxx</code> (120 Hz); no crashes. First ~26 s LBSwap 97–112 fps, then 60–61 at 835 MHz, and 114–120 again after touches (MTK touch boost).</li>
+          <li><strong>GPU vs CPU:</strong> <code>cssanim?n=600</code> — 61–62 vs ~29 presented fps; <code>ugly-mixed</code> — 120 vs ~79–80. Animation regression 11/11 PASS.</li>
+          <li><strong>Secure DNS:</strong> Cloudflare DoH selected in the UI → <code>Setting DNS server to https://cloudflare-dns.com:443/dns-query (without local dnssec)</code>, habr opens, no crashes; kill-switch with unreachable <code>192.0.2.1:443</code> and fallback off → "Secure DNS is unavailable".</li>
+          <li><strong>Passwords (Tecno KL7, Android 14):</strong> biometric vault; saving with a prompt &gt;100 s → toast "Password saved"; updating a password → "Password updated"; locked pill → unlock → fill; 18-character generator (Another / Copy / Done) → registration → save. No secrets in logcat.</li>
+          <li><strong>Upstream fixes:</strong> Temporal 16/16, async generators 1500/1500, CSS 36/36, image RSS 394 → 227 MB after hiding the feed, habr opens.</li>
         </ul>
         <h2>Known limitations</h2>
         <ul class="clean">
-          <li>Download speed limit is not implemented (the engine has no throttle); "Auto" threads = 4.</li>
-          <li>"Continue" for a Failed download restarts it from scratch; real resume works for Paused downloads with range support.</li>
-          <li>DNS-over-HTTPS is not included (DoT only). Secure DNS applies to the engine's RequestServer; the Java side (updater, blocker) still uses the system resolver.</li>
-          <li>Scroll position and form state are not restored after tab discard/restart; titles and URLs are.</li>
-          <li>The kill-switch screen also appears for other DNS failures while custom DNS is active with fallback off (NXDOMAIN, TLS errors), not only for an unreachable server.</li>
+          <li><code>@font-face</code> with a <code>font-width</code> range still crashes the engine: the upstream fix did not build in this tree and was reverted, so it is not in 0.3.2.</li>
+          <li>Password manager is an MVP: entries cannot be edited in the vault screen (updating goes through "Update password?" or import); export is plain-text JSON/CSV only, encrypted export is not implemented; the TenVault backend contract is not implemented — only the local vault exists; without a secure lock screen saving is impossible; "Never for this site" has no management UI yet; password detection covers top-level HTTPS documents and the first login/registration form; iframes and Shadow DOM are not scanned, and login success is inferred heuristically.</li>
+          <li>DoH: Auto/DDR transport detection and CNAME resolution are not included; DoH is available through the Cloudflare, Google and Quad9 presets; a custom DoH host/path can only be set by editing <code>Settings.json</code>, not from the UI.</li>
+          <li>120 fps on Moto G60s is not stable without touch input: 97–112 fps for the first ~26 s, then 60–61 fps at 774–835 MHz; MediaTek touch boost brings it back to 114–120 fps while the screen is touched.</li>
+          <li>Download speed limit is not implemented; "Continue" for a Failed download restarts it from scratch; real resume works for Paused downloads with server range support.</li>
+          <li>The Compositor launch retry and the crash-loop counter are included in the build but have not been verified on a device. The Compositor W^X filter is a minimal seccomp policy (only W+X mappings, SysV shared memory and <code>READ_IMPLIES_EXEC</code> are blocked), not a full Android sandbox; other helper processes still have no seccomp; emergency off switch <code>files/sandbox-compositor-wx-off.flag</code>.</li>
+          <li>Pull-to-refresh uses a scroll-delta estimate (the engine exposes no real scroll offset over JNI): on short/non-scrollable pages the first pull after a swipe up may need to be longer or repeated, and a stale estimate after history or in-page navigation can cause an occasional early or missed refresh.</li>
+          <li><code>Temporal.Duration.round()</code> throws <code>RangeError</code> for durations near a time zone transition that skips a whole day (e.g. Samoa/Apia); upstream follows the current Temporal proposal until the spec settles.</li>
         </ul>
         <h2>Artifacts</h2>
         <ul class="clean">
-          <li>ladybird-0.3.1-arm64.apk — 235,400,082 bytes (224.5 MiB), versionName 0.3.1, versionCode 25, sha256 <code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code>; built-in updater.</li>
-          <li>ladybird-0.3.1-izzy-arm64.apk — 235,387,794 bytes (224.5 MiB), versionName 0.3.1-izzy, versionCode 1023, sha256 <code>e406f05ab9b80cdb25cd983bb0e9bf691e5520a2b3bb23fdc9dfde8a4863004d</code>; separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid.</li>
+          <li>ladybird-0.3.2-arm64.apk — 235,840,992 bytes (224.9 MiB), versionName 0.3.2, versionCode 26, sha256 <code>e17a8f8030f75ec6787bda34de333a9c9b261478736092374c2a0eb2acfc5626</code>; built-in updater.</li>
+          <li>ladybird-0.3.2-izzy-arm64.apk — 235,840,992 bytes (224.9 MiB), versionName 0.3.2-izzy, versionCode 1023, sha256 <code>c0a1ee20f987f5cb745e36adb89ba7c9fe8729d0c964479d97c5a9ef0ff86ce7</code>; separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid.</li>
         </ul>
-        <p>Android 11+, arm64; both APKs are signed with the same TenLux certificate. Source: <a href="https://github.com/TenLux-dev/ladybird-android">https://github.com/TenLux-dev/ladybird-android</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.1">GitHub release v0.3.1</a></p>
+        <p>Android 11+, arm64; both APKs are signed with the same TenLux certificate. Source: <a href="https://github.com/TenLux-dev/ladybird-android">https://github.com/TenLux-dev/ladybird-android</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.2">GitHub release v0.3.2</a> · <a href="/release-0.3.2/en/">detailed release page</a></p>
       </div>
     </details>
   </div>
@@ -349,10 +366,13 @@
       <div class="card"><h3>Modern websites</h3><p>GitHub, Wikipedia, YouTube, Reddit, Stack Overflow, Hacker News and most others we tried render and run scripts.</p></div>
       <div class="card"><h3>Video and audio</h3><p>YouTube plays video and audio; H.264/H.265 via hardware MediaCodec, AAC/MP3, fullscreen mode.</p></div>
       <div class="card"><h3>Tabs and sessions</h3><p>Popups open as tabs. The session survives a restart: URLs, titles, the active tab and tab order are saved; inactive tabs are discarded and restored on return; private tabs are never saved.</p></div>
+      <div class="card"><h3>Passwords</h3><p>Local encrypted vault (AES-256-GCM, Android Keystore): save and update after login, fill login and password without submitting the form, 18-character generator. Private tabs are never stored.</p></div>
+      <div class="card"><h3>Secure DNS</h3><p>DNS-over-HTTPS (Cloudflare, Google, Quad9) and DNS-over-TLS, custom server; kill-switch on by default, optional system-DNS fallback and a clear "Secure DNS is unavailable" screen.</p></div>
+      <div class="card"><h3>Speed and GPU</h3><p>Renderer v2 on by default, real vsync via Choreographer and the GPU compositor (Vulkan + Skia) with a "Hardware acceleration" toggle in Settings.</p></div>
       <div class="card"><h3>Desktop site mode</h3><p>One tap switches the user agent and viewport so sites serve their full desktop layout.</p></div>
       <div class="card"><h3>Reading</h3><p>Find in page, drag selection, copy, context menu, pinch zoom.</p></div>
       <div class="card"><h3>Emoji</h3><p>Color emoji from the system font, including flags and compound sequences.</p></div>
-      <div class="card"><h3>Privacy</h3><p>No accounts, no TenLux telemetry: the engine is open. Site permissions and Secure DNS stay under your control.</p></div>
+      <div class="card"><h3>Privacy</h3><p>No accounts, no TenLux telemetry: the engine is open. Passwords stay in the local encrypted vault; site permissions and Secure DNS stay under your control.</p></div>
     </div>
   </div>
 </section>
@@ -376,20 +396,21 @@
     <div class="download">
       <div class="row">
         <div>
-          <div class="name">Ladybird 0.3.1 (arm64)</div>
-          <div class="specs">Android 11+ · APK · 235,400,082 bytes (224.5 MiB) · signed by TenLux</div>
+          <div class="name">Ladybird 0.3.2 (arm64)</div>
+          <div class="specs">Android 11+ · APK · 235,840,992 bytes (224.9 MiB) · signed by TenLux</div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-arm64.apk" download>Download APK</a>
-          <a class="btn ghost" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.1/ladybird-0.3.1-izzy-arm64.apk" download>izzy build</a>
+          <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-arm64.apk" download>Download APK</a>
+          <a class="btn ghost" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-izzy-arm64.apk" download>izzy build</a>
         </div>
       </div>
       <div>
         <div class="specs">Main APK · SHA-256:</div>
-        <p style="margin:8px 0 0"><code>6576b562bf4ab8ff7999b72692d336dab0e7b358bcc84bec133cdbe224befcb4</code></p>
-        <div><div class="specs">izzy build — separate APK: 235,387,794 bytes (224.5 MiB) · versionName 0.3.1-izzy · versionCode 1023 · no built-in updater (updates via F-Droid) · SHA-256:</div><p style="margin:8px 0 0"><code>e406f05ab9b80cdb25cd983bb0e9bf691e5520a2b3bb23fdc9dfde8a4863004d</code></p></div>
-        <div><div class="specs">Mirror on this site:</div><p style="margin:8px 0 0"><a href="https://tenlux.tech/ladybird/download/ladybird-0.3.1-arm64.apk" download>ladybird-0.3.1-arm64.apk</a> — if GitHub is slow</p></div>
-        <div><div class="specs">Release notes (EN):</div><p style="margin:8px 0 0"><a href="#release-notes">Full release notes for 0.3.1</a> — expand the list of changes</p></div>
+        <p style="margin:8px 0 0"><code>e17a8f8030f75ec6787bda34de333a9c9b261478736092374c2a0eb2acfc5626</code></p>
+        <div><div class="specs">izzy build — separate APK: 235,840,992 bytes (224.9 MiB) · versionName 0.3.2-izzy · versionCode 1023 · no built-in updater (updates via F-Droid) · SHA-256:</div><p style="margin:8px 0 0"><code>c0a1ee20f987f5cb745e36adb89ba7c9fe8729d0c964479d97c5a9ef0ff86ce7</code></p></div>
+        <div><div class="specs">Mirror on this site:</div><p style="margin:8px 0 0"><a href="https://tenlux.tech/ladybird/download/ladybird-0.3.2-arm64.apk" download>ladybird-0.3.2-arm64.apk</a> — if GitHub is slow</p></div>
+        <div><div class="specs">izzy mirror on this site:</div><p style="margin:8px 0 0"><a href="https://tenlux.tech/ladybird/download/ladybird-0.3.2-izzy-arm64.apk" download>ladybird-0.3.2-izzy-arm64.apk</a> — if GitHub is slow</p></div>
+        <div><div class="specs">Release notes (EN):</div><p style="margin:8px 0 0"><a href="#release-notes">Full release notes for 0.3.2</a> — expand the list of changes</p></div>
       </div>
       <div>
         <div class="specs">Installation</div>
@@ -411,6 +432,7 @@
 <section id="bench">
   <div class="wrap">
     <h2>Benchmarks: 11 browsers on two phones</h2>
+    <p class="sub"><strong>Historical measurements:</strong> the tables below were taken on 15 December 2026 with Ladybird 0.2.2 (0.2.6 had the same 2026.50.2 engine). In 0.3.2 speed improved noticeably: renderer v2 by default, real vsync and the GPU compositor; see the <a href="/release-0.3.2/en/">0.3.2 release notes</a> for the new numbers.</p>
     <p class="sub">Measured 2026-12-15 on a Moto G60s (Android 12, 6 GB) and a TECNO KL7 (Android 14, 8 GB). FPS is on a test page: 600 CSS-transform elements and 1500 canvas circles (the HUD counts requestAnimationFrame; screenshot after 14 s). Battery is the average current over 3 min on the animated page (TECNO, unplugged, brightness 120/255, Wi-Fi, screen on; home-screen idle — 310 mA).</p>
     <div style="overflow-x:auto"><table class="bench"><thead><tr><th>Browser</th><th>transform<br>Moto</th><th>canvas<br>Moto</th><th>transform<br>Tecno</th><th>canvas<br>Tecno</th></tr></thead><tbody>
 <tr><td>Ladybird 0.2.2 <span style="color:var(--muted)">(measured; 0.2.6 has the same 2026.50.2 engine)</span></td><td>15,5</td><td>23,0</td><td>21,0</td><td>26,0</td></tr>
@@ -449,9 +471,11 @@
     <h2>Honest limitations</h2>
     <p class="sub">We do not hide unfinished work: the port is in active development.</p>
     <details><summary>Which videos do not play</summary><p>YouTube plays (video and audio). DRM (Widevine) is not supported yet, so subscription cinemas like Netflix will not work.</p></details>
-    <details><summary>Why is the APK so large</summary><p>The engine and network stack are native code; in 0.1.3 we compressed the libraries inside the APK (490 MB down to 224.5 MiB). Shared libraries and LTO are next.</p></details>
-    <details><summary>GPU acceleration</summary><p>In 0.2.0 the GPU path (Vulkan + Skia with zero-copy presentation) is on by default. If a driver loses the Vulkan context the app falls back to the CPU path automatically and keeps working; the GPU can be disabled with the gpu-compositor-off.flag.</p></details>
+    <details><summary>Why is the APK so large</summary><p>The engine and network stack are native code; in 0.1.3 we compressed the libraries inside the APK (490 MB down to 224.9 MiB). Shared libraries and LTO are next.</p></details>
+    <details><summary>GPU acceleration</summary><p>The GPU path (Vulkan + Skia, zero-copy presentation) is on by default. In 0.3.2, Settings → View has a "Hardware acceleration (GPU compositor)" toggle (On/Off, restarts the browser). If a driver loses the Vulkan context the app falls back to the CPU path automatically; the GPU can also be disabled with the gpu-compositor-off.flag.</p></details>
     <details><summary>What works</summary><p>An automated site check on a real device — <a href="/compat/">the compatibility list</a>.</p></details>
+    <details><summary>How do passwords work</summary><p>The vault is local: entries are encrypted with AES-256-GCM, the key lives in Android Keystore, and unlocking uses biometrics or the device PIN/pattern/password. Passwords are not synced or sent to TenLux. In the browser you get save and update after login, filling the form without submitting, and an 18-character generator; private tabs store nothing. Export is plain-text JSON/CSV only with a warning; encrypted export and editing entries in the vault are not available yet.</p></details>
+    
     <details><summary>Where is the code</summary><p>The port is a patch series on top of Ladybird (BSD-2-Clause). Sources and build steps are in the <a href="https://github.com/TenLux-dev/ladybird-android">TenLux-dev/ladybird-android</a> repository.</p></details>
   </div>
 </section>
@@ -460,12 +484,12 @@
   <div class="wrap">
     <h2>Frequently asked questions</h2>
     <p class="sub">Short answers to what people ask about Ladybird on Android most often.</p>
-    <details><summary>How do I download and install Ladybird on Android?</summary><p>Fetch the 224.5 MiB (235,400,082 bytes) APK from the download page and run it. Android will ask you to allow installation from unknown sources for your file manager. Alternatively, add the TenLux F-Droid repository and let the client pull new builds for you.</p></details>
+    <details><summary>How do I download and install Ladybird on Android?</summary><p>Fetch the 224.9 MiB (235,840,992 bytes) APK from the download page and run it. Android will ask you to allow installation from unknown sources for your file manager. Alternatively, add the TenLux F-Droid repository and let the client pull new builds for you.</p></details>
     <details><summary>What are the requirements, and will it run on an old phone?</summary><p>The build needs arm64 and Android 11 or newer (targetSdk 35). Older releases refuse the package outright. On supported devices rendering works, though some sites still show layout defects because this is an alpha.</p></details>
     <details><summary>How does this port differ from Chrome and Firefox?</summary><p>The engine. There is no Blink, Gecko or WebKit wrapper: pages render through the native LibWeb engine of the Ladybird project. The interface is familiar: tabs, bookmarks, private browsing, in-page search and a dark theme, with an EasyList ad blocker built in. There is no account tie-in or sync.</p></details>
-    <details><summary>Why does the APK weigh 224.5 MiB?</summary><p>It carries a full independent rendering engine, a Vulkan/Skia compositor and the embedded EasyList filter lists. The code does not lean on system browser libraries, so dependencies are linked statically. That bulk is the cost of running without outside components.</p></details>
+    <details><summary>Why does the APK weigh 224.9 MiB?</summary><p>It carries a full independent rendering engine, a Vulkan/Skia compositor and the embedded EasyList filter lists. The code does not lean on system browser libraries, so dependencies are linked statically. That bulk is the cost of running without outside components.</p></details>
     <details><summary>Will Netflix and other paid streaming services work?</summary><p>No. The build ships without DRM, so protected streams refuse to play. That is not an installation fault but the honest state of an early engine. Ordinary sites, unprotected video and embedded players open normally.</p></details>
-    <details><summary>Does the browser collect my data?</summary><p>History, searches and device identifiers are not sent anywhere. The network is used for the site you open, the version check against the update server and — when Secure DNS is enabled — queries to the DNS server you chose. There is no telemetry and no advertising ID; crash reports leave the device only when you send them.</p></details>
+    <details><summary>Does the browser collect my data?</summary><p>History, searches and device identifiers are not sent anywhere. Saved passwords stay only on the device in the encrypted vault (AES-256-GCM, key in Android Keystore) and are never sent anywhere. The network is used for the site you open, the version check against the update server and — when Secure DNS (DoT or DoH) is enabled — queries to the DNS server you chose. There is no telemetry and no advertising ID; crash reports leave the device only when you send them.</p></details>
     <details><summary>How do I update, and what license covers the code?</summary><p>The app compares its version with the server and offers a new build without a store, verifying the file before swapping it in. The same works through the TenLux F-Droid repository. The code is BSD-2-Clause, so you may use, change and rebuild it freely.</p></details>
     <details><summary>Why is this called an alpha?</summary><p>The engine has not gone through a full stabilisation cycle yet: navigation, tabs, bookmarks and private mode work, but rendering on some sites stays imperfect. That is expected for an independent engine written from scratch, and each release closes compatibility gaps.</p></details>
   </div>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird for Android 0.3.2 — passwords, DNS-over-HTTPS, speed and real vsync</title>
+<meta name="description" content="Ladybird for Android 0.3.2 release of 19 December 2026: password manager, DNS-over-HTTPS, renderer v2 by default, real vsync and cheaper animation frames, GPU compositor toggle, W^X for Compositor, download and pull-to-refresh fixes. APK 235,840,992 bytes (224.9 MiB).">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.2/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.2/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.2/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.2/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird for Android 0.3.2 — passwords, DNS-over-HTTPS, speed and real vsync">
+<meta property="og:description" content="Ladybird for Android 0.3.2, released 19 December 2026: password manager, DNS-over-HTTPS, real vsync, GPU compositor, W^X for Compositor and download fixes. APK 224.9 MiB.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.2/en/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; letter-spacing:-.01em; }
+  h3:first-child { margin-top:0; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  p { margin:0 0 12px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird for Android 0.3.2",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.2",
+  "datePublished": "2026-12-19",
+  "url": "https://tenlux.tech/ladybird/release-0.3.2/en/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.2-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.2/en/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/" },
+  "description": "What's new in Ladybird for Android 0.3.2: password manager, DNS-over-HTTPS, real vsync, GPU compositor, W^X for Compositor, download and pull-to-refresh fixes."
+}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/en/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/en/">Ladybird</a><a href="/">Русский</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Release · 19 December 2026 · TenLux</div>
+  <h1>Ladybird for Android 0.3.2<br>passwords, DNS-over-HTTPS, speed and real vsync</h1>
+  <p class="lead">Released on 19 December 2026. A built-in password manager (MVP), DNS-over-HTTPS in Secure DNS, renderer v2 by default, real vsync and cheaper animation frames, a GPU compositor toggle, W^X for :Compositor, download and pull-to-refresh fixes, and 46 new icons.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-arm64.apk">Download APK (224.9 MiB, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.2">GitHub release v0.3.2</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/public-notes-ru.md">Full notes (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-izzy-arm64.apk">izzy build (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.2</b><span>version</span></div>
+    <div class="stat"><b>26</b><span>versionCode (izzy 1023)</span></div>
+    <div class="stat"><b>224.9 MiB</b><span>APK · 235,840,992 bytes · arm64 · Android 11+</span></div>
+    <div class="stat"><b>e17a8f8030f7…</b><span>sha256 (standard)</span></div>
+  </div>
+</div>
+<section>
+<h2>What's new</h2>
+<h3>DNS-over-HTTPS (Secure DNS)</h3>
+<ul class="clean">
+<li>Settings → Privacy → <strong>Secure DNS</strong> now offers eight choices: Off / <strong>Cloudflare DoH</strong> / <strong>Google DoH</strong> / <strong>Quad9 DoH</strong> / Cloudflare DoT (1.1.1.1) / Google DoT (dns.google) / Quad9 DoT (9.9.9.9) / Custom server… (DoT, <code>host:port</code>, default 853).</li>
+<li>DoH is implemented as RFC 8484: a POST with <code>application/dns-message</code> over HTTPS via libcurl to <code>cloudflare-dns.com</code>, <code>dns.google</code> or <code>dns.quad9.net</code>, port 443, path <code>/dns-query</code>.</li>
+<li>The DoH presets use the same <strong>kill-switch</strong> (on by default), the optional <strong>"Fallback to system DNS if server is unreachable"</strong> toggle and the same <strong>"Secure DNS is unavailable"</strong> screen with <strong>Retry</strong> / <strong>Allow system DNS</strong> / <strong>Secure DNS settings</strong> as DoT. After choosing a server the restart prompt appears ("Restart now" / "Later"); the settings row shows the current choice ("Cloudflare DoH", "Google DoH", "Quad9 DoH", etc.).</li>
+<li>Verified on Moto G60s: choosing Cloudflare DoH in the UI logs <code>Setting DNS server to https://cloudflare-dns.com:443/dns-query (without local dnssec)</code>, habr opens, no crashes. With an unreachable DoH server (<code>192.0.2.1:443</code>) and fallback off, the "Secure DNS is unavailable" screen is shown for <code>192.0.2.1:443</code>.</li>
+</ul>
+<h3>Passwords (M1–M3)</h3>
+<ul class="clean">
+<li>Settings → <strong>Passwords</strong>: a local vault for logins and passwords. Entries are encrypted with <strong>AES-256-GCM</strong>; the key is generated and kept in the <strong>Android Keystore</strong> and is unlocked through the system <strong>BiometricPrompt</strong> — fingerprint when strong biometrics are available, otherwise the device PIN/pattern/password. The vault screen is <code>FLAG_SECURE</code> (no screenshots or recents previews); the vault is written atomically (temp → fsync → rename) with the previous generation kept as <code>vault.bak</code>; <code>passwords/</code> is excluded from Android cloud backup and device transfer.</li>
+<li>Vault screen: list, search, add, delete, <strong>Lock</strong>, export and import. Export is JSON v1 or CSV (RFC 4180) in plain text — the app shows an explicit warning first; import accepts JSON/CSV, updates duplicates by <code>(origin, username)</code> and reports added / updated / skipped. The vault locks when leaving the screen or the browser, on screen off and after 60 s of inactivity.</li>
+<li>In the browser (HTTPS pages): after login or registration the sheet offers <strong>"Save password?"</strong>, or <strong>"Update password?"</strong> when a different password is entered for a known login. It shows the origin, login and a masked password; <strong>Not now</strong> skips and <strong>Never for this site</strong> suppresses prompts for that origin. If the vault is locked, saving/updating asks to unlock first; a long biometric prompt no longer drops the session. Private tabs never show the pill, never offer to save and nothing is stored.</li>
+<li><strong>Password pill</strong>: focusing a password field on a login form shows the pill with a key icon. Tapping it (unlocking if needed) lists the saved logins for that exact HTTPS origin; choosing one fills login and password without submitting the form. A locked vault shows the pill too and leads to unlock.</li>
+<li><strong>Password generator</strong>: on registration and new-password forms the pill reads <strong>"Generate password"</strong>. It generates an 18-character password with at least one uppercase letter, lowercase letter, digit and symbol, excluding look-alikes <code>0 O o 1 l I</code>, and fills the new-password and confirmation fields (the current-password field is left alone). The monospace sheet shows the password with <strong>Another</strong> / <strong>Copy</strong> / <strong>Done</strong>; Another replaces it in the fields, Copy marks the clip as sensitive on Android 13+. The generated password is then saved through the normal save/update prompt.</li>
+</ul>
+<h3>Renderer v2 by default</h3>
+<ul class="clean">
+<li>The renderer v2 fast path (QuadPlan cache, content cache, one-layer/damage path) is now <strong>on by default</strong>, including on a clean install with no flag files. To opt out, create <code>renderer-v2-off.flag</code> in the app's <code>files/</code> directory (or set the legacy <code>renderer-v2.flag</code> to <code>0</code>/<code>off</code>/<code>false</code>) and fully restart the browser. <code>gpu-compositor-off.flag</code> remains a separate GPU/CPU switch.</li>
+<li>A legacy <code>renderer-v2.flag</code> is still accepted and keeps renderer v2 on; deleting it no longer turns the fast path off.</li>
+</ul>
+<h3>Real vsync and animation cost</h3>
+<ul class="clean">
+<li>New <code>ChoreographerVSyncScheduler</code> for the Android compositor: ticks come from <code>AChoreographer</code> (<code>AChoreographer_postFrameCallback64</code>, resolved via <code>dlopen</code>) on a dedicated <code>ALooper</code> thread instead of the fixed timer. The vsync thread parks while idle (no callbacks or wakeups for an inactive page). If Choreographer is unavailable, the first vsync probe does not arrive, or a developer switch is set, it falls back to the previous <code>TimerVSyncScheduler</code>.</li>
+<li>Verified on Moto G60s at 120 Hz: <code>VSYNC: Choreographer scheduler started</code>, <code>request_vsync refresh_rate=120</code>, <code>VSYNC-TICK delta_ns≈8.32 ms</code> (120 Hz); no crashes.</li>
+<li>Developer switches: <code>vsync-choreographer-off.flag</code> in the app's <code>files/</code> directory or <code>LADYBIRD_VSYNC=timer</code> forces the timer; <code>vsync-trace.flag</code> or <code>LADYBIRD_VSYNC_TRACE=1</code> logs per-tick deltas.</li>
+<li>Main-thread work is skipped for infinite compositor-driven animations whose per-frame tick was already skipped (timeline update, per-frame <code>procedures.update()</code>, CSS animation event bookkeeping) and for stably paused animations. The skip flag is reset by any animation procedure (play, pause, seek, cancel, reverse, updateTiming) and when observation or listeners are set up, so animation events, <code>getComputedStyle()</code> sampling, pause/play/seek and finite animations keep working.</li>
+<li>The compositor's QuadPlan cache now hits on animating pages: the cache key uses the copy without animation samples (<code>copy_without_animation_samples()</code>) instead of the per-sample copy number, so the plan for the 600-animation test page is no longer rebuilt every frame. The run→quad CSR and opaque big-fill candidates are built once per plan, the display-list content hash is computed once per immutable list; <code>draw_quad_plan</code> reuses scratch buffers; split timers use nanoseconds.</li>
+<li>Measured on Moto G60s with <code>cssanim.html?n=600</code> (600 transform animations plus a rAF loop): WebContent main-thread CPU 56.6% → 44.7%, FRAME-COST p50 2.4 → 1.4–1.6 ms, present p50 ~2.1 → 1.1–1.3 ms.</li>
+</ul>
+<h3>GPU compositor and hardware acceleration toggle</h3>
+<ul class="clean">
+<li>GPU compositing (Skia Ganesh on Vulkan with zero-copy AHB presentation) is on by default. Settings → View → <strong>Hardware acceleration (GPU compositor)</strong> shows <strong>On</strong> / <strong>Off</strong>; switching restarts the browser. Off creates <code>gpu-compositor-off.flag</code> and uses the CPU bitmap path; switching back on removes the off/on/failed flags and retries the GPU. <code>gpu-compositor-active.flag</code> is a status marker, not a switch.</li>
+<li>Measured on Moto G60s, GPU vs CPU fallback: <code>cssanim.html?n=600</code> 61–62 vs ~29 presented fps (about 2.1×); <code>ugly-mixed.html</code> 120 vs ~79–80 fps. On the CPU path the test HUD shows <code>presented: n/a</code> (there is no swapchain statistics there).</li>
+</ul>
+<h3>Memory and stability</h3>
+<ul class="clean">
+<li>Decoded image frames that are not rendered: the discardable budget is lowered from 128 MiB to 16 MiB. On a 24-image feed, RSS after hiding the feed dropped from 394 MB to 227 MB; after re-showing, all 24 images were loaded.</li>
+<li><code>Temporal.Duration.round()</code> near time zone transitions no longer crashes: it rounds correctly or throws <code>RangeError</code> when a time zone skips a whole day. QA: 16/16.</li>
+<li>Async generators are resumable after a stack overflow: <code>next()</code>, <code>return()</code> and <code>throw()</code> no longer leave their promises pending forever. QA: 1500/1500 calls settled, 300 overflow errors handled.</li>
+<li>Malformed CSS selectors in group rules (<code>@media</code>, <code>@supports</code>, <code>@layer</code>, <code>@container</code>, nested rules) are discarded, as at the top level of a stylesheet; they no longer swallow or corrupt the following rules. QA: 36/36.</li>
+<li>A failed Compositor launch is retried after one second instead of crashing the browser; repeated failures use the existing crash-restart budget and end in the CPU painting fallback. The crash-loop counter now counts only crashes in quick succession: if a Compositor crashes after running for at least 60 s, the restart counter starts over, so a few crashes over a day no longer leave the browser permanently on CPU painting. (Not verified on a device; see Known limitations.)</li>
+</ul>
+<h3>Compositor W^X policy</h3>
+<ul class="clean">
+<li>The Android <code>:Compositor</code> process now installs a W^X-only seccomp filter at startup: <code>mmap</code>, <code>mmap2</code>, <code>mprotect</code> and <code>pkey_mprotect</code> with both <code>PROT_WRITE</code> and <code>PROT_EXEC</code> fail with <code>EACCES</code>; SysV shared memory (<code>shmget</code>/<code>shmat</code>/<code>shmdt</code>/<code>shmctl</code>) and <code>personality(READ_IMPLIES_EXEC)</code> are refused. The normal <code>mprotect(W) → mprotect(RX)</code> transition used by wasm stays allowed.</li>
+<li>The WebContent sandbox no longer allows pkey-based W+X mappings and refuses W+X the same way. The remaining W+X allowances in the desktop sandbox policy files are compiled only for desktop builds. Expected logcat line: <code>SANDBOX-WX: writable+executable memory refused</code>. Emergency off switch: <code>files/sandbox-compositor-wx-off.flag</code>.</li>
+</ul>
+<h3>Downloads</h3>
+<ul class="clean">
+<li>The false "A download is already in progress" sheet is gone: the stale download counter was removed, and the check now uses the engine's actual download state (InProgress / Paused).</li>
+<li>The install prompt for an already downloaded file now reads <strong>"The file has already been downloaded. Install the app?"</strong> with <strong>Install</strong> / <strong>Not now</strong>. "Not now", dismissing the sheet and Back only close the prompt; the downloaded file is no longer deleted.</li>
+<li>The Downloads screen refreshes immediately after a download is removed or cancelled or reaches a terminal state, so no stale rows remain.</li>
+<li>Download engine events are written to logcat under the <strong>LBDownload</strong> tag (<code>download_added</code>, <code>download_updated</code>, <code>download_removed</code>).</li>
+</ul>
+<h3>Pull-to-refresh, icons and test HUD</h3>
+<ul class="clean">
+<li>Pull-to-refresh now starts only when the page is at the top and the gesture pulls down. Scrolling up after scrolling down — including right after a fling down — scrolls the page back instead of triggering the refresh pill; pulling down at the top still refreshes, and pulling to the top within one gesture re-arms the refresh. (The top-of-page position is still an estimate based on scroll deltas, not a scroll offset read from the engine.)</li>
+<li>46 new vector icons: the letter-avatar placeholders in menus, sheets and settings are gone; they now show a matching icon (bookmark, paste, find-in-page, desktop, DNS, palette, theme, key, shield, battery, etc.). The selected item is marked with a check icon instead of a dot; background-work statuses use check/cancel/help icons instead of text glyphs; Cloudflare / Google / Quad9 DNS entries use recognizable provider marks; tabs and frequent sites without a favicon show a globe. The incognito icon is a hand-drawn fedora, glasses and trench-coat silhouette, used for the private-tab row in the tab switcher, the tabs button and the "New private tab" menu item. The password pill and password sheets use vector icons instead of the key emoji.</li>
+<li>Test pages <code>cssanim.html</code> and <code>ugly-mixed.html</code>: the HUD now has a second line, <code>presented: &lt;fps&gt;</code>, next to <code>rAF: &lt;fps&gt;</code>. Values come from the compositor's real swapchain presents over the existing control IPC once per second; the HUD shows <code>n/a</code> on the CPU path or when no statistics have arrived, and falls back to <code>n/a</code> if updates stop for 3 s.</li>
+</ul>
+</section>
+<section>
+<h2>Fixes</h2>
+<ul class="clean">
+<li>Downloads: no more false "A download is already in progress" sheet on a repeated download; the install prompt no longer deletes an already downloaded file when answered with "Not now"; the Downloads list updates immediately after delete/cancel; <code>LBDownload</code> log events for add/update/remove.</li>
+<li>Secure DNS: DoH presets added; kill-switch, fallback toggle and the "Secure DNS is unavailable" screen extended to DoH; DoT presets and Custom server kept. A broken <code>https</code> config without <code>path</code> is treated as system DNS on both sides, so it no longer raises a false kill-switch.</li>
+<li>Passwords: unlocking stays alive during a long BiometricPrompt (a 105 s prompt saved successfully); the locked pill leads to unlock; with a locked vault the prompt says "Update password?" and the toast "Password updated" for a known login (via the non-secret <code>PasswordIndex</code> with id, origin and username).</li>
+<li>Pull-to-refresh: the scroll estimate used the finger delta with the wrong sign; it now uses the wheel delta, and PTR is additionally gated on being at the top at the moment of the move.</li>
+<li>Renderer v2: on by default; <code>renderer-v2-off.flag</code> opts out.</li>
+<li>Compositor: a failed launch is retried after one second instead of being fatal; the crash-loop counter resets after 60 s of stable uptime; a W^X-only seccomp filter is installed in <code>:Compositor</code>; pkey-based W+X is removed from the WebContent sandbox.</li>
+<li>Animations: the per-frame skip flag is reset on play/pause/seek, so an animation that was skipped and then paused or resumed does not freeze.</li>
+<li>CSS: malformed selectors in group rules are dropped instead of breaking the rules that follow.</li>
+<li><code>Temporal.Duration.round()</code>: no crash near time zone transitions; correct rounding, <code>RangeError</code> only when a whole day is skipped.</li>
+<li>Async generators: resumable after a stack overflow; later <code>next()</code>/<code>return()</code>/<code>throw()</code> promises settle.</li>
+<li>Memory: decoded image frames are discarded at 16 MiB instead of 128 MiB.</li>
+<li>GPU: the hardware acceleration toggle writes/removes the tested <code>gpu-compositor-off.flag</code> and restarts the process; switching it back on also clears <code>gpu-compositor-failed.flag</code> for a fresh GPU attempt.</li>
+</ul>
+</section>
+<section>
+<h2>Performance</h2>
+<p>Measured on Moto G60s (120 Hz, <code>cssanim.html?n=600</code>, renderer v2 on):</p>
+<table class="perf">
+<thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>WebContent main-thread CPU</td><td>56.6%</td><td>44.7%</td></tr>
+<tr><td>FRAME-COST p50</td><td>2.4 ms</td><td>1.4–1.6 ms</td></tr>
+<tr><td>present p50</td><td>~2.1 ms</td><td>1.1–1.3 ms</td></tr>
+</tbody></table>
+<ul class="clean">
+<li>The animation gain comes from skipping main-thread timeline/procedures/CSS-event passes for skipped compositor-driven and paused animations, and from the QuadPlan cache no longer missing on every animation sample, cached run-CSR/big-fill candidates, reused scratch buffers and nanosecond split timers.</li>
+<li>Real vsync replaced the timer and delivers ticks at the display rate (120 Hz on Moto), but it is not a frame-rate fix by itself.</li>
+<li>GPU compositor vs CPU fallback on Moto: <code>cssanim.html?n=600</code> 61–62 vs ~29 presented fps; <code>ugly-mixed.html</code> 120 vs ~79–80 fps. GPU is the default; CPU is the new Settings toggle (or <code>gpu-compositor-off.flag</code>).</li>
+<li>120 fps status on Moto G60s: with the screen untouched, the first ~26 s of the run show 97–112 fps; then the big cores drop to 835 MHz and presented fps returns to 60–61. Touch input triggers MediaTek touch boost (2050 MHz) and the same page goes back to 114–120 fps. Stable 120 fps at 774–835 MHz is not achieved yet.</li>
+<li>Regression of the animation changes (pause/play/inline, seek, cancel, restart, <code>animationend</code>, <code>getComputedStyle</code> in rAF 580/580, <code>setInterval</code> 99%, visual motion, habr): 11/11 PASS; LBSwap 95–120.</li>
+<li><code>QUADPLAN-CACHE</code> counters are diagnostic only (gpu-diag) and are off in normal runs.</li>
+</ul>
+</section>
+<section>
+<h2>Known limitations</h2>
+<ul class="clean">
+<li><code>@font-face</code> with a <code>font-width</code> range still crashes the engine: the upstream fix did not build in this tree and was reverted, so it is not in 0.3.2.</li>
+<li>Password manager is an MVP:</li>
+</ul>
+<ul class="clean" style="margin-top:6px">
+<li>entries cannot be edited in the vault screen (updating a password goes through the browser's "Update password?" flow or import);</li>
+<li>export is plain-text JSON/CSV only; encrypted export is not implemented;</li>
+<li>the TenVault backend contract is not implemented yet — only the local vault exists;</li>
+<li>without a secure lock screen (biometrics or PIN/pattern/password) saving is impossible: the app refuses to create a vault and shows an error;</li>
+<li>"Never for this site" has no management UI yet (it is reset by clearing app data);</li>
+<li>password detection covers top-level HTTPS documents and the first login/registration form per page; iframes and Shadow DOM are not scanned, and login success is inferred heuristically from a URL change or the password form disappearing.</li>
+</ul>
+<ul class="clean">
+<li>DoH: Auto/DDR transport detection and CNAME resolution are not included. DoH is available through the Cloudflare, Google and Quad9 presets; a custom DoH host/path can only be set by editing <code>Settings.json</code>, not from the UI.</li>
+<li>120 fps on Moto G60s is not stable without touch input: 97–112 fps for the first ~26 s, then 60–61 fps at 774–835 MHz; MediaTek touch boost brings it back to 114–120 fps while the screen is touched.</li>
+<li>The APK is about 235 MB.</li>
+<li>Download speed limit is not implemented (the engine has no throttle).</li>
+<li>"Continue" for a Failed download restarts it from scratch; real resume works for Paused downloads with server range support.</li>
+<li>The Compositor launch retry and the crash-loop counter are included in the build but have not been verified on a device.</li>
+<li>The Compositor W^X filter is a minimal seccomp policy (only W+X mappings, SysV shared memory and <code>READ_IMPLIES_EXEC</code> are blocked), not a full Android sandbox; the other helper processes still have no seccomp. If a GPU driver needs W+X, turn it off with <code>files/sandbox-compositor-wx-off.flag</code>.</li>
+<li>Pull-to-refresh uses a scroll-delta estimate (the engine exposes no real scroll offset over JNI): on short/non-scrollable pages the first pull after a swipe up may need to be longer or repeated, and a stale estimate after history or in-page navigation can cause an occasional early or missed refresh.</li>
+<li><code>Temporal.Duration.round()</code> throws <code>RangeError</code> for durations near a time zone transition that skips a whole day (e.g. Samoa/Apia); upstream follows the current Temporal proposal until the spec settles.</li>
+</ul>
+</section>
+<section>
+<h2>Files and verification</h2>
+<ul class="clean">
+  <li><strong>Main APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-arm64.apk">ladybird-0.3.2-arm64.apk</a> · 235,840,992 bytes (224.9 MiB) · versionName 0.3.2 · versionCode 26 · built-in updater · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-arm64.apk">GitHub</a></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/ladybird-0.3.2-izzy-arm64.apk">ladybird-0.3.2-izzy-arm64.apk</a> · 235,840,992 bytes (224.9 MiB) · versionName 0.3.2-izzy · versionCode 1023 · separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid</li>
+  <li><strong>Main APK SHA-256:</strong> <code>e17a8f8030f75ec6787bda34de333a9c9b261478736092374c2a0eb2acfc5626</code></li>
+  <li><strong>izzy build SHA-256:</strong> <code>c0a1ee20f987f5cb745e36adb89ba7c9fe8729d0c964479d97c5a9ef0ff86ce7</code></li>
+  <li>Android 11+, arm64; both builds are signed with the same TenLux certificate. Verify on the phone: <code>sha256sum ladybird-0.3.2-arm64.apk</code> or <code>sha256sum ladybird-0.3.2-izzy-arm64.apk</code> (or compare the checksum in a file manager).</li>
+</ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul class="clean">
+  <li><a href="/en/">Ladybird for Android main page</a> · <a href="/compat/">Site compatibility</a> · <a href="/fdroid/">F-Droid repository</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.2">GitHub release v0.3.2</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.2/public-notes-ru.md">Full notes (RU)</a></li>
+  <li>Earlier releases: <a href="/release-0.3.1/en/">0.3.1</a> — site permissions, Secure DNS (DoT), tab discarding and downloads with pause; <a href="https://tenlux.tech/ladybird/release-0.2.11/en/">0.2.11</a> — force dark websites, GPC, autoplay; <a href="https://tenlux.tech/ladybird/release-0.2.10/en/">0.2.10</a> — faster 2D animations.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird for Android</span><span><a href="/en/">← Back to Ladybird</a> · <a href="/release-0.3.2/">Русский</a></span></div></footer>
+</div>
+</body>
+</html>
