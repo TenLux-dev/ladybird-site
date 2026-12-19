@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird for Android 0.3.4 — 120 Hz on Moto G60s, 3× smaller APK and async image decoding</title>
+<meta name="description" content="Ladybird for Android 0.3.4 release of 19 December 2026: 120 fps presented on Moto G60s, a 3× smaller APK (79,688,989 bytes / 76.0 MiB vs 236,025,537 bytes), async image decoding, audio/video surviving cross-origin swaps, RequestServer exit, B3/B3b lifecycle fixes, split-affinity by default. APK 79,688,989 bytes (76.0 MiB).">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.4/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.4/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.4/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.4/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird for Android 0.3.4 — 120 Hz on Moto G60s, 3× smaller APK and async image decoding">
+<meta property="og:description" content="Ladybird for Android 0.3.4, released 19 December 2026: 120 fps presented on Moto G60s, 3× smaller APK, async image decoding, steadier audio/video and lifecycle fixes. APK 76.0 MiB.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.4/en/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; letter-spacing:-.01em; }
+  h3:first-child { margin-top:0; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  p { margin:0 0 12px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird for Android 0.3.4",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.4",
+  "datePublished": "2026-12-19",
+  "url": "https://tenlux.tech/ladybird/release-0.3.4/en/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.4-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.4/en/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "TenLux",
+    "url": "https://tenlux.tech/"
+  },
+  "description": "What's new in Ladybird for Android 0.3.4: 120 fps presented on Moto G60s (6 backing stores, batched rounded-rect blits, split-affinity by default), a 3x smaller APK (79,688,989 bytes vs 236,025,537), async image decoding, audio/video stability across cross-origin swaps, RequestServer exit, B3/B3b lifecycle fixes."
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/en/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/en/">Ladybird</a><a href="/">Русский</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Release · 19 December 2026 · TenLux</div>
+  <h1>Ladybird for Android 0.3.4<br>120 Hz on Moto G60s, 3× smaller APK, async image decoding</h1>
+  <p class="lead">Released on 19 December 2026. A follow-up to 0.3.3: the Android compositor now presents a steady 120 fps on Moto G60s in the 600-element CSS animation benchmark, the APK shrinks from 236 MB to 79.7 MB, image decoding moves off the WebContent main thread, audio and video survive cross-origin tab swaps, RequestServer exits when the browser closes, and the background-return bugs B3 and B3b are fixed. Split-affinity is on by default.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-arm64.apk">Download APK (76.0 MiB, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.4">GitHub release v0.3.4</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/public-notes-ru.md">Full notes (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-izzy-arm64.apk">izzy build (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.4</b><span>version</span></div>
+    <div class="stat"><b>28</b><span>versionCode (izzy 1024)</span></div>
+    <div class="stat"><b>76.0 MiB</b><span>APK · 79,688,989 bytes · arm64 · Android 11+</span></div>
+    <div class="stat"><b>ee12ed90fc9b…</b><span>sha256 (standard)</span></div>
+  </div>
+</div>
+<section>
+<h2>What's new</h2>
+<h3>120 fps on Moto G60s</h3>
+<ul class="clean">
+<li>On Moto G60s (Android 12, 120 Hz, Helio G95) <code>cssanim.html?n=600</code> now presents a steady <strong>120.0 fps</strong> with the big cores held at 774–820 MHz and thermal status 0. In the lead's verification run the steady 10-second windows were <strong>119.9 / 119.7 / 119.4 / 119.4 fps presented</strong>; the diagnostic run measured 119.8 / 119.6 / 120.0 / 119.6 and a 60-second no-flag run 119.9 / 119.6 / 119.5 / 120.0 / 120.0. In the 45-second diagnostic run <strong>47 of 48 windows presented 120 frames with zero skipped vsyncs</strong> (<code>block_no_store = 0</code>, <code>no_pending = 0</code>); the only exception is the startup window (<code>no_display = 3</code>).</li>
+<li><strong>Six backing stores.</strong> The Android compositor now keeps 6 backing stores instead of 4. With four stores the last 1–2 of 120 vsyncs per window were still skipped because all stores were busy (<code>block_no_store</code>). Five stores were tested but <strong>not shipped</strong>: mean 116.4 fps and one window with a burst of 12 consecutive skipped frames. Six stores closed the gap: zero skipped vsyncs after startup. <code>vkAcquireNextImageKHR</code> now blocks for ~1.4 ms while the compositor paces on swapchain images; the tick is p50 6.7–7.2 ms (p95 9.2–10.5 ms), still inside the 8.33 ms budget, and every vsync presents.</li>
+<li><strong>Do not hold the next frame back while the previous store is still Rendering.</strong> The compositor no longer refuses to start the next frame merely because the previous frame's store is still in the <code>Rendering</code> state. At the 4-store stage this cut skipped vsyncs from 7–9 to 1–2 out of 120 and raised steady presented fps from about 110 to 118.0–118.5.</li>
+<li><strong>Batched rounded-rect blits.</strong> Cached rounded-rect corners are now blitted in one <code>drawAtlas</code> batch (600 sprites per frame in the benchmark) instead of one draw call per quad: Skia raster time dropped from about 1.5 ms to 1.2–1.37 ms, and mean fps rose from ~103 to ~110 at the 4-store stage.</li>
+<li><strong>Split-affinity by default.</strong> On phones with at least two big cores the frame threads are pinned automatically using <code>/sys/devices/system/cpu/cpuN/cpu_capacity</code> (big = capacity ≥ 75% of the maximum): <code>wc-main</code> goes to the fastest big core, <code>comp-main</code> and <code>comp-vsync</code> to the other big core. At the 4-store stage the benchmark mean was 103.1–104.2 fps with the default pinning versus 97.1 fps with affinity off. If fewer than two big cores exist or capacities cannot be read, nothing is pinned. An explicit <code>dvfs-affinity.flag</code> still wins; <code>dvfs-affinity-off.flag</code> in the app's external files directory turns the automatic pinning off.</li>
+<li><strong>Honest details.</strong> rAF callbacks run at about 112–114 per second while 120 frames per second are presented: rAF is tied to the cadence of rendering opportunities, not to presented frames. The WebContent rendering update costs about 2.5 ms (hover plan 1.2–1.3 ms + frame pump ~0.6 ms); <code>hover-lane-off.flag</code> halves that but raises rAF only from 112 to 114 at the same presented 120. The benchmark result is for Moto G60s and <code>cssanim.html?n=600</code>, not a general 120 Hz guarantee for every page or device.</li>
+</ul>
+<h3>A 3× smaller APK: 79.7 MB instead of 236 MB</h3>
+<ul class="clean">
+<li><strong>Size.</strong> The signed standard APK is <strong>79,688,989 bytes (76.0 MiB)</strong> versus <strong>236,025,537 bytes (225.1 MiB)</strong> in 0.3.3 — 66.2% smaller, about 3× smaller. The izzy build is 79,688,537 bytes (76.0 MiB). The app, its engine and its features are the same; the reduction comes from how native code and data are packaged.</li>
+<li><strong>Shared Lagom libraries.</strong> AK and LibUnicode became shared libraries first (signed APK 235.9 → 150.3 MB), then all Lagom libraries are built as shared libraries on Android (<code>BUILD_SHARED_LIBS=ON</code>): the APK holds 48 <code>.so</code> files at that stage instead of 9, and the signed build dropped to 91.18 MB.</li>
+<li><strong>Unused leaf libraries dropped.</strong> <code>liblagom-diff.so</code>, <code>liblagom-gamepad.so</code> and <code>liblagom-test.so</code> are not reachable via <code>DT_NEEDED</code> from any library the app or its services load and are no longer packaged. The final APK contains 45 <code>.so</code> files.</li>
+<li><strong>LibWeb Rust symbols hidden.</strong> After <code>Web::Layout::Node::has_flag()</code> and <code>linked_node()</code> were made out-of-line exported member functions, LibWeb can be linked with <code>--exclude-libs,ALL</code> like every other shared Lagom library. The defined dynamic symbols of <code>liblagom-web.so</code> fell from 33,612 to 9,744 and its raw size from 68.88 to 61.08 MiB.</li>
+<li><strong>ICU data trimmed at build time.</strong> The ICU data package is extracted from the vcpkg <code>libicudata.a</code> and rebuilt with only root, en and ru locale data (plus the en_US, en_GB, en_001 and ru_RU bundles); dictionary-based break data for zh/ja/khmer/burmese/lao/thai is dropped. <code>libicudata.a</code> went from 27.69 MB to 5.67 MB and <code>liblagom-unicode.so</code> from 30.10 to 9.11 MiB raw. Non-locale ICU data (Unicode properties, normalizers, converters, collation root, break rules) is kept.</li>
+<li><strong>LTO was tried and reverted</strong> — it gave no worthwhile gain and is not enabled.</li>
+</ul>
+<h3>Async image decoding</h3>
+<ul class="clean">
+<li>Local image decoding no longer runs on the WebContent main thread. <code>LocalImageCodecPlugin::decode_image()</code> copies the encoded bytes into an owned <code>Vector&lt;u8&gt;</code> and runs <code>Gfx::ImageDecoder::try_create_for_raw_bytes()</code> plus the frame loop on the shared <code>Threading::ThreadPool</code> (4 workers). The <code>Core::Promise</code> is resolved or rejected only from a deferred callback on the WebContent event loop, so GC-rooted callbacks never run on a worker; thread-pool completions are discarded when the agent shuts down. <code>decode_first_frame_synchronously()</code> is unchanged, as are the 32 MiB animation memory limit, frame shrinking and error paths.</li>
+<li>Measured time spent in local image decoding on the WebContent main thread (Moto G60s):</li>
+</ul>
+<table class="perf">
+<thead><tr><th>Scenario (main thread)</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>
+<tr><td>Local <code>imgdecode.html</code>, 12 decodes</td><td>540.9 ms</td><td>19.97 ms</td><td>−96.3%</td></tr>
+<tr><td>Kinopoisk home page, main WebContent</td><td>119.5 ms</td><td>6.91 ms</td><td>−94.2%</td></tr>
+<tr><td>Kinopoisk search</td><td>36.1 ms</td><td>2.44 ms</td><td>−93.2%</td></tr>
+<tr><td>36 awaited sequential decodes</td><td>1951.3 ms</td><td>36.9 ms</td><td>−98.1%</td></tr>
+</tbody></table>
+<ul class="clean">
+<li>The longest single main-thread block fell from 105.2 ms to 4.39 ms on the local page and from 32.2 ms to 1.40 ms on the Kinopoisk home page. What remains on the main thread is copying the input and dispatching the completion.</li>
+</ul>
+<h3>Audio/video survive cross-origin swaps (B1/B2)</h3>
+<ul class="clean">
+<li>AudioServer now keeps a registry of live <code>ControlConnection</code>s and exits only when the last controller goes away; it survives a re-bind on a per-origin swap. AudioServer and MediaServer both wait <strong>15 seconds</strong> before exiting when their last controller disconnects, and a new controller cancels the timer. MediaServer already deferred a second socket into the existing EventLoop instead of starting a second service loop.</li>
+<li>Verified on Moto G60s: cold start plus 8 cycles habr ↔ av (16 swaps) — <strong>MediaServer pid 15311 and AudioServer pid 15219 stayed the same through every cycle</strong>; audio playing (<code>paused=0</code>, time advancing), video playing at 1920×1080; "did not connect within 8 seconds" 0, "WebContent process crashed" 0, NotSupportedError/DecodeError 0; the exit timer was cancelled 22 times (MediaServer 8, AudioServer 14) and the grace timer expired 0 times during the cycles. After leaving the browser both services exit when the 15 s grace expires.</li>
+</ul>
+<h3>Clean exit: RequestServer stops with the browser (B4)</h3>
+<ul class="clean">
+<li>When the Rust request server loop returns, the <code>RequestServer</code> process now terminates immediately (<code>Core::Process::terminate_immediately</code>).</li>
+<li>Verified on Moto: RequestServer died the moment the launcher was reached (<code>appDiedLocked</code> in the same second), while AudioServer and MediaServer exit after their 15 s grace; no <code>tech.tenlux.ladybird</code> process remained after about 20 seconds. FATAL / UnsatisfiedLinkError 0.</li>
+</ul>
+<h3>Background and return lifecycle fixes (B3, B3b)</h3>
+<ul class="clean">
+<li><strong>B3 — a helper WebContent exiting no longer restarts the browser.</strong> <code>handleServiceDied()</code> for WebContent slots now only logs instead of setting <code>pendingBackgroundServiceDeath</code>, calling <code>restartBrowser</code> or showing the crash sheet. A hidden tab whose process died is marked <code>needsReloadAfterProcessDeath</code> and is silently reloaded when selected; a real crash of the active page is handled as before.</li>
+<li><strong>B3b — a fresh CONNECTING bind is no longer mistaken for a lost connection.</strong> After a long stay in the background, <code>reensureBindings</code> treated a newly binding WebContent1 as lost; <code>dropConnectionsFor</code> did not cancel the 8-second connect timeout, so after 8 s <code>onServiceDied</code> fired with a synthetic pid, the engine reported "WebContent process crashed (about:blank)" and the browser ran <code>restartBrowser</code>. <code>LadybirdServiceConnection</code> now tracks <code>awaitingConnection</code>, <code>isAnyBound</code> counts it, <code>cancelConnectTimeout</code> runs from <code>dropConnectionsFor</code>, and the extra <code>startService</code> call before <code>nativeRebindHelper</code> is gone.</li>
+<li>Verified on Moto: habr → Settings → Home for 48 s → return. The system recreated the Activity (session restored), the UI pid (20466) and all helper processes stayed the same, the article was intact; "connection lost" 0, "did not connect within 8 seconds" 0, "WebContent process crashed" 0, <code>handlePageProcessDied</code> 0, <code>restartBrowser</code> 0. A short 3-second background also works.</li>
+</ul>
+<h3>Developer instrumentation (off by default)</h3>
+<ul class="clean">
+<li>Diagnostic hooks behind flag files in the app's external files directory, with no output without the flag: <code>wc-framecost.flag</code> (WC-FRAMECOST: where WebContent main spends each rendering update), <code>image-decode-stats.flag</code> (IMGDECODE per-call and summary stats, now mutex-protected, with the worker tid and main-thread submit/main timings), <code>perf-stats.flag</code> + <code>gpu-diag.flag</code> (DVFS-DIAG tick/flush breakdown and VSYNC-SKIPS / present_frame attribution, including the <code>hover-lane-off.flag</code> knob). The DvfsTuning controls (explicit affinity, nice, ADPF hint, frame-rate override) stay dev-only; automatic split-affinity is the only one enabled by default.</li>
+</ul>
+</section>
+<section>
+<h2>Fixes</h2>
+<ul class="clean">
+<li>120 Hz: the Android compositor keeps 6 backing stores; it no longer holds the next frame back for a store still in <code>Rendering</code>; cached rounded-rect blits are batched into one <code>drawAtlas</code>; frame threads are pinned to big cores by default with topology autodetect.</li>
+<li>Stability: AudioServer and MediaServer survive re-bind and old controller death on cross-origin swaps, with a 15 s grace before exit; RequestServer exits when its server loop returns.</li>
+<li>Lifecycle: a helper WebContent exiting no longer restarts the browser (B3); a fresh CONNECTING bind survives <code>reensureBindings</code> and no longer produces a false crash after a long background (B3b).</li>
+<li>Async local image decoding moved to the shared 4-worker thread pool.</li>
+<li>Packaging: all Lagom libraries shared, unused leaf libraries dropped, LibWeb Rust symbols hidden, ICU data trimmed at build time. APK 236,025,537 → 79,688,989 bytes.</li>
+</ul>
+</section>
+<section>
+<h2>Performance</h2>
+<ul class="clean">
+<li>Moto G60s, <code>cssanim.html?n=600</code>, 120 Hz, presented fps per steady 10-second window:</li>
+</ul>
+<table class="perf">
+<thead><tr><th>Build</th><th>Backing stores</th><th>Steady presented fps</th><th>Skipped vsyncs per window</th></tr></thead><tbody>
+<tr><td>0.3.3</td><td>2</td><td>~62–63</td><td>—</td></tr>
+<tr><td>+ 4 stores (<code>173a56e9bd</code>)</td><td>4</td><td>~90–98 (mean 92); explicit affinity mean 102.8</td><td>—</td></tr>
+<tr><td>+ split-affinity default (<code>c4e621f695</code>)</td><td>4</td><td>mean 103.1–104.2, windows 102–111</td><td>—</td></tr>
+<tr><td>+ batched blits + no Rendering hold (<code>df680cc264</code>, <code>cdbf59af66</code>)</td><td>4</td><td>118.0–118.5 (mean 115.4–115.8 incl. startup)</td><td>1–2 of 120</td></tr>
+<tr><td><strong>0.3.4</strong> (6 stores, <code>6bd9ed2dde</code>)</td><td><strong>6</strong></td><td><strong>119.6–120.0; lead run 119.9 / 119.7 / 119.4 / 119.4</strong></td><td><strong>0</strong> (47 of 48 windows; first window startup <code>no_display=3</code>)</td></tr>
+</tbody></table>
+<ul class="clean">
+<li>Big cores in steady state were at 774–820 MHz (minimum clocks), thermal status 0. The benchmark HUD in the final no-flag run showed presented 120.0–120.1 and rAF 112.0; the lead's harness measured rAF ~114. The <code>rAF</code> callback rate is bounded by the cadence of rendering opportunities (~8.8 ms), not by the presented frame rate.</li>
+<li>Memory cost of the extra backing stores (Compositor process, <code>dumpsys meminfo</code> during steady state):</li>
+</ul>
+<table class="perf">
+<thead><tr><th>Compositor memory</th><th>4 stores</th><th>5 stores</th><th>6 stores</th></tr></thead><tbody>
+<tr><td>Graphics</td><td>120.6 MB</td><td>140.1 MB</td><td>150.3 MB</td></tr>
+<tr><td>EGL mtrack</td><td>50.2 MB</td><td>59.4 MB</td><td>69.6 MB</td></tr>
+<tr><td>GL mtrack</td><td>70.4 MB</td><td>80.7 MB</td><td>80.7 MB</td></tr>
+<tr><td>TOTAL PSS</td><td>173.5 MB</td><td>191.3 MB</td><td>201.2 MB</td></tr>
+</tbody></table>
+<ul class="clean">
+<li>One backing store is 1080×2285×4 = 9.87 MB. The step from 4 to 6 stores costs <strong>+29.7 MB Graphics (+19.4 MB EGL mtrack) and +27.7 MB TOTAL PSS (173.5 → 201.2 MB)</strong>, +27.8 MB RSS. 0.3.3 shipped 2 stores, so 0.3.4 uses more graphics memory than 0.3.3. Memory was stable over a 60-second no-flag run (Graphics 150.06 → 150.56 MB); no leak was observed.</li>
+<li>Final release-build smoke on Moto G60s: cold start to habr was <strong>LaunchState COLD, TotalTime 1024 ms</strong> on the first launch after install; the habr article loaded (on-screen text verified), all helper processes were up, and the log contained no FATAL / SIGSEGV / VERIFICATION FAILED / UnsatisfiedLinkError. The lead's smoke of the same tree in a dev build measured a cold start of 798 ms, habr loading, 1080p video playing and 0 errors.</li>
+</ul>
+</section>
+<section>
+<h2>Known limitations</h2>
+<ul class="clean">
+<li><strong>Memory.</strong> Six backing stores cost graphics memory: the measured 4 → 6 step is +29.7 MB Graphics and +27.7 MB TOTAL PSS in the Compositor process (173.5 → 201.2 MB PSS). 0.3.3 shipped 2 stores, so the Compositor's graphics footprint is larger in 0.3.4. There is no user-facing switch for the backing-store count. Five stores were not shipped: in one tested window they produced 12 consecutive skipped frames.</li>
+<li><strong>Scope of the 120 fps result.</strong> It is measured on Moto G60s with <code>cssanim.html?n=600</code>, thermal status 0 and big cores at 774–820 MHz. rAF callbacks run at about 112–114 per second while 120 frames per second are presented. Other pages, other devices or sustained loads may be slower; this is not a general 120 Hz guarantee.</li>
+<li><strong>ICU locales.</strong> ICU data is trimmed to root, en and ru (plus en_US/en_GB/en_001/ru_RU bundles). <code>Intl</code> in other locales falls back to root/English formats (for example <code>de</code> formats like <code>en</code>); Russian and English formats were verified on device. Dictionary-based break data for zh/ja/khmer/burmese/lao/thai is dropped; non-locale ICU data is kept.</li>
+<li><strong>LTO</strong> gave no measurable benefit and is not enabled.</li>
+<li><strong>Dev instrumentation</strong> remains in the build but is off unless a flag file is present in the app's external files directory. Automatic split-affinity needs at least two big cores with readable <code>cpu_capacity</code>; otherwise it does nothing.</li>
+<li><strong>ImageDecoder service.</strong> That service still does not start on the device (its seccomp filter therefore remains compile-checked only); local image decoding now runs on the 4-worker ThreadPool inside WebContent.</li>
+<li>Unchanged from 0.3.3: the password manager limits (TenVault backend is a contract stub; detection covers top-level HTTPS documents and the first login/registration form; "Never for this site" is per exact origin); download speed limit is not implemented; "Continue" for a Failed download restarts it from scratch; pull-to-refresh uses a scroll-delta estimate; <code>Temporal.Duration.round()</code> throws <code>RangeError</code> for durations near a time zone transition that skips a whole day.</li>
+</ul>
+</section>
+<section>
+<h2>Upgrade notes</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>ladybird-0.3.4-arm64.apk</code>, versionName <code>0.3.4</code>, versionCode <strong>28</strong>, built-in updater. The updater manifest <code>https://tenlux.tech/ladybird/latest.json</code> now points to 0.3.4 (versionCode 28).</li>
+<li><strong>izzy build:</strong> <code>ladybird-0.3.4-izzy-arm64.apk</code>, versionName <code>0.3.4-izzy</code>, versionCode <strong>1024</strong>, <code>IZZY_BUILD=true</code> — no built-in updater and no REQUEST_INSTALL_PACKAGES; updates come from F-Droid. Both builds are arm64, Android 11+ (minSdk 30, targetSdk 35) and are signed with the same TenLux release certificate (certificate SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>), so they install as an update over 0.3.3 with user data kept.</li>
+<li><strong>Smaller download.</strong> The APK went from 236,025,537 bytes (225.1 MiB) to 79,688,989 bytes (76.0 MiB) for standard and 79,688,537 bytes (76.0 MiB) for izzy. Native libraries are now many shared <code>.so</code> files; no action is needed from the user.</li>
+<li><strong>Memory.</strong> The Compositor keeps 6 backing stores and uses more graphics memory than 0.3.3 (see Known limitations). <code>dvfs-affinity-off.flag</code> in the app's external files directory disables the automatic frame-thread pinning if needed.</li>
+<li><strong>Locales.</strong> If you rely on <code>Intl</code> formats for a locale other than root/en/ru/en_GB/en_001, they will fall back to root/English formats.</li>
+<li><strong>Logs.</strong> Diagnostic logs (WC-FRAMECOST, IMGDECODE, DVFS-DIAG, VSYNC-SKIPS) are inactive unless the corresponding flag file is placed in the app's external files directory.</li>
+</ul>
+</section>
+<section>
+<h2>Files and verification</h2>
+<ul class="clean">
+  <li><strong>Main APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-arm64.apk">ladybird-0.3.4-arm64.apk</a> · 79,688,989 bytes (76.0 MiB) · versionName 0.3.4 · versionCode 28 · built-in updater · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-arm64.apk">GitHub</a></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-izzy-arm64.apk">ladybird-0.3.4-izzy-arm64.apk</a> · 79,688,537 bytes (76.0 MiB) · versionName 0.3.4-izzy · versionCode 1024 · separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid</li>
+  <li><strong>Main APK SHA-256:</strong> <code>ee12ed90fc9bb1126785267c113e7354f13f46c38a5d77df8e38a55d58743ee5</code></li>
+  <li><strong>izzy build SHA-256:</strong> <code>1be6c7e716e08d6b8a4d914efe9af7cff9746af72b9624bf27d8a5af770221a7</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; both builds are signed with the same TenLux certificate (certificate SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>). Verify on the phone: <code>sha256sum ladybird-0.3.4-arm64.apk</code> or <code>sha256sum ladybird-0.3.4-izzy-arm64.apk</code> (or compare the checksum in a file manager).</li>
+</ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul class="clean">
+  <li><a href="/en/">Ladybird for Android main page</a> · <a href="/compat/">Site compatibility</a> · <a href="/fdroid/">F-Droid repository</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.4">GitHub release v0.3.4</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/public-notes-ru.md">Full notes (RU)</a></li>
+  <li>Earlier releases: <a href="/release-0.3.3/en/">0.3.3</a> — passwords M4, font-width fix, working W^X and media/rebind stability; <a href="/release-0.3.2/en/">0.3.2</a> — passwords (MVP), DNS-over-HTTPS, real vsync and the GPU compositor; <a href="/release-0.3.1/en/">0.3.1</a> — site permissions, Secure DNS (DoT), tab discarding and downloads with pause.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird for Android</span><span><a href="/en/">← Back to Ladybird</a> · <a href="/release-0.3.4/">Русский</a></span></div></footer>
+</div>
+</body>
+</html>

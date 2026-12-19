@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird для Android 0.3.4 — 120 Гц на Moto G60s, APK в 3 раза меньше и асинхронный декод картинок</title>
+<meta name="description" content="Релиз Ladybird для Android 0.3.4 от 19.12.2026: 120 fps presented на Moto G60s (6 backing stores, батч rounded-rect блитов, split-affinity по умолчанию), APK в 3 раза меньше — 79 688 989 Б (76,0 МиБ) против 236 025 537 Б, асинхронный декод картинок, стабильные аудио/видео на междоменных свопах, выход RequestServer, фиксы B3/B3b.">
+<link rel="canonical" href="https://tenlux.tech/ladybird/release-0.3.4/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/ladybird/release-0.3.4/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/ladybird/release-0.3.4/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/ladybird/release-0.3.4/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Ladybird для Android 0.3.4 — 120 Гц на Moto G60s, APK в 3 раза меньше и асинхронный декод картинок">
+<meta property="og:description" content="Релиз Ladybird для Android 0.3.4 от 19.12.2026: 120 fps presented на Moto G60s, APK 76,0 МиБ вместо 225,1 МиБ, асинхронный декод картинок, стабильные аудио/видео на свопах, фиксы B3/B3b.">
+<meta property="og:url" content="https://tenlux.tech/ladybird/release-0.3.4/">
+<meta property="og:site_name" content="TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#0B0B0B; --surface:#131313; --line:#262626; --text:#EDEDED; --muted:#A3A3A3; --accent:#3F88E4; --ok:#3FB950; --bad:#F85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:650; color:var(--text); }
+  .logo { width:38px; height:38px; border-radius:11px; background:#0B0B0B; border:1px solid var(--line); display:grid; place-items:center; font-size:20px; }
+  nav.links { display:flex; gap:18px; font-size:15px; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 16px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(30px,4.4vw,44px); line-height:1.12; letter-spacing:-.025em; font-weight:720; }
+  .lead { max-width:800px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07121f; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:690; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; letter-spacing:-.01em; }
+  h3:first-child { margin-top:0; }
+  p.sub { color:var(--muted); margin:0 0 14px; max-width:860px; }
+  p { margin:0 0 12px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:10px 0; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ladybird для Android 0.3.4",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "0.3.4",
+  "datePublished": "2026-12-19",
+  "url": "https://tenlux.tech/ladybird/release-0.3.4/",
+  "downloadUrl": "https://tenlux.tech/ladybird/download/ladybird-0.3.4-arm64.apk",
+  "releaseNotes": "https://tenlux.tech/ladybird/release-0.3.4/",
+  "inLanguage": "ru",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "TenLux",
+    "url": "https://tenlux.tech/"
+  },
+  "description": "Что нового в Ladybird для Android 0.3.4: 120 fps presented на Moto G60s (6 backing stores, батч rounded-rect блитов, split-affinity по умолчанию), APK в 3 раза меньше (79 688 989 Б против 236 025 537 Б), асинхронный декод картинок, стабильные аудио/видео на свопах, выход RequestServer, фиксы B3/B3b."
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="logo">🦅</span> Ladybird for Android</a>
+  <nav class="links"><a href="/">Ladybird</a><a href="/en/">English</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Релиз · 19.12.2026 · TenLux</div>
+  <h1>Ladybird для Android 0.3.4<br>120 Гц на Moto G60s, APK в 3 раза меньше, асинхронный декод картинок</h1>
+  <p class="lead">Вышел 19 декабря 2026 года. Поверх 0.3.3: Android-композитор держит ровные 120 fps presented на Moto G60s в бенчмарке с 600 CSS-анимациями, APK уменьшился с 236 МБ до 79,7 МБ, декод картинок ушёл с главного потока WebContent, аудио и видео переживают междоменные свопы вкладок, RequestServer выходит после закрытия браузера, исправлены баги возврата из фона B3 и B3b; split-affinity включён по умолчанию.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-arm64.apk">Скачать APK (76,0 МиБ, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.4">GitHub-релиз v0.3.4</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/public-notes-ru.md">Полные заметки (RU)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-izzy-arm64.apk">izzy-сборка (APK)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.3.4</b><span>версия</span></div>
+    <div class="stat"><b>28</b><span>versionCode (izzy 1024)</span></div>
+    <div class="stat"><b>76,0 МиБ</b><span>APK · 79 688 989 Б · arm64 · Android 11+</span></div>
+    <div class="stat"><b>ee12ed90fc9b…</b><span>sha256 (standard)</span></div>
+  </div>
+</div>
+<section>
+<h2>Что нового</h2>
+<ul class="clean">
+<li><strong>120 Гц на Moto G60s</strong> 🏁 — <code>cssanim.html?n=600</code> на Moto G60s (Android 12, 120 Гц, Helio G95) теперь даёт ровные <strong>120,0 fps presented</strong> при big-ядрах 774–820 МГц и thermal status 0. В проверке лида 10-секундные окна: 119,9 / 119,7 / 119,4 / 119,4 fps; диагностический прогон — 119,8 / 119,6 / 120,0 / 119,6, 60-секундный без флагов — 119,9 / 119,6 / 119,5 / 120,0 / 120,0. В 45-секундном диагностическом прогоне 47 из 48 окон — ровно 120 presents и <strong>ноль пропущенных vsync</strong> (<code>block_no_store=0</code>, <code>no_pending=0</code>); исключение — стартовое окно (<code>no_display=3</code>).</li>
+<ul class="clean" style="margin-top:6px">
+<li><strong>6 backing stores</strong> вместо 4: с четырьмя store всё ещё пропускались последние 1–2 из 120 vsync в окне (все store заняты). 5 store проверяли, но <strong>не взяли</strong>: mean 116,4 fps и всплеск из 12 пропусков подряд в одном окне. Шесть закрыли пропуски: после старта — ноль пропущенных. <code>vkAcquireNextImageKHR</code> теперь ждёт ~1,4 мс (пейсинг по swapchain-изображениям); тик p50 6,7–7,2 мс (p95 9,2–10,5) — всё ещё в бюджете 8,33 мс, и каждый vsync презентится.</li>
+<li><strong>Не держать следующий кадр из-за store в <code>Rendering</code></strong>: композитор больше не отказывается начинать кадр, пока store предыдущего кадра ещё <code>Rendering</code>. На этапе 4 store это сократило пропуски с 7–9 до 1–2 из 120 и подняло steady presented fps с ~110 до 118,0–118,5.</li>
+<li><strong>Батч rounded-rect блитов</strong>: кэшированные скруглённые углы блитятся одним <code>drawAtlas</code> (600 спрайтов на кадр в бенчмарке) вместо draw-вызова на квад. Raster в Skia: ~1,5 → 1,2–1,37 мс, mean fps ~103 → ~110 (этап 4 store).</li>
+<li><strong>Split-affinity по умолчанию</strong>: на телефонах с ≥2 big-ядрами frame-потоки автоматически закрепляются по <code>/sys/devices/system/cpu/cpuN/cpu_capacity</code> (big = capacity ≥ 75% максимума): <code>wc-main</code> — на самое быстрое big-ядро, <code>comp-main</code> и <code>comp-vsync</code> — на другое big-ядро. На этапе 4 store mean 103,1–104,2 fps с дефолтным pin против 97,1 fps с выключенным affinity. Если big-ядер меньше двух или capacity недоступна — ничего не пиннится. Явный <code>dvfs-affinity.flag</code> по-прежнему главнее; <code>dvfs-affinity-off.flag</code> в external files приложения отключает авто-pin.</li>
+<li><strong>Честно</strong>: rAF-колбэки идут ~112–114/с, тогда как presented — 120/с (rAF привязан к каденции rendering opportunities, а не к presented кадрам). Rendering update WebContent main стоит ~2,5 мс (hover-план 1,2–1,3 мс + frame pump ~0,6 мс); <code>hover-lane-off.flag</code> режет это вдвое, но поднимает rAF лишь 112 → 114 при тех же presented 120. Результат — для Moto G60s и <code>cssanim.html?n=600</code>, а не гарантия 120 Гц для любой страницы и устройства.</li>
+</ul>
+</ul>
+<ul class="clean">
+<li><strong>APK в 3 раза меньше: 79,7 МБ вместо 236 МБ</strong> 📦 — standard APK (signed): <strong>79 688 989 Б (76,0 МиБ)</strong> против <strong>236 025 537 Б (225,1 МиБ)</strong> в 0.3.3 — на 66,2% меньше. izzy: 79 688 537 Б (76,0 МиБ). Приложение, движок и функции те же — уменьшилась упаковка нативного кода и данных.</li>
+<ul class="clean" style="margin-top:6px">
+<li><strong>Общие Lagom-библиотеки</strong>: сначала AK и LibUnicode стали SHARED (signed APK 235,9 → 150,3 МБ), затем все Lagom-библиотеки собираются shared на Android (<code>BUILD_SHARED_LIBS=ON</code>): на этом этапе в APK 48 <code>.so</code> вместо 9, а signed-сборка — 91,18 МБ.</li>
+<li><strong>Выкинуты неиспользуемые leaf-библиотеки</strong>: <code>liblagom-diff.so</code>, <code>liblagom-gamepad.so</code>, <code>liblagom-test.so</code> недостижимы по <code>DT_NEEDED</code> от загружаемых приложением/сервисами библиотек и больше не пакуются; в финальном APK 45 <code>.so</code>.</li>
+<li><strong>Спрятаны Rust-символы LibWeb</strong>: после выноса <code>Node::has_flag()</code> / <code>linked_node()</code> в out-of-line экспортируемые методы LibWeb линкуется с <code>--exclude-libs,ALL</code>, как остальные shared-библиотеки Lagom. Определённых динамических символов <code>liblagom-web.so</code>: 33 612 → 9 744; raw-размер 68,88 → 61,08 МиБ.</li>
+<li><strong>ICU data урезана на сборке</strong>: пакет ICU извлекается из vcpkg <code>libicudata.a</code> и пересобирается только с локалями root, en, ru (плюс бандлы en_US, en_GB, en_001, ru_RU); словарные break-данные для zh/ja/khmer/burmese/lao/thai выброшены. <code>libicudata.a</code>: 27,69 → 5,67 МБ; <code>liblagom-unicode.so</code>: 30,10 → 9,11 МиБ raw. Нелокальные данные ICU (свойства Unicode, нормализаторы, конвертеры, collation root, break rules) сохранены.</li>
+<li><strong>LTO пробовали и откатили</strong> — ощутимой пользы нет, не включено.</li>
+</ul>
+</ul>
+<ul class="clean">
+<li><strong>Асинхронный декод картинок</strong> 🖼 — локальный декод больше не идёт в главном потоке WebContent. <code>LocalImageCodecPlugin::decode_image()</code> копирует закодированные байты в собственный <code>Vector&lt;u8&gt;</code> и запускает <code>Gfx::ImageDecoder::try_create_for_raw_bytes()</code> и цикл кадров в общем <code>Threading::ThreadPool</code> (4 воркера). <code>Core::Promise</code> резолвится/реджектится только из deferred-колбэка на цикле событий WebContent, поэтому GC-колбэки никогда не выполняются в воркере; незавершённые thread-pool completion'ы отбрасываются при завершении агента. <code>decode_first_frame_synchronously()</code> не тронут, как и лимит анимаций 32 МиБ, обрезка кадров и обработка ошибок. Время в локальном декоде на главном потоке WebContent (Moto G60s):</li>
+<ul class="clean" style="margin-top:6px">
+<li>локальная <code>imgdecode.html</code>, 12 декодов: <strong>540,9 → 19,97 мс (−96,3%)</strong>, максимальный одиночный блок 105,2 → 4,39 мс;</li>
+<li>главная Кинопоиска, основной WebContent: <strong>119,5 → 6,91 мс (−94,2%)</strong>, max 32,2 → 1,40 мс;</li>
+<li>поиск Кинопоиска: <strong>36,1 → 2,44 мс (−93,2%)</strong>;</li>
+<li>36 последовательных awaited-декодов: <strong>1951,3 → 36,9 мс (−98,1%)</strong>.</li>
+</ul>
+</ul>
+<p>На главном потоке остались копирование входа и диспетчеризация завершения.</p>
+<ul class="clean">
+<li><strong>Аудио и видео переживают междоменные свопы (B1/B2)</strong> 🔊 — AudioServer ведёт реестр живых <code>ControlConnection</code> и выходит только когда ушёл последний контроллер; переживает re-bind на свопе origin'ов. AudioServer и MediaServer ждут <strong>15 секунд</strong> перед выходом, когда отключился последний контроллер; новый контроллер отменяет таймер. MediaServer по-прежнему откладывает второй сокет в существующий EventLoop вместо запуска второго service loop.</li>
+<ul class="clean" style="margin-top:6px">
+<li>Проверено на Moto G60s: cold start + 8 циклов habr ↔ av (16 свопов) — <strong>pid MediaServer 15311 и AudioServer 15219 неизменны все циклы</strong>; звук играет (<code>paused=0</code>, время растёт), видео 1920×1080; «не подключился за 8 секунд» 0, «WebContent process crashed» 0, NotSupportedError/DecodeError 0; exit timer cancelled 22 раза (MediaServer 8, AudioServer 14), grace expired 0. После выхода из браузера оба сервиса завершаются по истечении 15 с.</li>
+</ul>
+</ul>
+<ul class="clean">
+<li><strong>Чистый выход: RequestServer уходит с браузером (B4)</strong> 🧹 — когда цикл Rust request-сервера возвращается, процесс <code>RequestServer</code> немедленно завершается (<code>Core::Process::terminate_immediately</code>). Проверено на Moto: RequestServer умер в момент выхода в лаунчер (<code>appDiedLocked</code> в ту же секунду), AudioServer и MediaServer выходят по 15-секундному grace; через ~20 с процессов <code>tech.tenlux.ladybird</code> нет. FATAL / UnsatisfiedLinkError 0.</li>
+<li><strong>Возврат из фона без перезапуска браузера (B3, B3b)</strong> 🔄 — <strong>B3</strong>: <code>handleServiceDied()</code> для слотов WebContent теперь только пишет лог вместо <code>pendingBackgroundServiceDeath</code>, <code>restartBrowser</code> и шторки краша. Умершая скрытая вкладка помечается <code>needsReloadAfterProcessDeath</code> и тихо перезагружается при выборе; реальный краш активной страницы обрабатывается как раньше. <strong>B3b</strong>: после долгого фона <code>reensureBindings</code> считал новый CONNECTING-bind WebContent1 потерянным, <code>dropConnectionsFor</code> не отменял 8-секундный таймаут — через 8 с <code>onServiceDied</code> срабатывал с синтетическим pid, движок сообщал «WebContent process crashed (about:blank)», и запускался <code>restartBrowser</code>. Теперь <code>LadybirdServiceConnection</code> отслеживает <code>awaitingConnection</code>, <code>isAnyBound</code> его учитывает, <code>cancelConnectTimeout</code> вызывается из <code>dropConnectionsFor</code>, а лишний <code>startService</code> перед <code>nativeRebindHelper</code> убран. Проверено на Moto: habr → Настройки → Home на 48 с → возврат. Activity пересоздана системой (сессия восстановлена), pid UI (20466) и всех helper-процессов те же, статья на месте; «связь потеряна» 0, «не подключился за 8 с» 0, «WebContent process crashed» 0, <code>handlePageProcessDied</code> 0, <code>restartBrowser</code> 0. Короткий фон 3 с тоже работает.</li>
+<li><strong>Dev-инструментация (по умолчанию выключена)</strong> 🧪 — диагностические хуки за флагами в external files приложения, без флага вывода нет: <code>wc-framecost.flag</code> (WC-FRAMECOST — куда WebContent main тратит rendering update), <code>image-decode-stats.flag</code> (IMGDECODE per-call и summary, под мьютексом, с tid воркера и замерами submit/main на главном потоке), <code>perf-stats.flag</code> + <code>gpu-diag.flag</code> (DVFS-DIAG tick/flush и атрибуция VSYNC-SKIPS / present_frame, включая knob <code>hover-lane-off.flag</code>). Рычаги DvfsTuning (явный affinity, nice, ADPF hint, frame-rate override) остаются dev-only; из автоматического включён только split-affinity.</li>
+</ul>
+</section>
+<section>
+<h2>Проверка</h2>
+<ul class="clean">
+<li><strong>120 Гц (Moto G60s):</strong> <code>cssanim.html?n=600</code>, steady presented 119,6–120,0; у лида окна 119,9 / 119,7 / 119,4 / 119,4 при big-ядрах 774–820 МГц, thermal 0; 47 из 48 диагностических окон — 120 presents, 0 пропусков; утечки памяти за 60-секундный прогон без флагов нет (Graphics 150,06 → 150,56 МБ).</li>
+<li><strong>Асинхронный декод (Moto):</strong> главный поток WebContent: локальная страница 540,9 → 19,97 мс, главная Кинопоиска 119,5 → 6,91 мс, поиск 36,1 → 2,44 мс, seq 1951,3 → 36,9 мс.</li>
+<li><strong>B1/B2 (Moto):</strong> cold + 8 циклов habr↔av (16 свопов) — pid MediaServer 15311 и AudioServer 15219 неизменны, A/V играют, ошибок 0; выход — grace expired ×2.</li>
+<li><strong>B4 (Moto):</strong> RequestServer умирает сразу при выходе в лаунчер; через ~20 с процессов нет.</li>
+<li><strong>B3b (Moto):</strong> habr → Настройки → Home 48 с → возврат: Activity пересоздана, pid UI 20466 и все helper-процессы те же, статья на месте, restartBrowser 0.</li>
+<li><strong>Stage 3 / ICU (Moto):</strong> Intl ru/en работают (числа, даты, плюрали, collation), <code>de</code> → en fallback; ошибок ICU нет. <code>am start -W</code>: COLD 1069 мс на dev-сборке этапа; финальная релизная сборка (standard, vc 28): установка на Moto <code>Success</code>, <code>dumpsys package</code> — versionName 0.3.4, versionCode 28; первый cold start на habr — COLD, TotalTime 1024 мс, статья загрузилась, все helper-процессы поднялись, FATAL/SIGSEGV/VERIFICATION FAILED/UnsatisfiedLinkError 0. Smoke лида на том же дереве (dev): cold start 798 мс, habr ок, av 1080p играет, ошибок 0.</li>
+<li><strong>Подпись и артефакты:</strong> оба APK прошли <code>apksigner verify</code> — сертификат TenLux (<code>CN=TenLux, O=TenLux</code>, SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>), 45 <code>.so</code>. standard: versionName 0.3.4, versionCode 28, 79 688 989 Б, sha256 <code>ee12ed90fc9bb1126785267c113e7354f13f46c38a5d77df8e38a55d58743ee5</code>. izzy: versionName 0.3.4-izzy, versionCode 1024, 79 688 537 Б, sha256 <code>1be6c7e716e08d6b8a4d914efe9af7cff9746af72b9624bf27d8a5af770221a7</code>. Android 11+ (minSdk 30, targetSdk 35), arm64.</li>
+<li><strong>Состав:</strong> 0.3.3 (<code>5aec2919bd</code>) + 23 коммита до <code>2193899d92</code> (release: 0.3.4); в публичной серии патчей — 235 патчей.</li>
+</ul>
+</section>
+<section>
+<h2>Ограничения</h2>
+<ul class="clean">
+<li><strong>Память:</strong> 6 backing stores стоят GPU-памяти: шаг 4 → 6 store — это +29,7 МБ Graphics (+19,4 МБ EGL mtrack) и <strong>+27,7 МБ TOTAL PSS</strong> в процессе Compositor (173,5 → 201,2 МБ PSS); один store = 1080×2285×4 = 9,87 МБ. В 0.3.3 было 2 store, так что в 0.3.4 графический след композитора больше, чем в 0.3.3. Пользовательского переключателя числа store нет. 5 store не взяли: в одном окне они дали 12 пропусков подряд.</li>
+<li><strong>Область применимости 120 fps:</strong> Moto G60s, <code>cssanim.html?n=600</code>, thermal status 0, big-ядра 774–820 МГц. rAF-колбэки идут ~112–114/с при 120 presented/с. Другие страницы, устройства и длительная нагрузка могут быть медленнее — это не общая гарантия 120 Гц.</li>
+<li><strong>ICU-локали:</strong> данные ICU урезаны до root, en, ru (плюс бандлы en_US/en_GB/en_001/ru_RU). <code>Intl</code> в остальных локалях падает на root/английские форматы (например, <code>de</code> форматирует как <code>en</code>); русский и английский проверены на устройстве. Словарные break-данные для zh/ja/khmer/burmese/lao/thai выброшены; нелокальные данные ICU сохранены.</li>
+<li><strong>LTO</strong> ощутимого выигрыша не дал и не включён.</li>
+<li><strong>Dev-инструментация</strong> остаётся в сборке, но неактивна без флага в external files приложения. Автоматический split-affinity требует ≥2 big-ядер с читаемой <code>cpu_capacity</code>, иначе ничего не делает.</li>
+<li><strong>Сервис ImageDecoder</strong> на устройстве по-прежнему не стартует (его seccomp-фильтр поэтому остаётся проверенным только компиляцией); локальный декод картинок теперь идёт в 4-воркерном ThreadPool внутри WebContent.</li>
+<li>Без изменений с 0.3.3: ограничения паролей (<code>TenVaultBackend</code> — заглушка контракта; детект форм — верхнеуровневые HTTPS-документы и первая форма входа/регистрации; «Никогда для сайта» — для точного origin); лимита скорости загрузок нет; «Продолжить» для Failed-загрузки начинает заново; pull-to-refresh использует оценку по дельте прокрутки; <code>Temporal.Duration.round()</code> бросает <code>RangeError</code> у перехода часового пояса с пропуском целого дня.</li>
+</ul>
+</section>
+<section>
+<h2>Файлы и проверка</h2>
+<ul class="clean">
+  <li><strong>Основной APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-arm64.apk">ladybird-0.3.4-arm64.apk</a> · 79 688 989 Б (76,0 МиБ) · versionName 0.3.4 · versionCode 28 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-arm64.apk">GitHub</a></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/ladybird-0.3.4-izzy-arm64.apk">ladybird-0.3.4-izzy-arm64.apk</a> · 79 688 537 Б (76,0 МиБ) · versionName 0.3.4-izzy · versionCode 1024 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid</li>
+  <li><strong>SHA-256 основного APK:</strong> <code>ee12ed90fc9bb1126785267c113e7354f13f46c38a5d77df8e38a55d58743ee5</code></li>
+  <li><strong>SHA-256 izzy-сборки:</strong> <code>1be6c7e716e08d6b8a4d914efe9af7cff9746af72b9624bf27d8a5af770221a7</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; обе сборки подписаны одним сертификатом TenLux (SHA-256 сертификата <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>). Проверка на телефоне: <code>sha256sum ladybird-0.3.4-arm64.apk</code> или <code>sha256sum ladybird-0.3.4-izzy-arm64.apk</code> (в файловом менеджере — по контрольной сумме).</li>
+</ul>
+</section>
+<section>
+<h2>Ссылки</h2>
+<ul class="clean">
+  <li><a href="/">Главная страница Ladybird для Android</a> · <a href="/compat/">Совместимость сайтов</a> · <a href="/fdroid/">F-Droid-репозиторий</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.3.4">GitHub-релиз v0.3.4</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.3.4/public-notes-ru.md">Полные заметки (RU)</a></li>
+  <li>Предыдущие релизы: <a href="/release-0.3.3/">0.3.3</a> — пароли M4, фикс font-width, рабочий W^X и стабильность media/rebind; <a href="/release-0.3.2/">0.3.2</a> — пароли (MVP), DNS-over-HTTPS, реальный vsync и GPU-композитор; <a href="/release-0.3.1/">0.3.1</a> — права сайтов, Secure DNS (DoT), выгрузка вкладок и загрузки с паузой.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Ladybird для Android</span><span><a href="/">← К странице Ladybird</a> · <a href="/release-0.3.4/en/">English</a></span></div></footer>
+</div>
+</body>
+</html>
