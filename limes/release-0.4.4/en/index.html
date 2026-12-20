@@ -59,8 +59,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <li><strong>RuStore:</strong> the 0.1.2 submission is still in moderation; 0.4.4 is distributed via GitHub and tenlux.tech.</li>
 <li><strong>Extensions are limited to signed Mozilla XPI by default.</strong> Unsigned extensions install only when the developer toggle “Allow unsigned extensions (for developers)” is enabled (off by default; it shows a warning dialog). Chrome Web Store and CRX packages are not supported. Permission prompt live flow, <code>can_review</code> / review flow and pending cleanup were not verified instrumentally.</li>
 <li><strong>Widevine/DRM is not supported.</strong> Netflix and the paid tier of Kinopoisk will not play.</li>
-<li><strong>Not in this release:</strong> H.264/H.265/VP9/AAC codec work and the decoder prototype are not part of 0.4.4.</li>
-<li><strong>Unchanged from 0.4.3 / 0.4.2 / 0.4.1 / 0.4.0:</strong> MediaCodec covers H.264/H.265/VP9 video and AAC audio (everything else goes through the FFmpeg fallback); scriptlet coverage is ~98.65%; Reader mode is heuristic and persisted for non-private tabs only; sandbox violation counting is off by default; six backing stores cost +29.7 MB Graphics / +27.7 MB total PSS versus the four-store build; ICU is trimmed to root/en/ru; the ImageDecoder service still does not start on the device (its seccomp filter is compile-checked only); password manager limits, no download speed limit, failed downloads restart from scratch, pull-to-refresh uses a scroll-delta estimate, and <code>Temporal.Duration.round()</code> throws <code>RangeError</code> near a time-zone transition that skips a whole day.</li>
 </ul>
 </section>
 <section>
