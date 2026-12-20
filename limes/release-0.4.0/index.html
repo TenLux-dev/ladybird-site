@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes для Android 0.4.0 — новое имя, новый движок, MediaCodec на Rust</title>
+<meta name="description" content="Limes 0.4.0 от 20.12.2026: браузер теперь называется Limes, движок Ladybird release/2026.51 (~2572 апстрим-коммитов), MediaCodec видео/аудио переписан на Rust с blacklist и fallback, 120 Гц выжили, drawer по умолчанию. Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative. APK 82 760 534 Б (78,9 МиБ), versionCode 30.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.4.0/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.0/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.0/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.0/">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes для Android 0.4.0 — новое имя, новый движок, MediaCodec на Rust">
+<meta property="og:description" content="Limes 0.4.0 от 20.12.2026: браузер теперь называется Limes, движок Ladybird release/2026.51 (~2572 апстрим-коммитов), MediaCodec видео/аудио переписан на Rust с blacklist и fallback, 120 Гц выжили, drawer по умолчанию. Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative. APK 82 760 534 Б (78,9 МиБ), versionCode 30.">
+<meta property="og:url" content="https://tenlux.tech/limes/release-0.4.0/">
+<meta property="og:site_name" content="Limes — TenLux">
+<meta property="og:type" content="article">
+<style>
+  :root { --bg:#07100A; --surface:#102218; --line:#1E3A28; --text:#F0FFE3; --muted:#A7C0A8; --accent:#B9FF3B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--text); font-size:19px; }
+  .brand img { width:40px; height:40px; border-radius:11px; }
+  nav.links { display:flex; gap:18px; font-size:15px; flex-wrap:wrap; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 20px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(32px,4.8vw,48px); line-height:1.08; letter-spacing:-.025em; font-weight:750; }
+  .lead { max-width:840px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .notice { margin:18px 0 0; padding:12px 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07100A; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:700; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; } h3:first-child { margin-top:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:12px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  p { margin:0 0 12px; } .sub { color:var(--muted); max-width:860px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Limes 0.4.0", "alternateName": "Ladybird for Android (former name)", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+", "softwareVersion": "0.4.0", "datePublished": "2026-12-20", "url": "https://tenlux.tech/limes/release-0.4.0/", "downloadUrl": "https://tenlux.tech/limes/download/limes-0.4.0-arm64.apk", "releaseNotes": "https://tenlux.tech/limes/release-0.4.0/", "inLanguage": "ru", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "description": "Limes 0.4.0 от 20.12.2026: браузер теперь называется Limes, движок Ladybird release/2026.51 (~2572 апстрим-коммитов), MediaCodec видео/аудио переписан на Rust с blacklist и fallback, 120 Гц выжили, drawer по умолчанию. Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative. APK 82 760 534 Б (78,9 МиБ), versionCode 30."}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/"><img src="/limes/favicon-128.png" alt="Limes"> Limes · formerly Ladybird for Android</a>
+  <nav class="links"><a href="/limes/">Limes</a><a href="/limes/release-0.4.0/en/">English</a><a href="https://tenlux.tech/">TenLux</a></nav>
+</div></header>
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Релиз · 20.12.2026 · TenLux</div>
+  <h1>Limes 0.4.0<br>новое имя, новый движок, MediaCodec на Rust</h1>
+  <p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Limes (бывший Ladybird for Android) 0.4.0: у браузера появляется собственное имя Limes и знак «глобус с орбитой», движок переезжает на <strong>release/2026.51</strong> (~2572 апстрим-коммита), аппаратный медиа-стек переписан на Rust, 120 Гц renderer-v2 переживают переделку композитора, а боковое меню-drawer становится навигацией по умолчанию.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">Скачать APK (78,9 МиБ, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.0">GitHub-релиз v0.4.0</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/public-notes-ru.md">Полные заметки (RU)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.4.0</b><span>версия</span></div>
+    <div class="stat"><b>30</b><span>versionCode</span></div>
+    <div class="stat"><b>78,9 МиБ</b><span>APK · 82 760 534 Б · arm64 · Android 11+</span></div>
+    <div class="stat"><b>23080b7b85fc…</b><span>sha256</span></div>
+  </div>
+</div>
+<section>
+<h2>Что нового</h2>
+<ul class="clean">
+<li><strong>Новое имя: Limes</strong> 🍋 — браузер больше не «Ladybird для Android». Продукт теперь называется <strong>Limes</strong> (TenLux Limes) — от латинского *limes*: граница, межа, рубеж. Идея: браузер со своими границами — реклама и трекеры отсекаются на входе (свой адблок + своя библиотека скриплетов), рендер в песочнице, без Google-мусора. Лаймовый акцент — единственная яркая нота на тёмно-зелёном. Имя и знак — наши, не Ladybird; формулировка «неофициальная сборка на движке Ladybird» остаётся везде.</li>
+<li><strong>Новая иконка</strong> 🌐 — тёмно-зелёный squircle: земной шар с кремовыми континентами в кремовом кольце, лаймовая орбита обвивает шар (дальняя дуга уходит за шар, ближняя проходит спереди с мягкой тенью). Полный цветной знак — иконка приложения, карточка RuStore, аватар GitHub; упрощённый (шар+кольцо, без орбиты) — фавикон; кольцо+орбита — шторка уведомлений; моно-белый на тёмном, моно-чёрный на светлом. Правила целиком — в брендбуке (<code>limes-brandbook-ded.md</code>); коротко: не перекрашивать, не растягивать, не добавлять теней, не использовать континенты без кольца и орбиту без шара.</li>
+<li><strong>Новый движок: release/2026.51</strong> — апстрим Ladybird переехал со снимка 7 декабря (1a773c8ec6a9) на <strong>release/2026.51</strong> (tip 6ba5e96cb7, 18 декабря 2026) — примерно <strong>2572 апстрим-коммита</strong>. Наша Android-интеграция и renderer-v2 перенесены на новую архитектуру compositor; сборка зелёная, базовый регресс на Moto G60s пройден.</li>
+<li><strong>MediaCodec на Rust</strong> 🦀 — аппаратный медиа-стек переписан с C++ на Rust: видео (H.264/H.265/VP9: синхронный ByteBuffer, CSD, VP9 lazy, NAL-фрагментация MediaTek, flush/recreate, копирование I420/semi-planar в VideoFramePool, тайминги, color tracker, Drop) и аудио (AAC LC/SBR/PS: ASC/csd-0, запрос float PCM с откатом на 16-bit, чтение фактического output format, input/output, EOS/drain, rebuild при смене ASC, PCM→planar f32 AudioBlock); MediaServer — grace 15 с, несколько контроллеров, rebind. На Moto проверено: av-страница играет через <code>MediaCodecVideoDecoder</code> (<code>c2.mtk.avc.decoder</code>), AAC-файл — через наш <code>MediaCodec (Android)</code> аудио-декодер (<code>c2.android.aac.decoder</code>), MP3 — через FFmpeg-фолбэк. Без крашей.</li>
+<li><strong>120 Гц после переноса движка</strong> — на <code>cssanim.html?n=600</code> на Moto G60s после апдейта: <strong>presented 118.9–119.9 fps (LBSwap 117.9–120.3), rAF ~98</strong>. Наш renderer-v2 (quad-plan, 6 backing stores, direct-alpha) перенесён на новую архитектуру compositor.</li>
+<li><strong>Боковое меню (drawer) теперь по умолчанию</strong> — вместо нижнего листа: группы Вкладки/Навигация/Данные/Сайт/Настройки, все 17 действий, «Вперёд», темы, ru/en. Фикс: в истории вкладки после режима чтения показывается исходный URL статьи, а не <code>about:srcdoc</code>.</li>
+<li><strong>Из 0.3.5, вошедшее в большой релиз</strong> (кратко): адблок с исправленным RU-списком (<code>ruAdListLocal</code>, AdGuard Russian — <code>ruadlist.txt</code> с adblockplus.org из России недоступен), EasyPrivacy + AdGuard Russian/Annoyances/Cookie Notices рядом с EasyList; <strong>своя библиотека скриплетов TenLux</strong> (BSD-2-Clause, © 2026 TenLux) — 22 скриплета, 13 алиасов, ~98,65% покрытия <code>##+js(...)</code> из наших списков, инжект в main world до скриптов страницы; <strong>Режим чтения</strong> (Mozilla Readability, переживает рестарт, настройки шрифта/темы); <strong>«Песочница на виду»</strong> (живые процессы, seccomp/W^X, opt-in счётчики нарушений); дисклеймер «неофициальная сборка» в обеих языках; параметризованный таймаут JS-моста и <code>loadHtml</code> JNI.</li>
+</ul>
+</section>
+<section>
+<h2>Новый движок</h2>
+<ul class="clean">
+<li>База апстрима: 7 декабря 2026 (1a773c8ec6a9) → <strong>release/2026.51</strong>, tip 6ba5e96cb7, 18 декабря 2026 — ~2572 апстрим-коммита.</li>
+<li>Android-интеграция (JNI-клей, оболочка приложения, медиа-стек) и путь renderer-v2 перенесены вперёд; сборка зелёная, базовый регресс на устройстве (Moto G60s) чистый.</li>
+<li>ICU по-прежнему урезана до root/en/ru (+ en_US/en_GB/en_001/ru_RU); остальные локали падают на root/English.</li>
+<li>Чего апдейт движка <strong>не</strong> приносит: Widevine/DRM по-прежнему не поддерживается (Netflix, платный Кинопоиск не играют); расширения/плагины (uBO и т.п.) по-прежнему не подключены. Не обещаем, не прячем.</li>
+</ul>
+</section>
+<section>
+<h2>MediaCodec на Rust</h2>
+<ul class="clean">
+<li><strong>Видео</strong> — H.264/H.265/VP9: синхронный ByteBuffer с CSD, VP9 lazy, NAL-фрагментация MediaTek, flush/recreate, копирование I420/semi-planar в VideoFramePool, тайминги, color tracker, Drop.</li>
+<li><strong>Аудио</strong> — AAC LC/SBR/PS: ASC/csd-0, запрос float PCM с откатом на 16-bit, чтение *фактического* output format, input/output, EOS/drain, rebuild при смене ASC, PCM→planar f32 AudioBlock.</li>
+<li><strong>MediaServer</strong> — grace 15 с, несколько контроллеров, rebind.</li>
+<li><strong>На устройстве:</strong> av-страница → <code>MediaCodecVideoDecoder</code> (<code>c2.mtk.avc.decoder</code>); AAC-файл → наш аудио-декодер <code>MediaCodec (Android)</code> (<code>c2.android.aac.decoder</code>); MP3 → FFmpeg-фолбэк. Без крашей.</li>
+<li><strong>Blacklist и generic fallback на Rust</strong> — сбойный декодер заносится в чёрный список на время процесса, продюсеры видео и аудио переживают ошибку декодера и пересоздают замену (следующий декодер или FFmpeg) вне блокировки, удерживая последний кадр и codec configuration. Проверено fault-injection на Moto (тестовые точки <code>video-receive</code>, <code>video-output</code>, <code>audio-receive</code>): после инъекции MediaCodec-инстанс освобождается, воспроизведение продолжается через FFmpeg (видео 1920×1080, AAC-звук идёт), крашей и ANR нет.</li>
+</ul>
+</section>
+<section>
+<h2>Новое имя и знак</h2>
+<ul class="clean">
+<li>Продукт: <strong>Limes</strong> (TenLux Limes). «Ladybird для Android» как имя продукта уходит; движок по-прежнему честно описан: <strong>«на движке Ladybird»</strong> (BSD-2-Clause).</li>
+<li>Знак: тёмно-зелёный squircle, кремовые континенты в кремовом кольце, лаймовая орбита (дальняя дуга за шаром, ближняя спереди с мягкой тенью). Варианты — цветной, моно-белый/моно-чёрный, фавикон, иконка уведомлений, large icon — в брендбуке.</li>
+<li>Формулировка дисклеймера фиксированная и одинаковая везде (About, README, сайт, карточка, заметки): «Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.» В приложении строка «Неофициальная сборка» стоит под строкой «Движок», в RU и EN.</li>
+<li>Package id <code>tech.tenlux.ladybird</code> и ключ подписи <strong>не меняются</strong> — 0.4.0 ставится поверх 0.3.5 с сохранением данных. Меняются label/иконка/NTP-About/имя APK/сайт/GitHub/соцсети; id, ключ и провайдеры — нет (см. «Обновление»).</li>
+<li>Коллизии имени, для справки: итальянский журнал Limes — приложение в Google Play (<code>it.android.limes</code>), Lime browser (<code>com.lemon.lime</code>) — поэтому в магазинах всегда «TenLux Limes» / «Limes Browser — на движке Ladybird», никогда голое «Lime» и не зелёный кружок-лайм в иконке. Наш лайм — это орбита, а не фрукт.</li>
+</ul>
+</section>
+<section>
+<h2>Изменено</h2>
+<ul class="clean">
+<li><strong>Имя и брендинг</strong> — Limes везде: label, иконка, About/NTP, сайт, аватар и Releases GitHub, карточка RuStore, соцсети. Старые URL редиректят; старое имя держится в «ранее назывался» два-три релиза, не навсегда.</li>
+<li><strong>Движок</strong> — release/2026.51 (см. выше).</li>
+<li><strong>Медиа-стек</strong> — MediaCodec видео/аудио на Rust, MediaServer grace/rebind (см. выше).</li>
+<li><strong>Навигация</strong> — drawer справа вместо нижнего листа: Вкладки/Навигация/Данные/Сайт/Настройки, все 17 действий, «Вперёд», темы, ru/en.</li>
+<li><strong>Фикс истории</strong> — после режима чтения в истории вкладки исходный URL статьи, не <code>about:srcdoc</code>.</li>
+<li><strong>120 Гц</strong> — renderer-v2 (quad-plan, 6 backing stores, direct-alpha) перенесён на новый compositor; presented 118.9–119.9 fps (LBSwap 117.9–120.3) на Moto G60s (<code>cssanim.html?n=600</code>), rAF ~98.</li>
+<li><strong>Из 0.3.5, для полноты:</strong> фикс id RU-списка (<code>ruAdListLocal</code>) и миграция списков при старте; инжект скриплетов в main world; ридер с выживанием после рестарта и лимитами сессии; экран «Песочница» и opt-in счётчики; параметризованный таймаут JS-моста + <code>loadHtml</code> JNI; строка дисклеймера в обеих языках.</li>
+</ul>
+</section>
+<section>
+<h2>Исправлено</h2>
+<ul class="clean">
+<li>Движок перебазирован на release/2026.51 (~2572 апстрим-коммита) с переносом Android-интеграции и renderer-v2; сборка зелёная, базовый регресс на Moto чистый.</li>
+<li><strong>Медиа на 2026.51:</strong> реестр жизненного цикла MediaServer снова держит сильные ссылки на контроллеры (как upstream-овый thread-local <code>CONTROLLER</code>) — без этого соединение с контроллером закрывалось сразу и видео/аудио не запускались.</li>
+<li><strong>Compositor на 2026.51:</strong> <code>SkiaPainter::draw_cached_raster_run</code> передаёт в <code>play_command_bytes</code> только payload команды без 8-байтного заголовка записи — иначе при отрисовке кэшированных растровых записей (например, на Habr) падал <code>VERIFICATION FAILED</code> и затем ANR.</li>
+<li>Аппаратный медиа-путь переписан на Rust (MediaCodec видео H.264/H.265/VP9, аудио AAC; MediaServer grace 15 с / несколько контроллеров / rebind); MP3 через FFmpeg-фолбэк; без крашей на устройстве.</li>
+<li>120 Гц renderer-v2 перенесён на новую архитектуру compositor (presented 118.9–119.9 fps, LBSwap 117.9–120.3 на Moto G60s).</li>
+<li>Навигация drawer: нижний лист заменён, все 17 действий, «Вперёд», темы, ru/en.</li>
+<li>История вкладки после режима чтения показывает исходный URL статьи, не <code>about:srcdoc</code>.</li>
+<li>Из 0.3.5: фикс id RU-списка и миграция при старте; инжект скриплетов; ридер переживает рестарт; экран песочницы и opt-in счётчики; таймаут JS-моста + <code>loadHtml</code> JNI; дисклеймер «неофициальная сборка» в обеих языках.</li>
+</ul>
+</section>
+<section>
+<h2>Ограничения</h2>
+<ul class="clean">
+<li><strong>Widevine/DRM не поддерживается.</strong> Netflix и платный Кинопоиск не играют. Не обещаем.</li>
+<li><strong>MediaCodec — H.264/H.265/VP9 и AAC.</strong> Остальное (MP3, AV1 и т.п.) — через FFmpeg-фолбэк. Blacklist/fallback реализованы и проверены на injected-ошибках; аудио-fallback по output-ошибке (<code>write_next_block</code>) не добавлялся.</li>
+<li><strong>Расширения/плагины (uBO и т.п.) не подключены.</strong> Не обещаем.</li>
+<li><strong>Покрытие скриплетов ~98,65%, не 100%</strong> (из 0.3.5): 5199 из 5270 правил <code>##+js(...)</code> во включённых списках находят ресурс; остальные пропускаются.</li>
+<li><strong>Режим чтения — эвристика:</strong> только <code>http(s)</code>-страницы, не стартовая; сохранение состояния — только для не-приватных вкладок с лимитами сессии; чистка шапки Habr — только <code>habr.com</code>.</li>
+<li><strong>Подсчёт нарушений песочницы выключен по умолчанию</strong> — безусловно пишутся только фатальные SIGSYS-трепы; фильтры seccomp остаются минимальной защитой W^X + deny-list, а не полным allow-list sandbox.</li>
+<li><strong>Без изменений с 0.3.x:</strong> 6 backing stores стоят +29,7 МБ Graphics / +27,7 МБ total PSS в Compositor относительно 4-store сборки; 120 fps presented измерены на Moto G60s с <code>cssanim.html?n=600</code>; ICU урезана до root/en/ru; сервис ImageDecoder на устройстве не стартует (seccomp-фильтр проверен только компиляцией); ограничения паролей, нет лимита скорости загрузок, Failed-загрузки начинаются заново, pull-to-refresh — оценка по прокрутке, <code>Temporal.Duration.round()</code> бросает <code>RangeError</code> у перехода часового пояса с пропуском целого дня.</li>
+<li><strong>Редкий визуальный глитч (известная проблема).</strong> При быстром скролле/флинге на некоторых страницах (замечали на about.instagram.com и в Google AI Mode) на кадре могут остаться фрагменты предыдущего кадра или шумные полосы фона; обычно это исчезает после следующего касания или прокрутки (на Tecno иногда держится до следующего скролла). Если вы поймали этот глитч и он повторяется — пожалуйста, пришлите описание шагов, URL страницы, модель устройства и скриншот в issues на GitHub: https://github.com/TenLux-dev/ladybird-android/issues (или в сообщения сообщества VK).</li>
+<li><strong>Это не официальный релиз Ladybird.</strong> Имя, знак и сборка — TenLux; движок — Ladybird (BSD-2-Clause). Дисклеймер говорит это везде.</li>
+</ul>
+</section>
+<section>
+<h2>Проверка (Moto G60s, release candidate 0.4.0)</h2>
+<ul class="clean">
+<li>Cold start <code>am start -W</code> (Habr URL) — ~1.4 с; Habr загружается, drawer и «Режим чтения» работают: <code>LadybirdReader: extracted ms=149 … length=6753</code>; история вкладки показывает <code>https://habr.com/ru/companies/haulmont/articles/1011468/</code>, без <code>about:srcdoc</code>.</li>
+<li>120 Гц (<code>cssanim.html?n=600</code>): presented 118.9–119.9 fps, LBSwap 117.9–120.3, rAF ~98.</li>
+<li>Скриплеты — PASS (<code>scriptlet (inline)=true</code>, <code>typeof=boolean</code>, <code>css=none</code>, <code>(load)=true</code>, <code>(timer)=true</code>); исходный <code>adguardCookies.txt</code> восстановлен (SHA-256 <code>c71543c2…</code>).</li>
+<li>«Песочница на виду» — 7 защит «вкл», экран процессов и нарушений работает (0 нарушений).</li>
+<li>About: label «Limes», тэглайн, дисклеймер и движок на месте; в лаунчере ищется Limes с новой иконкой.</li>
+<li>Медиа: H.264-видео 1920×1080 играет через <code>c2.mtk.avc.decoder</code>, AAC — через <code>c2.android.aac.decoder</code>; fault-injection <code>video-receive</code>, <code>video-output</code>, <code>audio-receive</code> — PASS (после сбоя MediaCodec освобождён, воспроизведение продолжается через FFmpeg, без крашей).</li>
+<li>Лог финального прогона: 2411 строк — 0 FATAL / 0 SIGSEGV / 0 SIGABRT / 0 ANR / 0 VERIFICATION FAILED.</li>
+<li>APK: <code>limes-0.4.0-arm64.apk</code>, versionCode 30, versionName 0.4.0; размер и SHA-256 — см. «Контрольные суммы».</li>
+</ul>
+</section>
+<section>
+<h2>Обновление</h2>
+<ul class="clean">
+<li><strong>Package id и ключ не меняются.</strong> <code>tech.tenlux.ladybird</code>, тот же сертификат TenLux, что у 0.3.5 — 0.4.0 ставится поверх 0.3.5: закладки, история, сессии и настройки сохраняются. Миграции данных в этом релизе нет — кроме той, что уже сделала 0.3.5 (набор списков адблока); смена id намеренно <strong>не</strong> происходит.</li>
+<li><strong>APK:</strong> <code>limes-0.4.0-arm64.apk</code>, versionCode 30, versionName 0.4.0, размер 82 760 534 байт, SHA-256 <code>23080b7b85fc6d6b77b218d07bb181f9ddb16ed2dd0829a2b3a9810670f2cde6</code>. Встроенный апдейтер; манифест <code>https://tenlux.tech/ladybird/latest.json</code> (остаётся рабочим для установленных сборок) и новый канонический <code>https://tenlux.tech/limes/latest.json</code> указывают на 0.4.0.</li>
+<li><strong>Меняются label и иконка, не id.</strong> В лаунчере появится «Limes» с новым глобусом и орбитой — под ним то же приложение, тот же пакет, тот же ключ, данные на месте.</li>
+<li><strong>Старое имя — на время.</strong> В README, заметках и на сайте — «formerly Ladybird for Android (0.3.x)», чтобы ищущие старое имя нас находили; в приложении название уже Limes.</li>
+<li><strong>Неофициальная сборка:</strong> TenLux Limes 0.4.0 — неофициальная сборка на движке Ladybird (BSD-2-Clause). Не связана с Ladybird Browser Initiative; не официальный релиз Ladybird.</li>
+</ul>
+</section>
+<section>
+<h2>Файлы и проверка</h2>
+<ul class="clean">
+  <li><strong>Основной APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">limes-0.4.0-arm64.apk</a> · 82 760 534 Б (78,9 МиБ) · versionName 0.4.0 · versionCode 30 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">GitHub</a></li>
+  <li><strong>SHA-256:</strong> <code>23080b7b85fc6d6b77b218d07bb181f9ddb16ed2dd0829a2b3a9810670f2cde6</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; пакет <code>tech.tenlux.ladybird</code> (не изменился), подпись тем же сертификатом TenLux (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); ставится поверх 0.3.5 с сохранением данных. Проверка: <code>sha256sum limes-0.4.0-arm64.apk</code>.</li>
+  <li><strong>izzy-сборка:</strong> в 0.4.0 не выпускается — релиз включает только standard APK с подписью TenLux.</li>
+  <li><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Не официальный релиз Ladybird.</li>
+</ul>
+</section>
+<section>
+<h2>Ссылки</h2>
+<ul class="clean">
+  <li><a href="/limes/">Главная страница Limes</a> · <a href="/limes/release-0.4.0/">эта страница</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.0">GitHub-релиз v0.4.0</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/public-notes-ru.md">Полные заметки (RU)</a></li>
+  <li>Старое имя — для поиска и старых ссылок: <a href="/release-0.3.5/">заметки Ladybird for Android 0.3.5</a>; <code>/ladybird/</code> и <code>/ladybird/en/</code> теперь редиректят на <code>/limes/</code> и <code>/limes/en/</code>.</li>
+</ul>
+</section>
+<footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird</span><span><a href="/limes/">← Limes</a> · <a href="/limes/release-0.4.0/en/">English</a></span></div></footer>
+</div>
+</body>
+</html>

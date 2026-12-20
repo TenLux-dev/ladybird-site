@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.4.0 — a browser with its own borders, based on the Ladybird engine</title>
+<meta name="description" content="Limes (formerly Ladybird for Android) 0.4.0, 20 December 2026: release/2026.51 engine, MediaCodec on Rust with decoder blacklist and fallback, 120 fps renderer-v2, side drawer, ad blocker with our own scriptlets, Reader mode, Sandbox in view. Unofficial build based on the Ladybird engine; not affiliated with the Ladybird Browser Initiative. APK 82,760,534 bytes (78.9 MiB), versionCode 30.">
+<link rel="canonical" href="https://tenlux.tech/limes/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.4.0 — a browser with its own borders, based on the Ladybird engine"><meta property="og:description" content="Limes (formerly Ladybird for Android) 0.4.0, 20 December 2026: release/2026.51 engine, MediaCodec on Rust with decoder blacklist and fallback, 120 fps renderer-v2, side drawer, ad blocker with our own scriptlets, Reader mode, Sandbox in view. Unofficial build based on the Ladybird engine; not affiliated with the Ladybird Browser Initiative. APK 82,760,534 bytes (78.9 MiB), versionCode 30."><meta property="og:url" content="https://tenlux.tech/limes/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:image" content="https://tenlux.tech/limes/limes-icon-512.png"><meta property="og:type" content="website">
+<style>
+  :root { --bg:#07100A; --surface:#102218; --line:#1E3A28; --text:#F0FFE3; --muted:#A7C0A8; --accent:#B9FF3B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--text); font-size:19px; }
+  .brand img { width:40px; height:40px; border-radius:11px; }
+  nav.links { display:flex; gap:18px; font-size:15px; flex-wrap:wrap; } nav.links a { color:var(--muted); }
+  .hero { padding:48px 0 20px; }
+  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+  h1 { margin:10px 0 14px; font-size:clamp(32px,4.8vw,48px); line-height:1.08; letter-spacing:-.025em; font-weight:750; }
+  .lead { max-width:840px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
+  .notice { margin:18px 0 0; padding:12px 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
+  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07100A; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  section { padding:30px 0; border-top:1px solid var(--line); }
+  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:700; letter-spacing:-.02em; }
+  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; } h3:first-child { margin-top:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:12px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  p { margin:0 0 12px; } .sub { color:var(--muted); max-width:860px; }
+  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
+  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
+  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.perf th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Limes", "alternateName": "Ladybird for Android (former name)", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+", "softwareVersion": "0.4.0", "datePublished": "2026-12-20", "url": "https://tenlux.tech/limes/en/", "downloadUrl": "https://tenlux.tech/limes/download/limes-0.4.0-arm64.apk", "inLanguage": "en", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "description": "Limes (formerly Ladybird for Android) 0.4.0, 20 December 2026: release/2026.51 engine, MediaCodec on Rust with decoder blacklist and fallback, 120 fps renderer-v2, side drawer, ad blocker with our own scriptlets, Reader mode, Sandbox in view. Unofficial build based on the Ladybird engine; not affiliated with the Ladybird Browser Initiative. APK 82,760,534 bytes (78.9 MiB), versionCode 30."}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt="Limes"> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.4.0/en/">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes/">Русский</a></nav>
+</div></header>
+<div class="hero">
+  <div class="eyebrow">TenLux Limes · 0.4.0 · 20 December 2026</div>
+  <h1>Limes 0.4.0<br>a browser with its own borders</h1>
+  <p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Limes (formerly Ladybird for Android) is TenLux's Android browser: the independent LibWeb engine and LibJS, a GPU compositor with a steady 120 fps on the Moto G60s, our own ad blocker and scriptlets, Reader mode without the clutter. The name and the logo are TenLux's; the engine is Ladybird's (BSD-2-Clause).</p>
+  <div class="notice">Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative. This is not an official Ladybird release.</div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">Download APK (78.9 MiB, arm64)</a>
+    <a class="btn" href="/limes/release-0.4.0/en/">What's new in 0.4.0</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.0">GitHub release v0.4.0</a>
+    <a class="btn" href="/limes/release-0.4.0/">Русский</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0.4.0</b><span>version · versionCode 30</span></div>
+    <div class="stat"><b>78.9 MiB</b><span>APK · 82,760,534 bytes · arm64 · Android 11+</span></div>
+    <div class="stat"><b>23080b7b85fc…</b><span>sha256</span></div>
+    <div class="stat"><b>TenLux</b><span>same key, installs over 0.3.5</span></div>
+  </div>
+</div>
+<div class="wrap">
+<section>
+<h2>What's new in 0.4.0</h2>
+<p class="sub">A big one: a new name and icon, the engine jumps to release/2026.51, the hardware media stack is rewritten in Rust, and the 0.3.5 work (ad blocker with our own scriptlets, Reader mode, Sandbox in view) is in the box. Side drawer is now the default navigation.</p>
+<div class="grid">
+      <div class="card"><h3>New brand: Limes</h3><p>Limes — TenLux Limes, formerly Ladybird for Android. The mark: a globe with cream continents in a cream ring, a lime orbit on a dark-green squircle. Palette: #13281A → #091109, cream #F0FFE3, lime #B9FF3B.</p></div>
+      <div class="card"><h3>Engine: release/2026.51</h3><p>Upstream from 7 December (1a773c8ec6a9) → release/2026.51 (6ba5e96cb7, 18 December), ~2572 upstream commits. Android integration and renderer-v2 ported; build green, Moto G60s regression clean.</p></div>
+      <div class="card"><h3>MediaCodec on Rust</h3><p>H.264/H.265/VP9 video and AAC audio rewritten from C++ to Rust; MediaServer — 15 s grace, multiple controllers, rebind; decoder blacklist and generic fallback (next decoder or FFmpeg) verified by fault injection on the Moto. MP3 via FFmpeg.</p></div>
+      <div class="card"><h3>120 Hz survived the engine jump</h3><p>On the Moto G60s <code>cssanim.html?n=600</code>: presented 118.9–119.9 fps (LBSwap 117.9–120.3, rAF ~98). Renderer-v2 (quad-plan, 6 backing stores, direct-alpha) ported to the new compositor architecture.</p></div>
+      <div class="card"><h3>Side drawer by default</h3><p>The bottom sheet is gone: navigation lives in the right-side drawer (Tabs / Navigation / Data / Site / Settings, all 17 actions, Forward, themes, ru/en). Tab history after Reader mode shows the article's original URL, not about:srcdoc.</p></div>
+      <div class="card"><h3>Ad blocker, Reader mode, Sandbox in view</h3><p>EasyList + EasyPrivacy + RU AdList (AdGuard Russian) + AdGuard Annoyances + Cookie Notices; our own BSD-2-Clause ##+js(...) scriptlet library (22 scriptlets, 13 aliases, 98.65% of rules); Reader mode on Readability that survives restarts; Sandbox in view with opt-in violation counters.</p></div>
+</div>
+<p class="sub" style="margin-top:16px"><a href="/limes/release-0.4.0/en/">Full release notes, verification and known limitations →</a></p>
+</section>
+<section>
+<h2>Download Limes 0.4.0</h2>
+<ul class="clean">
+  <li><strong>APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">limes-0.4.0-arm64.apk</a> · 82,760,534 bytes (78.9 MiB) · versionName 0.4.0 · versionCode 30 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">GitHub release asset</a></li>
+  <li><strong>SHA-256:</strong> <code>23080b7b85fc6d6b77b218d07bb181f9ddb16ed2dd0829a2b3a9810670f2cde6</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64. Package <code>tech.tenlux.ladybird</code>, the same TenLux release certificate as 0.3.5: 0.4.0 installs as an update over 0.3.5 with data kept.</li>
+  <li><strong>izzy build:</strong> not shipped in 0.4.0.</li>
+  <li><strong>Updater manifest:</strong> <a href="/limes/latest.json">https://tenlux.tech/limes/latest.json</a> — canonical. The old <a href="/latest.json">https://tenlux.tech/ladybird/latest.json</a> stays working and returns the same 0.4.0 manifest (it is the URL hard-coded in existing installs).</li>
+</ul>
+<p class="sub"><strong>Formerly Ladybird for Android.</strong> The old product pages <code>/ladybird/</code> and <code>/ladybird/en/</code> redirect (301) to <code>/limes/</code> and <code>/limes/en/</code>. Old release notes and mirrors stay under <code>/ladybird/release-0.3.x/</code> and <code>/ladybird/download/</code>.</p>
+</section>
+<section>
+<h2>Links</h2>
+<ul class="clean">
+  <li><a href="/limes/release-0.4.0/en/">Release notes 0.4.0 (EN)</a> · <a href="/limes/release-0.4.0/">Заметки 0.4.0 (RU)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/public-notes-ru.md">Full notes (RU) on GitHub</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/changelog.json">changelog.json</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-android">Source and docs (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a> · <a href="/limes/brandbook.md">Brand book (RU)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/issues/new/choose">Issues</a></li>
+  <li>Earlier releases: <a href="/release-0.3.5/">Ladybird for Android 0.3.5</a> · <a href="/release-0.3.4/">0.3.4</a> · <a href="/release-0.3.3/">0.3.3</a> — those pages keep their old paths.</li>
+  <li>TenLux: <a href="https://tenlux.tech/">tenlux.tech</a> · <a href="https://vk.com/tenlux.tech">VK</a></li>
+</ul>
+<p class="sub">A rare visual glitch is a known issue in 0.4.0: during fast scrolling or a fling on some pages parts of the previous frame or noisy bands may remain on screen. If it repeats, please send the steps to reproduce, the page URL, your device model and a screenshot to <a href="https://github.com/TenLux-dev/ladybird-android/issues">GitHub issues</a>.</p>
+</section>
+<footer><div class="wrap"><span>© TenLux · Limes — unofficial build based on the Ladybird engine (BSD-2-Clause); not affiliated with the Ladybird Browser Initiative</span><span><a href="https://tenlux.tech/">TenLux</a></span></div></footer>
+</div>
+</body>
+</html>
