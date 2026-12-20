@@ -1,109 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Limes 0.4.1 — fixes</title>
-<meta name="description" content="Limes 0.4.1, released 20 December 2026: Russian Trusted Root CA + Sub CA 2024, rendering glitch fixes, VK modal and login crash fixes, OTP input with Yandex Keyboard/Gboard, audio output-error fallback. Unofficial build based on the Ladybird engine. APK 82,682,567 bytes (78.9 MiB), versionCode 31.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.4.2 — WebExtensions on Android</title><meta name="description" content="Limes 0.4.2, released 21 December 2026: install signed Mozilla XPI add-ons, uBlock Origin 1.77.4 verified, 16 WebContent slots, prompt routing, pending XPI cleanup; all 0.4.1 fixes. Unofficial build based on the Ladybird engine. APK 82,722,619 bytes (78.9 MiB), versionCode 32.">
 <link rel="canonical" href="https://tenlux.tech/limes/en/">
-<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.1/">
-<link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.1/en/">
-<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.1/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.2/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.2/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.2/">
 <link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
-<meta property="og:title" content="Limes 0.4.1 — fixes"><meta property="og:description" content="Limes 0.4.1, released 20 December 2026: Russian Trusted Root CA + Sub CA 2024, rendering glitch fixes, VK modal and login crash fixes, OTP input with Yandex Keyboard/Gboard, audio output-error fallback. Unofficial build based on the Ladybird engine. APK 82,682,567 bytes (78.9 MiB), versionCode 31."><meta property="og:url" content="https://tenlux.tech/limes/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta property="og:title" content="Limes 0.4.2 — WebExtensions on Android"><meta property="og:description" content="Limes 0.4.2, released 21 December 2026: install signed Mozilla XPI add-ons, uBlock Origin 1.77.4 verified, 16 WebContent slots, prompt routing, pending XPI cleanup; all 0.4.1 fixes. Unofficial build based on the Ladybird engine. APK 82,722,619 bytes (78.9 MiB), versionCode 32."><meta property="og:url" content="https://tenlux.tech/limes/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
 <style>
-  :root { --bg:#07100A; --surface:#102218; --line:#1E3A28; --text:#F0FFE3; --muted:#A7C0A8; --accent:#B9FF3B; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif; }
-  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
-  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
-  header.top { border-bottom:1px solid var(--line); padding:18px 0; }
-  header.top .wrap { display:flex; align-items:center; gap:14px; justify-content:space-between; }
-  .brand { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--text); font-size:19px; }
-  .brand img { width:40px; height:40px; border-radius:11px; }
-  nav.links { display:flex; gap:18px; font-size:15px; flex-wrap:wrap; } nav.links a { color:var(--muted); }
-  .hero { padding:48px 0 20px; }
-  .eyebrow { color:var(--accent); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
-  h1 { margin:10px 0 14px; font-size:clamp(32px,4.8vw,48px); line-height:1.08; letter-spacing:-.025em; font-weight:750; }
-  .lead { max-width:840px; color:var(--muted); font-size:clamp(16px,1.9vw,19px); }
-  .notice { margin:18px 0 0; padding:12px 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
-  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; }
-  .btn { display:inline-block; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:15px; }
-  .btn.primary { background:var(--accent); border-color:var(--accent); color:#07100A; }
-  .stats { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
-  .stat { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
-  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
-  section { padding:30px 0; border-top:1px solid var(--line); }
-  h2 { margin:0 0 10px; font-size:clamp(21px,2.7vw,28px); font-weight:700; letter-spacing:-.02em; }
-  h3 { margin:22px 0 8px; font-size:19px; font-weight:660; } h3:first-child { margin-top:0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:12px; }
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
-  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
-  p { margin:0 0 12px; } .sub { color:var(--muted); max-width:860px; }
-  ul.clean { margin:0 0 14px; padding-left:22px; } ul.clean li { color:var(--muted); margin:8px 0; } ul.clean li strong { color:var(--text); }
-  code { background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:13px; overflow-wrap:anywhere; }
-  table.perf { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:15px; }
-  table.perf th, table.perf td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
-  table.perf th { color:var(--muted); font-weight:600; }
-  footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
-  footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt="Limes"> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
-  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.4.1/en/">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes/">Русский</a></nav>
+  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.4.2/en/">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes/">Русский</a></nav>
 </div></header>
 <div class="hero">
-  <div class="eyebrow">TenLux Limes · 0.4.1 · 20 December 2026</div>
-  <h1>Limes 0.4.1<br>fixes</h1>
-  <p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Limes 0.4.1 is a bugfix release on top of Limes 0.4.0: Russian TLS roots, the rendering glitches on Google AI Mode and under IME resize, the invisible VK modal, OTP input with Yandex Keyboard and Gboard, the VK login crash and audio output-error fallback.</p>
+  <div class="eyebrow">TenLux Limes · 0.4.2 · 21 December 2026</div>
+  <h1>Limes 0.4.2<br>WebExtensions on Android</h1>
+  <p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Limes 0.4.2 brings WebExtensions to Android: signed Mozilla XPI add-ons install from a file, real uBlock Origin 1.77.4 blocks script/image/subdocument requests, the WebContent pool doubles to 16 slots, extension prompts from pages are routed to the Extensions screen, and pending XPI files are cleaned up. All 0.4.1 fixes are included.</p>
   <div class="notice">Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative. This is not an official Ladybird release.</div>
-  <div class="btns">
-    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-arm64.apk">Download APK (78.9 MiB, arm64)</a>
-    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-izzy-arm64.apk">izzy build (APK)</a>
-    <a class="btn" href="/limes/release-0.4.1/en/">What's new in 0.4.1</a>
-    <a class="btn" href="/limes/">Русский</a>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>0.4.1</b><span>version · versionCode 31 (izzy 1027)</span></div>
-    <div class="stat"><b>78.9 MiB</b><span>standard · izzy 77.4 MiB · arm64 · Android 11+</span></div>
-    <div class="stat"><b>c70d486fc544…</b><span>sha256 (standard)</span></div>
-  </div>
+  <div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.2/limes-0.4.2-arm64.apk">Download APK (78.9 MiB, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.2/limes-0.4.2-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="/limes/release-0.4.2/en/">What's new in 0.4.2</a><a class="btn" href="/limes/">Русский</a></div>
+  <div class="stats"><div class="stat"><b>0.4.2</b><span>version · versionCode 32 (izzy 1028)</span></div><div class="stat"><b>78.9 MiB</b><span>standard · izzy 78.9 MiB · arm64 · Android 11+</span></div><div class="stat"><b>578937d867ab…</b><span>sha256 (standard)</span></div></div>
 </div>
 <div class="wrap">
-<section>
-<h2>Fixed in 0.4.1</h2>
-<div class="grid">
-      <div class="card"><h3>🛡 Russian TLS</h3><p>Russian Trusted Root CA and Russian Trusted Sub CA 2024 are added to <code>Base/res/certs/cacert.pem</code>. Fixes certificate errors on Sber, T-Bank, Alfa-Bank, VTB, RZD, Gosuslugi, Rosreestr, NSPK and other Russian sites (21 of 128 checked hostnames).</p></div>
-      <div class="card"><h3>🖼 No more mosaic or noisy bands</h3><p>The first-quad guard (never cull the first quad covering the store) fixes the stale-frame mosaic and noisy background bands on Google AI Mode and similar pages.</p></div>
-      <div class="card"><h3>🧵 Skia surfaces on the frame thread</h3><p>Skia swapchain surfaces are created/destroyed only on the frame thread and the presentation swapchain is replaced on the frame thread. Fixes the Skia SIGTRAP under IME resize and the “image shrinks / disappears after focus” glitch.</p></div>
-      <div class="card"><h3>🧩 VK modal is visible again</h3><p>Queued batched rounded-rect blits are flushed before replaying rejected quad-plan runs — the VK modal “Sign in without password or code” is no longer invisible.</p></div>
-      <div class="card"><h3>⌨️ OTP: Yandex Keyboard and Gboard</h3><p>Digits are not lost or duplicated: plain digit commits are inserted as typed input, the cumulative digit preedit from Yandex Keyboard is handled, Backspace removes one digit at a time, and the committed prefix is kept when letters and digits alternate.</p></div>
-      <div class="card"><h3>🛟 No crash after VK login</h3><p>A stale ALooper notifier callback after unregister is ignored — the browser no longer crashes after VK login/redirect.</p></div>
-      <div class="card"><h3>🔊 Audio output-error fallback</h3><p>MediaServer falls back to the next audio decoder after output errors; debug fault injection covers write_next_block. MP3, AV1 and the rest still use the FFmpeg fallback.</p></div>
-      <div class="card"><h3>🧪 Planning tests</h3><p>The sticky/z-order reorder is ported into the actual tree planning; five planning tests and a runtime planning test are restored.</p></div>
-</div>
-<p class="sub"><a href="/limes/release-0.4.1/en/">Full release notes, checksums and known limitations →</a></p>
-</section>
-<section>
-<h2>Download Limes 0.4.1</h2>
-<ul class="clean">
-  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-arm64.apk">limes-0.4.1-arm64.apk</a> · 82,682,567 bytes (78.9 MiB) · versionName 0.4.1 · versionCode 31 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-arm64.apk">GitHub</a> · SHA-256 <code>c70d486fc54400ca75413737d0e1e962f0358c37837852b84091864194711f65</code></li>
-  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-izzy-arm64.apk">limes-0.4.1-izzy-arm64.apk</a> · 81,161,119 bytes (77.4 MiB) · versionName 0.4.1-izzy · versionCode 1027 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-izzy-arm64.apk">GitHub</a> · without the built-in updater (IZZY_BUILD=true), updates via F-Droid · SHA-256 <code>2190ab2e9d56287048d94e5090b1618f4c925f65eb72e7111c060da994201e35</code></li>
-  <li><strong>Updater manifest:</strong> <a href="/limes/latest.json">https://tenlux.tech/limes/latest.json</a> (canonical) and <a href="/latest.json">https://tenlux.tech/ladybird/latest.json</a> (legacy URL, kept working) now point to 0.4.1 (versionCode 31).</li>
-  <li>Previous release: <a href="/limes/release-0.4.0/en/">Limes 0.4.0 notes</a> (archive; its pages and APK assets stay available).</li>
-</ul>
-<p class="sub"><strong>Formerly Ladybird for Android.</strong> Old <code>/ladybird/</code> and <code>/ladybird/en/</code> pages redirect (301) to <code>/limes/</code> and <code>/limes/en/</code>. Old release notes and mirrors stay under <code>/ladybird/release-0.3.x/</code> and <code>/ladybird/download/</code>.</p>
-</section>
-<section>
-<h2>Links</h2>
-<ul class="clean">
-  <li><a href="/limes/release-0.4.1/en/">Release notes 0.4.1 (EN)</a> · <a href="/limes/release-0.4.1/">Заметки 0.4.1 (RU)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/public-notes-ru.md">Full notes (RU)</a></li><li><a href="https://github.com/TenLux-dev/ladybird-android">Source and docs</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a> · <a href="/limes/brandbook.md">Brand book (RU)</a></li>
-  <li>TenLux: <a href="https://tenlux.tech/">tenlux.tech</a> · <a href="https://vk.com/tenlux.tech">VK</a></li>
-</ul>
-</section>
+<section><h2>What's new in 0.4.2</h2><div class="grid">
+      <div class="card"><h3>🧩 WebExtensions on Android</h3><p>Settings → Extensions → <strong>Install from file</strong> (SAF) accepts a signed Mozilla <code>.xpi</code>. The install dialog shows name/version, permissions and signature. Extensions can be enabled, disabled, removed and the browser restarted from the Extensions screen.</p></div>
+      <div class="card"><h3>🛡 uBlock Origin 1.77.4 verified</h3><p>A real add-on installs from the signed Mozilla XPI, its filter lists load, and it blocks requests (script, image, subdocument) through <code>webRequest</code> / EasyList rules — verified on the device.</p></div>
+      <div class="card"><h3>🧵 16 WebContent slots (was 8)</h3><p>Background extension pages no longer take a slot away from the tab you are looking at. Busy slots are not reused; pending XPI files from interrupted installs are cleaned up.</p></div>
+      <div class="card"><h3>📨 Extension prompts from pages</h3><p>Prompts raised by a page (permission prompts, etc.) go to <code>ExtensionsActivity</code> — they are no longer lost or auto-accepted.</p></div>
+      <div class="card"><h3>🔧 Under the hood</h3><p>Extension ownership predicate in LibWebView, JNI <code>ExtensionsBridge</code>, <code>ExtensionsActivity</code>, SAF install flow and prompt plumbing.</p></div>
+      <div class="card"><h3>✅ All 0.4.1 fixes included</h3><p>Russian TLS (Root CA + Sub CA 2024), first-quad guard, Skia surfaces/swapchain on the frame thread, batched blits flush (VK modal), OTP with Yandex Keyboard/Gboard, ALooper notifier guard, audio output-error fallback, planning reorder/tests, Yandex Market <code>adSystem</code> exception.</p></div>
+</div><p class="sub"><a href="/limes/release-0.4.2/en/">Full release notes, checksums and known limitations →</a></p></section>
+<section><h2>Known limitations</h2><ul class="clean"><li><strong>Only signed Mozilla XPI add-ons</strong> (allow_unsigned=false; no unsigned-extension developer toggle in the UI); Chrome Web Store / CRX are not supported. <strong>Permission prompt/review was not verified live.</strong></li><li><strong>Ozon antibot placeholder remains a known limitation</strong> (Ozon answers with an incident placeholder; separate anti-bot/fingerprint task). <strong>Orphan WebContent1 after a long SAF DocumentsUI session (~200 MB)</strong> is a separate LBSwap onResume bug, not fixed in 0.4.2. RuStore 0.1.2 is still in moderation.</li><li>Unchanged from 0.4.1: Widevine/DRM unsupported, MediaCodec H.264/H.265/VP9 + AAC (rest via FFmpeg), scriptlet coverage ~98.65%, Reader heuristic, sandbox counters off by default, six backing stores memory cost, ICU trimmed to root/en/ru.</li></ul></section>
+<section><h2>Download Limes 0.4.2</h2><ul class="clean"><li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.2/limes-0.4.2-arm64.apk">limes-0.4.2-arm64.apk</a> · 82,722,619 bytes (78.9 MiB) · versionName 0.4.2 · versionCode 32 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.2/limes-0.4.2-arm64.apk">GitHub</a> · SHA-256 <code>578937d867abf79bf71b9f06d67687b78eee18523adabd730092299bfff577ca</code></li><li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.2/limes-0.4.2-izzy-arm64.apk">limes-0.4.2-izzy-arm64.apk</a> · 82,722,167 bytes (78.9 MiB) · versionName 0.4.2-izzy · versionCode 1028 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.2/limes-0.4.2-izzy-arm64.apk">GitHub</a> · without the built-in updater (IZZY_BUILD=true), updates via F-Droid · SHA-256 <code>1342bdb1a852d16be725b80624e1c0cdcf0bffc425d4a905964457f8bece9a70</code></li><li><strong>Updater manifest:</strong> <a href="/limes/latest.json">https://tenlux.tech/limes/latest.json</a> (canonical) and <a href="/latest.json">https://tenlux.tech/ladybird/latest.json</a> (legacy URL, kept working) now point to 0.4.2 (versionCode 32).</li><li>Previous releases: <a href="/limes/release-0.4.1/en/">Limes 0.4.1 notes</a> · <a href="/limes/release-0.4.0/en/">Limes 0.4.0 notes</a> (archives; pages and APK assets stay available).</li></ul>
+<p class="sub"><strong>Formerly Ladybird for Android.</strong> Old <code>/ladybird/</code> and <code>/ladybird/en/</code> pages redirect (301) to <code>/limes/</code> and <code>/limes/en/</code>.</p></section>
+<section><h2>Links</h2><ul class="clean"><li><a href="/limes/release-0.4.2/en/">Release notes 0.4.2 (EN)</a> · <a href="/limes/release-0.4.2/">Заметки 0.4.2 (RU)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.2/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.2/public-notes-ru.md">Full notes (RU)</a></li><li><a href="https://github.com/TenLux-dev/ladybird-android">Source and docs</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a> · <a href="/limes/brandbook.md">Brand book (RU)</a></li><li>TenLux: <a href="https://tenlux.tech/">tenlux.tech</a> · <a href="https://vk.com/tenlux.tech">VK</a></li></ul></section>
 <footer><div class="wrap"><span>© TenLux · Limes — unofficial build based on the Ladybird engine (BSD-2-Clause); not affiliated with the Ladybird Browser Initiative</span><span><a href="https://tenlux.tech/">TenLux</a></span></div></footer>
-</div>
-</body>
-</html>
+</div></body></html>
