@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Limes 0.4.0 — браузер со своими границами на движке Ladybird</title>
-<meta name="description" content="Limes (бывший Ladybird for Android) 0.4.0 от 20 декабря 2026: движок release/2026.51, MediaCodec на Rust с blacklist и fallback, 120 Гц renderer-v2, боковое меню-drawer, адблок со своими скриплетами, режим чтения, «Песочница на виду». Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative. APK 82 760 534 Б (78,9 МиБ), versionCode 30.">
+<title>Limes 0.4.1 — исправления</title>
+<meta name="description" content="Limes 0.4.1 от 20 декабря 2026: российские корневые сертификаты TLS, исправления рендера, VK-модалка и падение после входа, ввод OTP с Yandex Keyboard/Gboard, fallback при ошибке аудиовыхода. Неофициальная сборка на движке Ladybird. APK 82 682 567 Б (78,9 МиБ), versionCode 31.">
 <link rel="canonical" href="https://tenlux.tech/limes/">
-<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/">
-<link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/en/">
-<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.1/">
+<link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.1/en/">
+<link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.1/">
 <link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
-<meta property="og:title" content="Limes 0.4.0 — браузер со своими границами на движке Ladybird"><meta property="og:description" content="Limes (бывший Ladybird for Android) 0.4.0 от 20 декабря 2026: движок release/2026.51, MediaCodec на Rust с blacklist и fallback, 120 Гц renderer-v2, боковое меню-drawer, адблок со своими скриплетами, режим чтения, «Песочница на виду». Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative. APK 82 760 534 Б (78,9 МиБ), versionCode 30."><meta property="og:url" content="https://tenlux.tech/limes/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:image" content="https://tenlux.tech/limes/limes-icon-512.png"><meta property="og:type" content="website">
+<meta property="og:title" content="Limes 0.4.1 — исправления"><meta property="og:description" content="Limes 0.4.1 от 20 декабря 2026: российские корневые сертификаты TLS, исправления рендера, VK-модалка и падение после входа, ввод OTP с Yandex Keyboard/Gboard, fallback при ошибке аудиовыхода. Неофициальная сборка на движке Ladybird. APK 82 682 567 Б (78,9 МиБ), versionCode 31."><meta property="og:url" content="https://tenlux.tech/limes/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
 <style>
   :root { --bg:#07100A; --surface:#102218; --line:#1E3A28; --text:#F0FFE3; --muted:#A7C0A8; --accent:#B9FF3B; }
   * { box-sizing:border-box; }
@@ -48,68 +48,60 @@
   footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; }
   footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; padding:0; }
 </style>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Limes", "alternateName": "Ladybird for Android (former name)", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+", "softwareVersion": "0.4.0", "datePublished": "2026-12-20", "url": "https://tenlux.tech/limes/", "downloadUrl": "https://tenlux.tech/limes/download/limes-0.4.0-arm64.apk", "inLanguage": "ru", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "description": "Limes (бывший Ladybird for Android) 0.4.0 от 20 декабря 2026: движок release/2026.51, MediaCodec на Rust с blacklist и fallback, 120 Гц renderer-v2, боковое меню-drawer, адблок со своими скриплетами, режим чтения, «Песочница на виду». Неофициальная сборка на движке Ladybird; не связана с Ladybird Browser Initiative. APK 82 760 534 Б (78,9 МиБ), versionCode 30."}
-</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/limes/"><img src="/limes/favicon-128.png" alt="Limes"> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· бывший Ladybird for Android</span></a>
-  <nav class="links"><a href="/limes/">Limes</a><a href="/limes/release-0.4.0/">Заметки о релизе</a><a href="https://github.com/TenLux-dev/ladybird-android">Исходники</a><a href="/limes/en/">English</a></nav>
+  <nav class="links"><a href="/limes/">Limes</a><a href="/limes/release-0.4.1/">Заметки о релизе</a><a href="https://github.com/TenLux-dev/ladybird-android">Исходники</a><a href="/limes/en/">English</a></nav>
 </div></header>
 <div class="hero">
-  <div class="eyebrow">TenLux Limes · 0.4.0 · 20 декабря 2026</div>
-  <h1>Limes 0.4.0<br>браузер со своими границами</h1>
-  <p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Limes (бывший Ladybird for Android) — Android-браузер от TenLux: независимый движок LibWeb и LibJS, GPU-композитор с ровными 120 Гц на Moto G60s, собственный адблок со скриплетами, режим чтения без лишнего шума. Имя и знак — TenLux; движок — Ladybird (BSD-2-Clause).</p>
+  <div class="eyebrow">TenLux Limes · 0.4.1 · 20 декабря 2026</div>
+  <h1>Limes 0.4.1<br>исправления</h1>
+  <p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Limes 0.4.1 — багфикс-релиз поверх Limes 0.4.0: российские корневые сертификаты TLS, глитчи рендера на Google AI Mode и под IME, невидимая VK-модалка, ввод OTP с Yandex Keyboard и Gboard, падение после входа в VK и fallback при ошибке аудиовыхода.</p>
   <div class="notice">Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative. Это не официальный релиз Ladybird.</div>
   <div class="btns">
-    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">Скачать APK (78,9 МиБ, arm64)</a>
-    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-izzy-arm64.apk">izzy-сборка (APK)</a>
-    <a class="btn" href="/limes/release-0.4.0/">Что нового в 0.4.0</a>
-    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.0">GitHub-релиз v0.4.0</a>
+    <a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-arm64.apk">Скачать APK (78,9 МиБ, arm64)</a>
+    <a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-izzy-arm64.apk">izzy build (APK)</a>
+    <a class="btn" href="/limes/release-0.4.1/">Что нового в 0.4.1</a>
     <a class="btn" href="/limes/en/">English</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>0.4.0</b><span>версия · versionCode 30</span></div>
-    <div class="stat"><b>78,9 МиБ</b><span>APK · 82 760 534 Б · arm64 · Android 11+</span></div>
-    <div class="stat"><b>23080b7b85fc…</b><span>sha256</span></div>
-    <div class="stat"><b>TenLux</b><span>тот же ключ, ставится поверх 0.3.5</span></div>
+    <div class="stat"><b>0.4.1</b><span>версия · versionCode 31 (izzy 1027)</span></div>
+    <div class="stat"><b>78,9 МиБ</b><span>standard · izzy 77,4 МиБ · arm64 · Android 11+</span></div>
+    <div class="stat"><b>c70d486fc544…</b><span>sha256 (standard)</span></div>
   </div>
 </div>
 <div class="wrap">
 <section>
-<h2>Что нового в 0.4.0</h2>
-<p class="sub">Большой релиз: новое имя и знак, движок переезжает на release/2026.51, аппаратный медиа-стек переписан на Rust, а наработки 0.3.5 (адблок со своими скриплетами, режим чтения, «Песочница на виду») — в коробке. Боковое меню-drawer теперь навигация по умолчанию.</p>
+<h2>Исправлено в 0.4.1</h2>
 <div class="grid">
-      <div class="card"><h3>Новый бренд Limes</h3><p>Limes — TenLux Limes, бывший Ladybird for Android. Знак: глобус с кремовыми континентами в кольце и лаймовая орбита на тёмно-зелёном squircle. Палитра: #13281A → #091109, крем #F0FFE3, лайм #B9FF3B.</p></div>
-      <div class="card"><h3>Движок release/2026.51</h3><p>Апстрим от 7 декабря (1a773c8ec6a9) → release/2026.51 (6ba5e96cb7, 18 декабря), ~2572 апстрим-коммитов. Android-интеграция и renderer-v2 перенесены; сборка зелёная, регрессия на Moto G60s чистая.</p></div>
-      <div class="card"><h3>MediaCodec на Rust</h3><p>Видео H.264/H.265/VP9 и аудио AAC переписаны с C++ на Rust; MediaServer — grace 15 с, несколько контроллеров, rebind; blacklist и общий fallback декодеров (следующий декодер или FFmpeg) проверены fault-injection на Moto. MP3 — через FFmpeg.</p></div>
-      <div class="card"><h3>120 Гц пережили переезд</h3><p>На Moto G60s <code>cssanim.html?n=600</code>: presented 118,9–119,9 fps (LBSwap 117,9–120,3, rAF ~98). Renderer-v2 (quad-plan, 6 backing stores, direct-alpha) портирован на новую архитектуру композитора.</p></div>
-      <div class="card"><h3>Боковое меню-drawer по умолчанию</h3><p>Нижний лист убран: навигация — в правом drawer (Tabs / Navigation / Data / Site / Settings, все 17 действий, Forward, темы, ru/en). История вкладки после режима чтения показывает исходный URL статьи, а не about:srcdoc.</p></div>
-      <div class="card"><h3>Адблок, режим чтения, «Песочница на виду»</h3><p>EasyList + EasyPrivacy + RU AdList (AdGuard Russian) + AdGuard Annoyances + Cookie Notices; своя BSD-2-Clause библиотека скриплетов ##+js(...) (22 скриплета, 13 алиасов, 98,65% правил); режим чтения на Readability с сохранением после рестарта; экран песочницы со счётчиками нарушений.</p></div>
+      <div class="card"><h3>🛡 Российский TLS</h3><p>В <code>Base/res/certs/cacert.pem</code> добавлены Russian Trusted Root CA и Russian Trusted Sub CA 2024. Лечит ошибки сертификатов на Сбере, Т-Банке, Альфа-Банке, ВТБ, РЖД, Госуслугах, Росреестре, НСПК и других российских сайтах (21 из 128 проверенных hostname).</p></div>
+      <div class="card"><h3>🖼 Рендер без мозаики и шумных полос</h3><p>Guard первого quad (не отбрасывать первый quad, перекрывающий store) лечит мозаику старых кадров и шумные полосы на Google AI Mode и похожих страницах.</p></div>
+      <div class="card"><h3>🧵 Skia-поверхности на кадровом потоке</h3><p>Skia swapchain-поверхности создаются/уничтожаются только на кадровом потоке, presentation-swapchain заменяется на кадровом потоке. Лечит Skia SIGTRAP при resize под IME и «сжимается/пропадает картинка после фокуса».</p></div>
+      <div class="card"><h3>🧩 VK-модалка снова видна</h3><p>Очередь батчевых rounded-rect блитов сбрасывается перед повтором rejected quad-plan runs — модалка VK «Sign in without password or code» больше не невидима.</p></div>
+      <div class="card"><h3>⌨️ OTP: Yandex Keyboard и Gboard</h3><p>Цифры больше не теряются и не дублируются: обычные цифры вставляются как напечатанный ввод, накопительный digit-preedit Yandex Keyboard обрабатывается, Backspace удаляет по одной цифре, зафиксированный префикс сохраняется при чередовании букв и цифр.</p></div>
+      <div class="card"><h3>🛟 Без падения после входа в VK</h3><p>Устаревший ALooper notifier после unregister игнорируется — браузер больше не падает после логина/редиректа VK.</p></div>
+      <div class="card"><h3>🔊 Fallback при ошибке аудиовыхода</h3><p>MediaServer переходит к следующему аудиодекодеру после ошибки вывода; debug fault injection покрывает write_next_block. MP3, AV1 и остальное по-прежнему идут через FFmpeg.</p></div>
+      <div class="card"><h3>🧪 Тесты планирования</h3><p>Sticky/z-order reorder перенесён в актуальное tree planning; восстановлены пять planning-тестов и runtime planning-тест.</p></div>
 </div>
-<p class="sub" style="margin-top:16px"><a href="/limes/release-0.4.0/">Полные заметки о релизе, проверка и известные ограничения →</a></p>
+<p class="sub"><a href="/limes/release-0.4.1/">Полные заметки о релизе, контрольные суммы и ограничения →</a></p>
 </section>
 <section>
-<h2>Скачать Limes 0.4.0</h2>
+<h2>Скачать Limes 0.4.1</h2>
 <ul class="clean">
-  <li><strong>APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">limes-0.4.0-arm64.apk</a> · 82 760 534 Б (78,9 МиБ) · versionName 0.4.0 · versionCode 30 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-arm64.apk">ассет GitHub-релиза</a></li>
-  <li><strong>SHA-256:</strong> <code>23080b7b85fc6d6b77b218d07bb181f9ddb16ed2dd0829a2b3a9810670f2cde6</code></li>
-  <li>Android 11+ (minSdk 30, targetSdk 35), arm64. Пакет <code>tech.tenlux.ladybird</code>, тот же сертификат TenLux, что у 0.3.5: 0.4.0 ставится поверх 0.3.5 с сохранением данных.</li>
-  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-izzy-arm64.apk">limes-0.4.0-izzy-arm64.apk</a> · 81 156 203 Б (77,4 МиБ) · versionName 0.4.0-izzy · versionCode 1026 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/limes-0.4.0-izzy-arm64.apk">GitHub</a> · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid · SHA-256: <code>dca452c4a34cbb143116827701d2ca0812e2cc0cfa04ddc289f21603452bbf81</code></li>
-  <li><strong>Манифест обновлений:</strong> <a href="/limes/latest.json">https://tenlux.tech/limes/latest.json</a> — канонический. Старый <a href="/latest.json">https://tenlux.tech/ladybird/latest.json</a> продолжает работать и отдаёт тот же манифест 0.4.0 (это URL, зашитый в уже установленных сборках).</li>
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-arm64.apk">limes-0.4.1-arm64.apk</a> · 82 682 567 Б (78,9 МиБ) · versionName 0.4.1 · versionCode 31 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-arm64.apk">GitHub</a> · SHA-256 <code>c70d486fc54400ca75413737d0e1e962f0358c37837852b84091864194711f65</code></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-izzy-arm64.apk">limes-0.4.1-izzy-arm64.apk</a> · 81 161 119 Б (77,4 МиБ) · versionName 0.4.1-izzy · versionCode 1027 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/limes-0.4.1-izzy-arm64.apk">GitHub</a> · без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid · SHA-256 <code>2190ab2e9d56287048d94e5090b1618f4c925f65eb72e7111c060da994201e35</code></li>
+  <li><strong>Манифест обновлений:</strong> <a href="/limes/latest.json">https://tenlux.tech/limes/latest.json</a> (канонический) и <a href="/latest.json">https://tenlux.tech/ladybird/latest.json</a> (старый URL, продолжает работать) теперь указывают на 0.4.1 (versionCode 31).</li>
+  <li>Предыдущий релиз: <a href="/limes/release-0.4.0/">заметки Limes 0.4.0</a> (архив; его страницы и APK-ассеты остаются доступны).</li>
 </ul>
-<p class="sub"><strong>Бывший Ladybird for Android.</strong> Старые продуктовые страницы <code>/ladybird/</code> и <code>/ladybird/en/</code> редиректят (301) на <code>/limes/</code> и <code>/limes/en/</code>. Старые заметки о релизах и зеркала остаются по адресам <code>/ladybird/release-0.3.x/</code> и <code>/ladybird/download/</code>.</p>
+<p class="sub"><strong>Бывший Ladybird for Android.</strong> Старые <code>/ladybird/</code> и <code>/ladybird/en/</code> редиректят (301) на <code>/limes/</code> и <code>/limes/en/</code>. Старые заметки и зеркала остаются по <code>/ladybird/release-0.3.x/</code> и <code>/ladybird/download/</code>.</p>
 </section>
 <section>
 <h2>Ссылки</h2>
 <ul class="clean">
-  <li><a href="/limes/release-0.4.0/">Заметки о релизе 0.4.0 (RU)</a> · <a href="/limes/release-0.4.0/en/">Release notes 0.4.0 (EN)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/public-notes-ru.md">Полные RU-заметки на GitHub</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.0/changelog.json">changelog.json</a></li>
-  <li><a href="https://github.com/TenLux-dev/ladybird-android">Исходники и документация (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a> · <a href="/limes/brandbook.md">Брендбук (RU)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/issues/new/choose">Issues</a></li>
-  <li>Предыдущие релизы: <a href="/release-0.3.5/">Ladybird for Android 0.3.5</a> · <a href="/release-0.3.4/">0.3.4</a> · <a href="/release-0.3.3/">0.3.3</a> — эти страницы остаются по старым адресам.</li>
-  <li>TenLux: <a href="https://tenlux.tech/">tenlux.tech</a> · <a href="https://vk.com/tenlux.tech">ВКонтакте</a></li>
+  <li><a href="/limes/release-0.4.1/">Заметки о релизе 0.4.1 (RU)</a> · <a href="/limes/release-0.4.1/en/">Release notes 0.4.1 (EN)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.1/public-notes-ru.md">Полные RU-заметки на GitHub</a></li><li><a href="https://github.com/TenLux-dev/ladybird-android">Исходники и документация</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a> · <a href="/limes/brandbook.md">Брендбук (RU)</a></li>
+  <li>TenLux: <a href="https://tenlux.tech/">tenlux.tech</a> · <a href="https://vk.com/tenlux.tech">VK</a></li>
 </ul>
-<p class="sub">В 0.4.0 есть известная редкая проблема: при быстром скролле/флинге на некоторых страницах на кадре могут оставаться фрагменты предыдущего кадра или шумные полосы. Если глитч повторяется — пришлите, пожалуйста, шаги, URL страницы, модель устройства и скриншот в <a href="https://github.com/TenLux-dev/ladybird-android/issues">GitHub issues</a>.</p>
 </section>
 <footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative</span><span><a href="https://tenlux.tech/">TenLux</a></span></div></footer>
 </div>
