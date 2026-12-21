@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.4.5 — extensions update themselves, tabs get groups, sites install as apps</title><meta name="description" content="Limes 0.4.5, released 21 December 2026: extension popup in the bottom bar and updates via AMO (uBlock Origin 1.77.2 → 1.77.4), Russian prompts, Share with title+URL, tab search/groups/pins, dark theme for sites, PWA install with offline fallback, on-device ML Kit translation ru ⇄ en and the “Languages” screen, TenVault 0.1.15+ passwords. APK 91,995,845 bytes (87.7 MiB), versionCode 35.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.4.5/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.5/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.5/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.5/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.4.5 — extensions update themselves, tabs get groups, sites install as apps"><meta property="og:description" content="Limes 0.4.5, released 21 December 2026: extension popup in the bottom bar and updates via AMO (uBlock Origin 1.77.2 → 1.77.4), Russian prompts, Share with title+URL, tab search/groups/pins, dark theme for sites, PWA install with offline fallback, on-device ML Kit translation ru ⇄ en and the “Languages” screen, TenVault 0.1.15+ passwords. APK 91,995,845 bytes (87.7 MiB), versionCode 35."><meta property="og:url" content="https://tenlux.tech/limes/release-0.4.5/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt="Limes"> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.4.5/en/">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes/">Русский</a></nav>
+</div></header>
+<div class="wrap">
+<div class="hero"><div class="eyebrow">Release · 21 December 2026 · TenLux</div><h1>Limes 0.4.5<br>extensions, tabs, sites as apps</h1><p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Release of 21 December 2026. A big update on top of Limes 0.4.4: extensions get an action button with a working popup and AMO updates, tabs get search/groups/pins, sites can be installed as apps with an offline fallback, pages translate on-device (ML Kit ru ⇄ en), and TenVault 0.1.15+ can fill passwords after confirmation. Everything from 0.4.4, 0.4.3, 0.4.2, 0.4.1 and 0.4.0 is included.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-arm64.apk">Download APK (87.7 MiB, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.5">GitHub release v0.4.5</a></div>
+<div class="stats"><div class="stat"><b>0.4.5</b><span>version</span></div><div class="stat"><b>35</b><span>versionCode (izzy 1031)</span></div><div class="stat"><b>91,995,845</b><span>bytes · arm64 · Android 11+</span></div><div class="stat"><b>36162d3536c6…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>What's changed in 0.4.5</h2>
+<h3>Extensions: bottom-bar button, popup and updates via AMO</h3>
+<ul class="clean">
+<li><strong>Extension action button in the bottom bar</strong> appears when an enabled and loaded extension has a <code>browser_action</code>/<code>action</code> with a popup. The popup opens as an overlay above the page and closes with Back or a tap on the scrim; the page underneath stays alive. The uBlock Origin 1.77.4 popup paints in the default GPU mode (verified on the Moto in the B1 branch).</li>
+<li><strong>Updates via AMO API v5.</strong> The Extensions screen checks addons.mozilla.org by itself on open (throttled) and via the “Check for updates” button. When a newer version is found: “Update available for X…” → “Update” downloads a <strong>Mozilla-signed XPI</strong> and hands it to the standard install/update prompt. Verified live: uBlock Origin <strong>1.77.2 → 1.77.4</strong>.</li>
+<li><strong><code>can_review</code> / review statuses:</strong> an extension that the engine asks to re-approve shows “Not loaded” with the reason and a “Check” button → re-approval prompt.</li>
+<li><strong>Extension prompts in Russian.</strong> Install, update, permission and notice strings from the engine are localized (exact RU strings; unknown strings fall back to English). The optional-permissions prompt works and is remembered: the same permission is not asked twice.</li>
+<li><strong>Small fixes:</strong> the vague extension catalog error toast is fixed; extension descriptions follow the UI language rather than the system language.</li>
+<li><strong>What the popup does not do yet:</strong> fixed card size (no auto-size), no visual badge or custom icon, <code>onClicked</code>-only extensions are not dispatched, <code>page_action</code> is not included, content refreshes on resume/tab switch/button tap, square corners. <strong>CRX and Chrome Web Store are still not supported</strong> — signed Mozilla XPI only.</li>
+</ul>
+<h3>Share, copy address and clearer notifications</h3>
+<ul class="clean">
+<li>Share now sends <strong>title + URL</strong>, not a bare link — chats get a readable line.</li>
+<li>New menu item <strong>“Copy page address”</strong>: one tap, no Share dialog.</li>
+<li>On an empty/start page Share and copy no longer send junk — a clear toast is shown instead.</li>
+<li><strong>Failed download:</strong> a failure notice plus the progress card is removed (it could previously hang until the 10-minute timeout); toast “Couldn't download “…”. Retry in Downloads”.</li>
+<li><strong>Page load failure:</strong> a short toast “Couldn't load the page: host” for the active tab; the engine error page stays underneath.</li>
+<li>Fixed the download notice timeout leak (a dangling timer after the card was dismissed / the activity was destroyed).</li>
+</ul>
+<h3>Tabs: search, groups and pinned tabs</h3>
+<ul class="clean">
+<li><strong>Tab search</strong>: a substring of the title <strong>or</strong> URL, case-insensitive. Private tabs never appear in search. Lazy/restored tabs are searched <strong>without loading them</strong> — no memory is spent on tabs you did not open.</li>
+<li><strong>Groups and pinned tabs</strong>: sections “Pinned → groups → Others” in exactly that order. Create, rename and delete a group, move a tab between groups, pin tabs. All of it <strong>persists across launches</strong> (SessionStore). Private tabs are never grouped — always in “Others”, never written to the session.</li>
+<li>Group creation and persistence across restart were verified on the Moto; group rename/delete, empty names and long lists were covered on the branch and by unit tests (15 group tests, 9 search tests).</li>
+</ul>
+<h3>Dark theme for websites</h3>
+<ul class="clean">
+<li>A global toggle in Settings (off by default — nobody's eyes get broken by an update) plus a per-site “Same as settings / Always dark / Always light”.</li>
+<li>The theme is applied by the engine before paint, <strong>without a restart</strong>: flip it and see it immediately. Photos are not inverted, pages with their own dark theme are left alone.</li>
+<li>Verified on the branch (Tecno, Android 14); the 0.4.5 smoke on the Moto covered the global toggle, the toasts and state persistence. There is no automatic site-theme probing; the per-site key is the exact host (IDN domains — punycode).</li>
+</ul>
+<h3>PWA: sites as apps, offline fallback</h3>
+<ul class="clean">
+<li><strong>“Install app”</strong> for sites with a valid manifest; for sites without a manifest — an honest “Add to home screen” (a shortcut, not an app).</li>
+<li><strong>Standalone window without an address bar</strong>: theme, background and icons from the manifest (including maskable), minimal-ui is supported, scope is enforced — external links open in Limes, not inside the PWA; a splash on launch. Install, shortcut and launch were verified on the Moto in the B6 branch; the release-build smoke covered the install sheet.</li>
+<li><strong>Offline.</strong> Service workers already worked in 0.4.4 — new in 0.4.5 are the installed-PWA shell and the offline fallback. An installed PWA with a service worker opens offline from cache (verified on the branch: server killed, cold relaunch from the home-screen icon). For sites without a SW and for regular tabs on a network error there is a “No connection to the site” page with “Retry” and “Open in Limes”.</li>
+<li>The install-sheet hint is honest and site-dependent: “Offline works: the site uses a service worker” or “Offline — if the site uses a service worker”.</li>
+<li>Certificate errors are not masked: a bad chain still shows the engine page, and “Retry” does not pretend to help. Push, background sync and WebAPK are <strong>not supported</strong>.</li>
+</ul>
+<h3>Page translation: on-device ML Kit, ru ⇄ en, “Languages” screen</h3>
+<ul class="clean">
+<li><strong>On-device translation of selected text</strong> (ML Kit, ru ↔ en): long-press → “Translate selection”, plus a menu item. An overlay with the translation, direction switch and copy; the page text and layout are untouched. Long-press selects a word (engine behaviour); the menu item uses the current selection.</li>
+<li><strong>Settings → “Languages”</strong> — one screen instead of two (“Language” and “Page translation”): interface language (System / English / Русский) and the language packs “Russian → English” and “English → Russian” with live statuses.</li>
+<li>The <strong>“Download the missing one”</strong> button (one pack missing) and <strong>“Download both (Wi‑Fi)”</strong> (both missing): packs download one at a time, over Wi‑Fi only, and the chain stops on the first error.</li>
+<li>Once downloaded, translation works <strong>without network</strong>: verified in airplane mode (Wi‑Fi and mobile data off) — “weather” → “погода”.</li>
+<li><strong>GMS is required</strong> (Google Play services): ML Kit ships without a bundled model and there is no cloud fallback. On the Moto smoke the “Languages” screen was verified; actual translation and offline were verified on the B7 branch. The “both packs missing” scenario and the “Download both” button are compiled and code-reviewed but were not exercised on a device: after deleting the pack, GMS on the Moto kept reporting the EN pack as downloaded.</li>
+</ul>
+<h3>Passwords from TenVault (B8b)</h3>
+<ul class="clean">
+<li><strong>Settings → “Password source for websites”</strong>: “Local storage” (default) or <strong>TenVault</strong> — “Fill after confirmation in TenVault, access for 60 s; saving from forms is still local only”. The bridge is <strong>off by default</strong>.</li>
+<li>Requires <strong>TenVault 0.1.15+</strong> installed (it carries the bridge and the pinned TenVault certificate). Limes only accepts TenVault signed with its release key; third-party apps are denied.</li>
+<li>Flow: focus a password field → the “Password” pill → TenVault confirmation screen “Limes is requesting passwords from TenVault” with the site address, matching logins (passwords hidden) and “Deny” / “Allow for 60 s”. Only entries matching the site origin are shown: foreign domains, lookalike addresses and Android-app entries are filtered out.</li>
+<li>“Allow for 60 s” → the “Fill password” sheet lists only matching logins → tap → login and password are filled, toast “Login and password filled in. Sign in when you're ready.”, no auto-submit. “Deny” → nothing is filled and no sheet opens. The lease is revoked after the fill.</li>
+<li>Verified on the Moto E2E with TenVault 0.1.15 (a side-by-side <code>…b8bpin</code> build signed with the same release key and the same bridge code; the owner's installed TenVault 0.1.14 was not touched): allow → 60 s → fill, deny → no fill, third-party probe denied 5/5, no secrets in logcat, FATAL/ANR — 0.</li>
+<li><strong>Read-only from TenVault.</strong> Saving new passwords from forms still goes to the Limes local vault. Locked vault, expired lease and revoke on backgrounding were covered in the B8b branch and by unit tests (28 <code>TenVaultBackendTest</code> tests).</li>
+</ul>
+<h3>Bookmarks: file import and export</h3>
+<ul class="clean">
+<li><strong>Settings → “Bookmarks”</strong> (and the “Import and export…” item in the bookmarks sheet): a list with delete, “Import” and “Export” through the system file picker (SAF).</li>
+<li>Formats: <strong>JSON v1</strong> (native, lossless) and <strong>Netscape HTML</strong> (understands bookmarks from other browsers). On import — “merge” or “replace” with confirmation; the report shows how many were added, updated and skipped (invalid URL, duplicate, etc.).</li>
+<li>Passwords are unchanged: local password export/import (encrypted JSON by default, plain JSON/CSV only after a warning) already existed in Limes.</li>
+</ul>
+<h3>Under the hood: MediaCodec core on tenlux-mediacodec 0.5.0-alpha.3</h3>
+<ul class="clean">
+<li>The Rust MediaCodec core is replaced with the crates.io crate <strong>tenlux-mediacodec 0.5.0-alpha.3</strong> behind thin adapters. MediaServer, the registry/blacklist/producers and the FFmpeg fallback stay in place; the codec set is the same — H.264, H.265, VP9, AAC, no new formats.</li>
+<li>Host tests: 80 adapter tests + 211 MediaServer tests (including the 0.4.1 audio fallback), clippy/rustfmt clean. H.264+AAC playback works on the Moto (smoke).</li>
+<li><strong>H.265 caveat:</strong> full-stream parity on the Moto was not demonstrated — the vendor decoder emitted only the last frame through both the old and the new core; we do not claim “the whole stream works”. The extra I420 copy costs about <strong>+0.43 ms/frame at 720p</strong> (branch measurement; 4K not measured).</li>
+<li>Service Worker helper slots extended to WebContent8..15; IME guards added for the extension popup and page restore.</li>
+</ul>
+<h3>Everything from earlier versions is included</h3>
+<ul class="clean">
+<li><strong>0.4.4:</strong> no orphan WebContent1 after a long SAF session; the User-Agent carries the Limes product token (now <code>Limes/0.4.5</code>) and keeps Chrome/159.0.0.0 Mobile.</li>
+<li><strong>0.4.3:</strong> AMO catalog card, developer toggle “Allow unsigned extensions (for developers)” (off by default), icons and descriptions from <code>manifest.json</code>.</li>
+<li><strong>0.4.2:</strong> WebExtensions on Android — SAF install of signed Mozilla XPI, uBlock Origin, 16 WebContent slots, prompt routing, pending XPI cleanup.</li>
+<li><strong>0.4.1:</strong> Russian TLS certificates (Russian Trusted Root CA / Sub CA 2024) — <strong>already in 0.4.1, not new</strong>; rendering, OTP input, audio and other fixes.</li>
+<li><strong>0.4.0:</strong> the Limes base on the Ladybird engine (2026.51) and everything that went into it.</li>
+</ul>
+</section>
+<section>
+<h2>Known limitations</h2>
+<ul class="clean">
+<li><strong>The Ozon antibot placeholder remains a known limitation.</strong> TLS, network and rendering are fine; the challenge script loads and executes, but Ozon answers with an incident placeholder. A separate anti-bot/fingerprint task.</li>
+<li><strong>Widevine/DRM is not supported.</strong> Netflix and the paid tier of Kinopoisk will not play.</li>
+<li><strong>Extensions:</strong> signed Mozilla XPI only; unsigned ones only with the developer toggle enabled (off by default). <strong>CRX and Chrome Web Store are not supported.</strong> Popup capabilities are limited (see above). The live <code>can_review</code>/review flow was verified on the branch; the <code>update_pending</code> status is not observable in the Android UI.</li>
+<li><strong>Translation:</strong> requires <strong>GMS</strong> (Google Play services); no translation on devices without GMS, no cloud fallback. Packs download over Wi‑Fi only (that is how ML Kit works). The “both packs missing” scenario was not verified on a device. ML Kit adds ~9.2 MB and one <code>.so</code> (<code>libtranslate_jni.so</code>).</li>
+<li><strong>RuStore:</strong> 0.4.5 is not published on RuStore — 0.4.4 is separately in moderation there; 0.4.5 is distributed via GitHub and tenlux.tech.</li>
+<li><strong>PWA:</strong> push, background sync and WebAPK are not supported; the shell offline fallback covers main-frame network errors only; the standalone window, scope and offline were verified on the branch (Moto), while the release-build smoke covered the install sheet.</li>
+<li><strong>TenVault (B8b):</strong> TenVault 0.1.15+ required; bridge off by default; read-only fill, saving from forms stays local. E2E used a side-by-side TenVault 0.1.15 build signed with the release key; the <code>cert_pin</code> denial and the legacy path are unit-tested only.</li>
+<li><strong>MediaCodec (C2):</strong> full H.265 stream parity not demonstrated; +0.43 ms/frame at 720p.</li>
+<li><strong>Size:</strong> the APK grew to about <strong>92 MB</strong> (87.7 MiB) — mostly because of ML Kit.</li>
+</ul>
+</section>
+<section>
+<h2>Upgrade notes</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>limes-0.4.5-arm64.apk</code> — 91,995,845 bytes (87.7 MiB), versionName <code>0.4.5</code>, versionCode <strong>35</strong>, SHA-256 <code>36162d3536c623ddefafcd45f19b3e750c32c85e11e09ba35b33d57dddd174ad</code>. Built-in updater.</li>
+<li><strong>izzy build:</strong> <code>limes-0.4.5-izzy-arm64.apk</code> — 91,995,381 bytes (87.7 MiB), versionName <code>0.4.5-izzy</code>, versionCode <strong>1031</strong>, SHA-256 <code>ca656441d051f1651895a1895df6ca8402a767a332753a491dd50e785cf637e1</code>; <code>IZZY_BUILD=true</code>, no built-in updater, updates via F-Droid.</li>
+<li>Both builds are arm64, Android 11+ (minSdk 30, targetSdk 35), signed with the same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); package <code>tech.tenlux.ladybird</code> is unchanged, so 0.4.5 installs over 0.4.4 with data kept. Verified on the Moto: standard installs over official 0.4.4 (vc35, same key) and the izzy build launches.</li>
+<li><strong>Updater manifest:</strong> <code>https://tenlux.tech/limes/latest.json</code> (canonical) and <code>https://tenlux.tech/ladybird/latest.json</code> (legacy URL, kept working) now point to 0.4.5 (versionCode 35).</li>
+<li>The APK ships 45 <code>.so</code> (the previous 44 + <code>libtranslate_jni.so</code>); <code>assets/ladybird-assets.zip</code> is present in both builds; the APK grew from 78.9 to 87.7 MiB.</li>
+<li><strong>Unofficial build:</strong> Limes 0.4.5 is an unofficial build based on the Ladybird engine (BSD-2-Clause). Not affiliated with the Ladybird Browser Initiative; not an official Ladybird release.</li>
+</ul>
+</section>
+<section><h2>Files and verification</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-arm64.apk">limes-0.4.5-arm64.apk</a> · 91,995,845 bytes (87.7 MiB) · versionName 0.4.5 · versionCode 35 · built-in updater · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-arm64.apk">GitHub</a> · SHA-256 <code>36162d3536c623ddefafcd45f19b3e750c32c85e11e09ba35b33d57dddd174ad</code></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-izzy-arm64.apk">limes-0.4.5-izzy-arm64.apk</a> · 91,995,381 bytes (87.7 MiB) · versionName 0.4.5-izzy · versionCode 1031 · separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-izzy-arm64.apk">GitHub</a> · SHA-256 <code>ca656441d051f1651895a1895df6ca8402a767a332753a491dd50e785cf637e1</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; package <code>tech.tenlux.ladybird</code> (unchanged), same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); installs over 0.4.4 with data kept.</li>
+  <li>45 native libraries (44 previous + <code>libtranslate_jni.so</code> from ML Kit); <code>assets/ladybird-assets.zip</code> is present in both builds; APK grew from 78.9 to 87.7 MiB.</li>
+  <li><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Not an official Ladybird release.</li></ul></section>
+<section><h2>Links</h2><ul class="clean">
+  <li><a href="/limes/en/">Limes main page</a> · <a href="/limes/release-0.4.4/en/">Limes 0.4.4 notes (archive)</a> · <a href="/limes/release-0.4.3/en/">Limes 0.4.3 notes (archive)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.5">GitHub release v0.4.5</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/public-notes-ru.md">Full notes (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — unofficial build based on the Ladybird engine</span><span><a href="/limes/en/">← Limes</a></span></div></footer></div></body></html>
