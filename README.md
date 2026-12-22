@@ -4,4 +4,4 @@ GitHub Pages mirror and release downloads for **Limes** (formerly Ladybird for A
 
 ## Support the project
 
-Limes is free and open source. If it is useful to you, you can support its development via Lava: [Support the project (English)](https://tenlux.tech/limes/support/en/) · [Поддержать проект (русский)](https://tenlux.tech/limes/support/).
+Limes is free and open source. If it is useful to you, you can support its development via Lava: [Support the project (English)](https://tenlux.tech/support/en/) · [Поддержать проект (русский)](https://tenlux.tech/support/).
