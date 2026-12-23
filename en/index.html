@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Limes 0.4.5 — extensions update themselves, tabs get groups, sites install as apps</title><meta name="description" content="Limes 0.4.5, released 21 December 2026: extension popup in the bottom bar and updates via AMO (uBlock Origin 1.77.2 → 1.77.4), Russian prompts, Share with title+URL, tab search/groups/pins, dark theme for sites, PWA install with offline fallback, on-device ML Kit translation ru ⇄ en and the “Languages” screen, TenVault 0.1.15+ passwords. APK 91,995,845 bytes (87.7 MiB), versionCode 35.">
+<title>Limes — Android browser on the Ladybird engine</title><meta name="description" content="Limes 0.4.6 is an Android browser on the Ladybird engine: full-resolution WebGL up to 105 fps, a JavaScript JIT, faster GC and fewer allocations. Extensions, dark mode, translation. Download the APK.">
 <link rel="canonical" href="https://tenlux.tech/limes/en/">
-<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.5/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.5/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.5/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/">
 <link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
-<meta property="og:title" content="Limes 0.4.5 — extensions update themselves, tabs get groups, sites install as apps"><meta property="og:description" content="Limes 0.4.5, released 21 December 2026: extension popup in the bottom bar and updates via AMO (uBlock Origin 1.77.2 → 1.77.4), Russian prompts, Share with title+URL, tab search/groups/pins, dark theme for sites, PWA install with offline fallback, on-device ML Kit translation ru ⇄ en and the “Languages” screen, TenVault 0.1.15+ passwords. APK 91,995,845 bytes (87.7 MiB), versionCode 35."><meta property="og:url" content="https://tenlux.tech/limes/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta property="og:title" content="Limes — Android browser on the Ladybird engine"><meta property="og:description" content="Limes 0.4.6 is an Android browser on the Ladybird engine: full-resolution WebGL up to 105 fps, a JavaScript JIT, faster GC and fewer allocations. Extensions, dark mode, translation. Download the APK."><meta property="og:url" content="https://tenlux.tech/limes/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Limes — Android browser on the Ladybird engine"><meta name="twitter:description" content="Limes 0.4.6 is an Android browser on the Ladybird engine: full-resolution WebGL up to 105 fps, a JavaScript JIT, faster GC and fewer allocations. Extensions, dark mode, translation. Download the APK.">
 <style>
 :root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
@@ -21,38 +22,117 @@ section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-
 p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
 table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}table.perf th{color:var(--muted);font-weight:600}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+
+
+/* --- DESIGN-REVIEW-268 fixes --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+  .donate-box{padding:18px 16px}
+}
+
+
+/* --- WALL-TEXT-270: layered release notes (MED-5) --- */
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
+details.more{margin-top:12px;border:1px solid var(--line-strong);border-radius:14px;background:transparent}
+details.more>summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;border-radius:13px;background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::marker{content:""}
+details.more>summary:hover{background:#14291D}
+details.more>summary:active{background:#0D1C13}
+details.more>summary:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+details.more>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 3px 0;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
+details.more[open]>summary{border-radius:13px 13px 0 0;border-bottom:1px solid var(--line)}
+details.more[open]>summary::after{margin:3px 4px 0 0;transform:rotate(-135deg)}
+.more-text{flex:1 1 auto;min-width:0}
+.more-title{display:block;font-size:16px;line-height:1.35}
+.more-hint{display:block;margin-top:2px;color:var(--muted);font-weight:400;font-size:13.5px;line-height:1.45}
+details.more .grid{padding:14px;margin-top:0}
+ul.limits{columns:2;column-gap:28px;max-width:none;margin-bottom:0;padding-left:22px}
+ul.limits li{margin:3px 0;font-size:15px;line-height:1.5;break-inside:avoid}
+ul.limits li strong{font-weight:600}
+@media(max-width:700px){ul.limits{columns:1}}
+@media(max-width:520px){.cta-row{gap:8px}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt="Limes"> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
-  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.4.5/en/">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes/">Русский</a></nav>
+  <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/en/" aria-current="page">Limes</a><a href="/limes/release-0.4.6/en/">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/support/en/">Support</a><a href="/limes/" lang="ru">Русский</a></nav>
 </div></header>
-<div class="hero">
-  <div class="eyebrow">TenLux Limes · 0.4.5 · 21 December 2026</div>
-  <h1>Limes 0.4.5<br>extensions, tabs, sites as apps</h1>
-  <p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Release of 21 December 2026. A big update on top of Limes 0.4.4: extensions get an action button with a working popup and AMO updates, tabs get search/groups/pins, sites can be installed as apps with an offline fallback, pages translate on-device (ML Kit ru ⇄ en), and TenVault 0.1.15+ can fill passwords after confirmation. Everything from 0.4.4, 0.4.3, 0.4.2, 0.4.1 and 0.4.0 is included.</p>
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">TenLux Limes · 0.4.6 · 24 December 2026</div>
+  <h1>Limes — the Android browser<br>on the Ladybird engine</h1>
+  <p class="lead">Release of 24 December 2026. This is a performance release: the feature set is the same as in 0.4.5, but the WebGL path and the JavaScript runtime have been rewritten. A WebGL frame travels from the GPU to Skia through an AHardwareBuffer and a GPU fence — no CPU copy and no DPR cap: on the Moto G60s the synthetic <code>webgl3d?n=500</code> went from 28.3–28.7 to 104–105 fps (≈3.7×). JavaScript gets a JIT, the GC is reworked (pauses of 1.6–2.6 ms instead of 10–14), plus nursery-lite and a lazy <code>.buffer</code>. Everything is on by default and can be rolled back with kill-switches. Everything from 0.4.5, 0.4.4, 0.4.3, 0.4.2, 0.4.1 and 0.4.0 is included.</p>
   <div class="notice">Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative. This is not an official Ladybird release.</div>
-  <div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-arm64.apk">Download APK (87.7 MiB, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="/limes/release-0.4.5/en/">What's new in 0.4.5</a><a class="btn" href="/limes/">Русский</a></div>
-  <div class="stats"><div class="stat"><b>0.4.5</b><span>version · versionCode 35 (izzy 1031)</span></div><div class="stat"><b>87.7 MiB</b><span>standard · izzy 87.7 MiB · arm64 · Android 11+</span></div><div class="stat"><b>36162d3536c6…</b><span>sha256 (standard)</span></div></div>
+  <div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-arm64.apk">Download APK (88.7 MiB, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="/limes/release-0.4.6/en/">What's new in 0.4.6</a><a class="btn" href="/limes/">Русский</a></div>
+  <div class="stats"><div class="stat"><b>0.4.6</b><span>version · versionCode 36 (izzy 1032)</span></div><div class="stat"><b>88.7 MiB</b><span>standard · izzy 88.7 MiB · arm64 · Android 11+</span></div><div class="stat"><b>43b789f51059…</b><span>sha256 (standard)</span></div></div>
+</div></div>
+<main class="wrap">
+<section><h2>What's new in 0.4.6</h2>
+<div class="grid">
+  <div class="card"><h3>🚀 Full-resolution WebGL: up to 105 fps</h3><p>On the Moto G60s the synthetic <code>webgl3d?n=500</code> (1080×2460, DPR 2.5) went from 28.3–28.7 to 104–105 fps — about 3.7× faster than our CPU path. The 10-minute soak median is 104.9 fps. No DPR cap: the canvas keeps its full resolution.</p></div>
+  <div class="card"><h3>🎞️ No CPU copy: AHardwareBuffer and a GPU fence</h3><p>ANGLE renders GLES straight into an AHardwareBuffer, and Skia sees the same buffer through EGLImage/VkImage. Three rotating AHBs, <code>glFinish</code> gone: <code>glFlush</code> → EGL fence → VkSemaphore → GPU wait. <code>flush</code> 10.8 → 0.2 ms, raster copy 3.4 ms → ≈15–25 µs. Any failure falls back to the CPU path.</p></div>
+  <div class="card"><h3>⚡ A JavaScript JIT on Android</h3><p>Built with <code>ENABLE_JS_JIT=ON</code>: the ARM64 Rust JIT runs under the stock sandbox (it already allows RX mappings and keeps W^X). <code>x500</code> 47 → 69 fps, <code>mulonly</code> 7.89 → 2.00 ms, <code>jsmath</code> 10.38 → 2.30 ms. <code>js-jit-off.flag</code> brings back 47.8.</p></div>
+  <div class="card"><h3>🧹 GC: 1.6–2.6 ms instead of 10–14</h3><p>ArrayBuffer backing-store freeing moved out of stop-the-world into incremental sweep; the threshold is fixed at 16/16 MB instead of creeping to 25–46 MB, with a 2 ms sweep slice, up to 96 warm slabs, an inline cached view and a 16 KiB external-memory batch. Pause 10–14 → 1.6–2.6 ms, GC share 12.1% → 4.3–4.5%.</p></div>
+  <div class="card"><h3>🌱 nursery-lite: a bump arena for small ArrayBuffers</h3><p>For <code>new Float32Array(len)</code> and <code>new Float32Array([...])</code>, data up to 1 KiB comes from 1 MiB chunks; dead buffers are not freed one by one. <code>x500</code> medians 74.6 → 88.6, 5-minute soak 86.4, GC time −48%, PSS 140.5 MB. <code>ta-nursery-sem</code> 46/46.</p></div>
+  <div class="card"><h3>🫧 Lazy .buffer + direct read: one GC cell instead of two</h3><p><code>new Float32Array(...)</code> no longer creates an ArrayBuffer cell and GcWeak until <code>.buffer</code> is asked for; WebGL reads bytes straight from the TypedArray. Zero materialisations in <code>x500</code> and the 5-minute soak. Windows 103.3/105.1; soak mean 104.5 / median 105.0. <code>ta-lazybuf-sem</code> 66/66, <code>webgl-texbuf</code> 17/17.</p></div>
 </div>
-<div class="wrap">
-<section><h2>What's new in 0.4.5</h2><div class="grid">
-      <div class="card"><h3>🧩 Extensions: bottom-bar button and popup</h3><p>An enabled and loaded extension with a <code>browser_action</code>/<code>action</code> gets an action button in the bottom bar; the popup opens as an overlay above the page and closes with Back or a scrim tap. The uBlock Origin 1.77.4 popup paints in the default GPU mode (verified on the Moto in the B1 branch). The card has a fixed size, no badge or custom icon; <code>page_action</code> is not included.</p></div>
-      <div class="card"><h3>🔄 Extension updates via AMO</h3><p>The Extensions screen checks addons.mozilla.org by itself on open and via the “Check for updates” button. “Update available for X…” → “Update” downloads a Mozilla-signed XPI and hands it to the standard install/update prompt. Verified live: uBlock Origin 1.77.2 → 1.77.4. A “Not loaded” row with “Check” covers <code>can_review</code>/review.</p></div>
-      <div class="card"><h3>🇷🇺 Extension prompts in Russian</h3><p>Install, update, permission and notice texts from the engine are localized to Russian (unknown strings fall back to English). The optional-permissions prompt works and is remembered. The vague catalog error toast is fixed; extension descriptions follow the UI language.</p></div>
-      <div class="card"><h3>📤 Share, copy address, clear errors</h3><p>Share sends title + URL. The new “Copy page address” item is one tap. A failed download shows a notice and removes the progress card (it could previously hang for up to 10 minutes). Page load failure shows a short toast. The download notice timeout leak is fixed.</p></div>
-      <div class="card"><h3>🗂 Tabs: search, groups, pinned</h3><p>Search by a substring of title or URL, case-insensitive; private tabs are never searched; lazy/restored tabs are matched without loading. Sections “Pinned → groups → Others”; create, rename and delete groups, move a tab, pin — all persisted across launches. Private tabs stay in “Others” and are never written to the session.</p></div>
-      <div class="card"><h3>🌙 Dark theme for websites</h3><p>A global toggle in Settings (off by default) plus a per-site “Same as settings / Always dark / Always light”. Applied by the engine before paint, no restart; photos are not inverted, sites with their own dark theme are untouched. Verified on the branch (Tecno); the 0.4.5 smoke covered the toggle, toasts and persistence.</p></div>
-      <div class="card"><h3>📲 PWA: install as an app and offline fallback</h3><p>“Install app” with a valid manifest; without one — an honest “Add to home screen”. Standalone window without an address bar, theme/background/icons from the manifest, scope, splash. Service workers already worked in 0.4.4; new are the PWA shell and the offline fallback: a SW app opens offline from cache, others get “No connection to the site” with “Retry”. Verified on the branch (Moto); the release smoke covered the install sheet.</p></div>
-      <div class="card"><h3>🌐 On-device translation: ML Kit ru ⇄ en, “Languages”</h3><p>Select text → “Translate selection” → overlay with translation, direction switch and copy; the page stays untouched. Settings → “Languages”: interface language and “Russian → English” / “English → Russian” packs, “Download the missing one” and “Download both (Wi‑Fi)” (one at a time, Wi‑Fi only). Works offline once downloaded. GMS required; the “both packs missing” scenario was not exercised on a device.</p></div>
-      <div class="card"><h3>🔐 Passwords from TenVault (B8b)</h3><p>Settings → “Password source for websites” → TenVault (local storage is the default; the bridge is off). Requires TenVault 0.1.15+: confirmation in TenVault with the site address and matching logins (passwords hidden), “Allow for 60 s” → “Fill password” sheet → login and password filled. Read-only; saving from forms stays local. Moto E2E: allow/deny, third-party probe denied 5/5.</p></div>
-      <div class="card"><h3>📑 Bookmarks: file import and export</h3><p>Settings → “Bookmarks” (and “Import and export…” in the bookmarks sheet): a list with delete, export and import through the system file picker. JSON v1 and Netscape HTML; on import — merge or replace with confirmation and a skip report. Password export/import already existed in Limes.</p></div>
-      <div class="card"><h3>⚙️ Under the hood: MediaCodec core on tenlux-mediacodec 0.5.0-alpha.3</h3><p>The Rust MediaCodec core is replaced with the crates.io crate 0.5.0-alpha.3 behind thin adapters; MediaServer, registry/blacklist and the FFmpeg fallback stay, codecs are the same (H.264, H.265, VP9, AAC). Host tests: 80 + 211. Caveat: full H.265 stream parity was not shown on the Moto; the extra I420 copy costs ≈ +0.43 ms/frame at 720p.</p></div>
-</div><p class="sub"><a href="/limes/release-0.4.5/en/">Full release notes, checksums and known limitations →</a></p></section>
-<section><h2>Known limitations</h2><ul class="clean"><li><strong>Ozon antibot placeholder remains a known limitation</strong> (Ozon answers with an incident placeholder; separate anti-bot/fingerprint task). <strong>RuStore:</strong> 0.4.4 is separately in moderation there; 0.4.5 is distributed via GitHub and tenlux.tech and is not published on RuStore.</li><li><strong>Extensions:</strong> signed Mozilla XPI only by default; unsigned ones only with the developer toggle enabled (off by default, with a warning). Chrome Web Store / CRX are not supported. The popup has a fixed size, no badge/custom icon and does not dispatch <code>onClicked</code>-only extensions or <code>page_action</code>.</li><li><strong>Translation requires GMS</strong> (Google Play services); no cloud fallback; packs download over Wi‑Fi only; the “both packs missing” prompt was not exercised on a device. ML Kit adds ~9.2 MB and one <code>.so</code>. <strong>PWA:</strong> no push/background sync/WebAPK; the standalone window, scope and offline were verified on the branch, the release-build smoke covered the install sheet. <strong>TenVault:</strong> needs TenVault 0.1.15+, bridge off by default, read-only fill; E2E used a side-by-side TenVault 0.1.15 build signed with the release key. <strong>MediaCodec:</strong> full H.265 stream parity not demonstrated, +0.43 ms/frame at 720p. <strong>Widevine/DRM is not supported.</strong> The APK is about 92 MB.</li></ul></section>
-<section><h2>Download Limes 0.4.5</h2><ul class="clean"><li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-arm64.apk">limes-0.4.5-arm64.apk</a> · 91,995,845 bytes (87.7 MiB) · versionName 0.4.5 · versionCode 35 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-arm64.apk">GitHub</a> · SHA-256 <code>36162d3536c623ddefafcd45f19b3e750c32c85e11e09ba35b33d57dddd174ad</code></li><li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-izzy-arm64.apk">limes-0.4.5-izzy-arm64.apk</a> · 91,995,381 bytes (87.7 MiB) · versionName 0.4.5-izzy · versionCode 1031 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/limes-0.4.5-izzy-arm64.apk">GitHub</a> · without the built-in updater (IZZY_BUILD=true), updates via F-Droid · SHA-256 <code>ca656441d051f1651895a1895df6ca8402a767a332753a491dd50e785cf637e1</code></li><li><strong>Updater manifest:</strong> <a href="/limes/latest.json">https://tenlux.tech/limes/latest.json</a> (canonical) and <a href="/latest.json">https://tenlux.tech/ladybird/latest.json</a> (legacy URL, kept working) now point to 0.4.5 (versionCode 35).</li><li>Previous releases: <a href="/limes/release-0.4.4/en/">Limes 0.4.4 notes</a> · <a href="/limes/release-0.4.3/en/">Limes 0.4.3 notes</a> · <a href="/limes/release-0.4.2/en/">Limes 0.4.2 notes</a> (archives; pages and APK assets stay available).</li></ul>
+<details class="more">
+  <summary><span class="more-text"><span class="more-title">3 more changes in 0.4.6</span><span class="more-hint">device verification, kill-switches, honest caveats</span></span></summary>
+  <div class="grid">
+    <div class="card"><h3>✅ Verified on the device</h3><p><code>ta-semantics</code> 57/57, <code>ta-nursery-sem</code> 46/46, <code>ta-lazybuf-sem</code> 66/66, <code>webgl-texbuf</code> 17/17, multi-canvas 11/11. 10-minute soak: median 104.9, 0 errors, 0 materialisations, PSS 149.8 MB. tenlux.tech, Wikipedia and threejs render; vk.com 4/5, YouTube has a slow first load (not a regression).</p></div>
+    <div class="card"><h3>🎚️ Everything on by default — and everything can be rolled back</h3><p>The release JIT build turns the whole set on with no flags. Kill-switches live in <code>/sdcard/Android/data/tech.tenlux.ladybird/files/</code>: <code>js-lazybuf-off.flag</code> → 90.0 fps, <code>js-nursery-off.flag</code> → 86.9, <code>js-jit-off.flag</code> → 47.8, <code>webgl-fence-off.flag</code> → 53.8, <code>webgl-shared-off.flag</code> → 34.8. The non-JIT build keeps the old behaviour.</p></div>
+    <div class="card"><h3>🧭 Honest about the numbers</h3><p>This is the <code>webgl3d</code>/<code>webgl3d-lab</code> test benchmark on one Moto G60s, not a promise for every site: numbers depend on the device and heat. Test262/host tests were not run, WebGL context loss is untested, there is no UI toggle yet. PSS +9–11 MB; two short dips in the 10-minute soak (min 78.4).</p></div>
+  </div>
+</details>
+<div class="cta-row"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-arm64.apk">Download APK 0.4.6 (88.7 MiB, arm64)</a></div>
+<p class="sub"><a href="/limes/release-0.4.6/en/">Full release notes, checksums and known limitations →</a></p></section>
+<section><h2>Known limitations</h2>
+<ul class="clean limits">
+<li><strong>Numbers come from one test bench.</strong> <code>webgl3d</code> / <code>webgl3d-lab</code> on one Moto G60s (1080×2460, DPR 2.5, 120 Hz): 16 s warm-up, 20 s windows, full resolution. The scene is synthetic; other phones, games and heavy SPAs will differ. We do not promise 60 fps on every site and do not compare against other browsers.</li>
+<li><strong>The 10-minute x500 soak is not a perfectly flat 105 fps:</strong> median 104.9, mean 104.2, with two short dips — 82.0 and 78.4 fps (3 s in total below 90 out of 600).</li>
+<li><strong>Test262 and host tests were not run</strong> (no host vcpkg or test262 checkout). The substitute is on-device tests 57 + 46 + 66 + 17 + 11, stress and a 10-minute soak; they do not replace Test262.</li>
+<li><strong>WebGL context loss is untested:</strong> <code>WEBGL_lose_context</code> is not implemented; WebGL2 and screen rotation were not tested. <code>preserveDrawingBuffer=true</code> takes the CPU path; readback in fence mode uses <code>glFinish</code>.</li>
+<li><strong>There is no UI toggle yet:</strong> only kill-switch files in <code>/sdcard/Android/data/tech.tenlux.ladybird/files/</code> and a restart; they are read once per process.</li>
+<li><strong>Memory:</strong> PSS in the 10-minute soak is 149.8 MB versus 140.5 MB for the baseline — <strong>+9.3 MB</strong> (+11.4 MB in the 5-minute lazy-stage soak).</li>
+<li><strong>JIT:</strong> JIT builds only (<code>ENABLE_JS_JIT=ON</code>); non-JIT turns everything off by default and behaves as before; time to tier-up was not measured separately.</li>
+<li><strong>Sites and input:</strong> vk.com had 1 transient failure out of 5; YouTube has a slow first load (not a regression); manual typing and scrolling were not tested.</li>
+<li><strong>The functional limitations of 0.4.5 remain:</strong> Ozon antibot placeholder, no Widevine/DRM, extensions are signed Mozilla XPI only (no CRX/Chrome Web Store), translation requires GMS, PWA without push/background sync/WebAPK, TenVault is read-only after confirmation. Details are in the 0.4.5 notes.</li>
+<li><strong>APK size:</strong> about 93 MB (88.7 MiB) — 1 MiB more than 0.4.5 (87.7 MiB).</li>
+</ul></section>
+<section><h2>Download Limes 0.4.6</h2><ul class="clean"><li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-arm64.apk">limes-0.4.6-arm64.apk</a> · 93,018,513 bytes (88.7 MiB) · versionName 0.4.6 · versionCode 36 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-arm64.apk">GitHub</a> · SHA-256 <code>43b789f5105992a5b1d7ba3bb47aa598d6f038a812b4cc5b63c9c099dc3bc0c9</code></li><li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-izzy-arm64.apk">limes-0.4.6-izzy-arm64.apk</a> · 93,018,061 bytes (88.7 MiB) · versionName 0.4.6-izzy · versionCode 1032 · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-izzy-arm64.apk">GitHub</a> · without the built-in updater (IZZY_BUILD=true), updates via F-Droid · SHA-256 <code>06c7c2529a96c627fc7a55ac2483f75c8b9b8332844d16d2df046687085b919b</code></li><li><strong>Updater manifest:</strong> <a href="/limes/latest.json">https://tenlux.tech/limes/latest.json</a> (canonical) and <a href="/latest.json">https://tenlux.tech/ladybird/latest.json</a> (legacy URL, kept working) now point to 0.4.6 (versionCode 36).</li><li>Previous releases: <a href="/limes/release-0.4.5/en/">Limes 0.4.5 notes</a> · <a href="/limes/release-0.4.4/en/">Limes 0.4.4 notes</a> · <a href="/limes/release-0.4.3/en/">Limes 0.4.3 notes</a> (archives; pages and APK assets stay available).</li></ul>
 <p class="sub"><strong>Formerly Ladybird for Android.</strong> Old <code>/ladybird/</code> and <code>/ladybird/en/</code> pages redirect (301) to <code>/limes/</code> and <code>/limes/en/</code>.</p></section>
-<section><h2>Links</h2><ul class="clean"><li><a href="/limes/release-0.4.5/en/">Release notes 0.4.5 (EN)</a> · <a href="/limes/release-0.4.5/">Release notes 0.4.5 (RU)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.5/public-notes-ru.md">Full notes (RU)</a></li><li><a href="https://github.com/TenLux-dev/ladybird-android">Source and docs</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a> · <a href="/limes/brandbook.md">Brand book (RU)</a></li><li>TenLux: <a href="https://tenlux.tech/">tenlux.tech</a> · <a href="https://vk.com/tenlux.tech">VK</a></li></ul></section>
+<section><h2>Links</h2><ul class="clean"><li><a href="/limes/release-0.4.6/en/">Release notes 0.4.6 (EN)</a> · <a href="/limes/release-0.4.6/">Release notes 0.4.6 (RU)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/public-notes-ru.md">Full notes (RU)</a></li><li><a href="https://github.com/TenLux-dev/ladybird-android">Source and docs</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a> · <a href="/limes/brandbook.md">Brand book (RU)</a> · <a href="/limes/brandbook.en.md">Brand book (EN)</a></li><li>TenLux: <a href="https://tenlux.tech/">tenlux.tech</a> · <a href="https://vk.com/tenlux.tech">VK</a></li></ul></section>
 <footer><div class="wrap"><span>© TenLux · Limes — unofficial build based on the Ladybird engine (BSD-2-Clause); not affiliated with the Ladybird Browser Initiative</span><span><a href="https://tenlux.tech/">TenLux</a></span></div></footer>
-</div></body></html>
+</main><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Limes","alternateName":"Limes — Android browser on the Ladybird engine","operatingSystem":"Android 11+","applicationCategory":"BrowserApplication","softwareVersion":"0.4.6","url":"https://tenlux.tech/limes/en/","downloadUrl":"https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-arm64.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TenLux","url":"https://tenlux.tech/"}},{"@type":"Organization","name":"TenLux","url":"https://tenlux.tech/","logo":"https://tenlux.tech/og/home-en.png"}]}</script>
+<script src="/assets/metrika.js" async></script>
+</body></html>

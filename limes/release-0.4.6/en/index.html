@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.4.6 — full-resolution WebGL up to 105 fps and a JavaScript JIT on Android</title><meta name="description" content="Limes 0.4.6, released 24 December 2026: full-resolution WebGL up to 105 fps on a Moto G60s (AHardwareBuffer + GPU fence, no CPU copy or DPR cap), a JavaScript JIT on Android, GC pauses of 1.6–2.6 ms instead of 10–14, nursery-lite and a lazy .buffer. Everything can be rolled back with kill-switches. APK 93,018,513 bytes (88.7 MiB), versionCode 36.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.4.6/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.6/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.6/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.6/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.4.6 — full-resolution WebGL up to 105 fps and a JavaScript JIT on Android"><meta property="og:description" content="Limes 0.4.6, released 24 December 2026: full-resolution WebGL up to 105 fps on a Moto G60s (AHardwareBuffer + GPU fence, no CPU copy or DPR cap), a JavaScript JIT on Android, GC pauses of 1.6–2.6 ms instead of 10–14, nursery-lite and a lazy .buffer. Everything can be rolled back with kill-switches. APK 93,018,513 bytes (88.7 MiB), versionCode 36."><meta property="og:url" content="https://tenlux.tech/limes/release-0.4.6/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Limes 0.4.6 — full-resolution WebGL up to 105 fps and a JavaScript JIT on Android"><meta name="twitter:description" content="Limes 0.4.6, released 24 December 2026: full-resolution WebGL up to 105 fps on a Moto G60s (AHardwareBuffer + GPU fence, no CPU copy or DPR cap), a JavaScript JIT on Android, GC pauses of 1.6–2.6 ms instead of 10–14, nursery-lite and a lazy .buffer. Everything can be rolled back with kill-switches. APK 93,018,513 bytes (88.7 MiB), versionCode 36."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.4.6/en/">
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.4.6 (kept from release-0.4.5) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.4.6/en/" aria-current="page">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes//" lang="ru">Русский</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Release · 24 December 2026 · TenLux</div><h1>Limes 0.4.6<br>full-resolution WebGL up to 105 fps and a JavaScript JIT</h1><p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Release of 24 December 2026. This is a performance release: the feature set is the same as in 0.4.5, but the WebGL path and the JavaScript runtime have been rewritten. A WebGL frame travels from the GPU to Skia through an AHardwareBuffer and a GPU fence — no CPU copy, no row flip and no DPR cap: on the Moto G60s the synthetic <code>webgl3d?n=500</code> went from 28.3–28.7 to 104–105 fps (about 3.7×). JavaScript gets a JIT, the GC is reworked (pauses of 1.6–2.6 ms instead of 10–14), plus nursery-lite and a lazy <code>.buffer</code>. Everything from 0.4.5, 0.4.4, 0.4.3, 0.4.2, 0.4.1 and 0.4.0 is included.</p>
+<p class="sub" style="margin-top:12px"><strong>How we measured.</strong> Moto G60s (1080×2460, DPR 2.5, 120 Hz), the test benchmark <code>webgl3d</code> / <code>webgl3d-lab</code> (<code>?n=500</code> and <code>?n=150</code>), A/B on one APK, 16 s warm-up, 20 s windows (unless stated otherwise), full resolution. Figures are window medians unless marked “mean” or “soak”.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-arm64.apk">Download APK (88.7 MiB, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.6">GitHub release v0.4.6</a></div>
+<div class="stats"><div class="stat"><b>0.4.6</b><span>version</span></div><div class="stat"><b>36</b><span>versionCode (izzy 1032)</span></div><div class="stat"><b>93,018,513</b><span>bytes · arm64 · Android 11+</span></div><div class="stat"><b>43b789f51059…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>What's changed in 0.4.6</h2>
+<h3>At a glance</h3>
+<table class="perf">
+<thead><tr><th>Measurement on the Moto G60s</th><th>Before (CPU path)</th><th>In 0.4.6</th></tr></thead><tbody>
+<tr><td><code>webgl3d?n=500</code>, 20 s window</td><td>28.3–28.7 fps</td><td><strong>104–105 fps</strong></td></tr>
+<tr><td><code>webgl3d?n=500</code>, 10-minute soak</td><td>—</td><td>median <strong>104.9</strong> (mean 104.2, min 78.4)</td></tr>
+<tr><td><code>webgl3d?n=150</code>, 20 s window</td><td>37.7 / 36.4 fps</td><td><strong>120.0</strong> (115.0–120.2), rAF ceiling</td></tr>
+<tr><td>120 Hz <code>cssanim</code></td><td>—</td><td><strong>119.0</strong> (118.0–119.2)</td></tr>
+<tr><td>GC stop-the-world pause</td><td>10–14 ms</td><td><strong>1.6–2.6 ms</strong></td></tr>
+<tr><td>GC share of wall time</td><td>12.1% (JIT soak before tuning)</td><td><strong>4.3–4.5%</strong></td></tr>
+</tbody></table>
+<h3>The x500 ladder: how 28 fps became 105</h3>
+<p>Each step is a separate A/B stage, not a sum of pretty numbers from unrelated runs. The final point is the prod candidate installed with no flags at all.</p>
+<table class="perf">
+<thead><tr><th>Stage</th><th><code>webgl3d?n=500</code>, fps</th></tr></thead><tbody>
+<tr><td>CPU path, as in 0.4.5</td><td>28.3–28.7</td></tr>
+<tr><td>Shared AHardwareBuffer + GPU fence (D2)</td><td>36–39</td></tr>
+<tr><td>+ JS TypedArray optimisations</td><td>44–47</td></tr>
+<tr><td>+ JavaScript JIT</td><td>69</td></tr>
+<tr><td>+ GC/alloc tuning</td><td>75.3 (mean)</td></tr>
+<tr><td>+ nursery-lite</td><td>86.4 (5-minute soak median)</td></tr>
+<tr><td>+ lazy <code>.buffer</code> and direct read</td><td><strong>103.3 / 105.1</strong> (windows); 5-minute soak: mean 104.5, median 105.0</td></tr>
+<tr><td>Prod candidate, no flags</td><td><strong>104–105</strong>; 10-minute soak median 104.9</td></tr>
+</tbody></table>
+<p>In total: about <strong>3.7× faster</strong> than our own CPU path on this synthetic WebGL benchmark. Not “10×” and not “everywhere” — exactly what the table says.</p>
+<h3>Full-resolution WebGL: AHardwareBuffer, GPU fence, no CPU copy</h3>
+<p><strong>What it was.</strong> In 0.4.5 WebGL rendered into an offscreen buffer, then <code>glReadPixels</code> pulled the pixels to the CPU, the rows were flipped, the frame was uploaded back to Skia and copied once more during rasterisation. On x500 that gave 28.3–28.7 fps and a <code>flush</code> of 10.8 ms, of which <code>glFinish</code> took 3–4 ms and the raster copy 1.6 + 1.8 ms.</p>
+<p><strong>What it is now.</strong> ANGLE renders GLES straight into an <strong>AHardwareBuffer</strong> (AHB). The same buffer is imported through an <code>EGLImage</code> into Skia's Vulkan backend as a <code>VkImage</code> and sampled by the compositor without a single CPU copy: no <code>glReadPixels</code>, no flip, no upload, no raster copy. Three AHBs rotate per WebGL context.</p>
+<p><strong>A fence instead of <code>glFinish</code>.</strong> Instead of waiting on the CPU: <code>glFlush</code> → EGL native fence (<code>EGL_SYNC_NATIVE_FENCE_ANDROID</code>) → <code>eglDupNativeFenceFDANDROID</code> → import into a <code>VkSemaphore</code> (<code>VK_KHR_external_semaphore_fd</code>) → <code>GrDirectContext::wait(...)</code> before the compositor frame is flushed. The GPU waits for the GPU; the CPU does not wait at all. <code>flush</code> dropped from 10.8 ms to 3.25 ms in the MVP with <code>glFinish</code> and to <strong>0.2 ms</strong> with the fence; the AHB raster copy went from 3.4 ms to <strong>≈15–25 µs</strong>.</p>
+<p><strong>Numbers (A/B on one APK):</strong></p>
+<table class="perf">
+<thead><tr><th>Series</th><th>CPU path</th><th>Shared AHB + fence</th></tr></thead><tbody>
+<tr><td>x150</td><td>37.7 / 36.4</td><td><strong>102.5 / 101.3</strong> (at the fence stage; 120.0 in the final build)</td></tr>
+<tr><td>x500</td><td>28.6–28.7</td><td><strong>36.9–39.3</strong> (at the fence stage; then JS/JIT/GC)</td></tr>
+<tr><td>120 Hz <code>cssanim</code></td><td>118.5</td><td>118.9 / 118.2 (no regression; 119.0 in the final build)</td></tr>
+</tbody></table>
+<p><strong>Verified and covered by fallbacks:</strong></p>
+<ul class="clean">
+<li>Quadrant orientation and colours, <code>readPixels</code>, <code>toDataURL</code>, frame freshness, <code>premultipliedAlpha</code> true/false (both give (255,127,127) on white), <code>preserveDrawingBuffer=true</code>, resize drill: 60 allocations, 7 sizes, 0 fallbacks, <code>gpu_waits=2400</code>, <code>cpu_waits=0</code>. <code>preserveDrawingBuffer=true</code> deliberately takes the CPU path; readback in fence mode does <code>glFinish</code> so it never reads an unfinished AHB.</li>
+<li>If AHB/EGLImage are unavailable, <code>VK_KHR_external_semaphore_fd</code> is missing or <code>GrDirectContext::wait</code> returns false, there is a CPU-wait fallback (<code>eglClientWaitSyncKHR</code>) and a full <code>glFinish</code>/CPU rollback. Emergency counters were zero in all runs.</li>
+<li>No DPR cap was needed: the canvas stays at full resolution (1080×2285 at DPR 2.5), and <code>canvas.width</code>/<code>drawingBufferWidth</code> are what the site asked for.</li>
+</ul>
+<h3>A JavaScript JIT on Android</h3>
+<p>The LibJS JIT backend (Rust, ARM64) now builds and runs on Android: <code>ENABLE_JS_JIT=ON</code> in the JIT configuration. The sandbox did not need patching — the existing <code>RendererSandboxAndroid</code> policy already allows RX mappings and forbids only W+X; the JIT maps <code>PROT_READ|PROT_EXEC</code> and toggles <code>mprotect</code> RW↔RX. No <code>SANDBOX</code>/<code>SIGSYS</code>/<code>FATAL</code> in the logs, and <code>sandbox-webcontent-off.flag</code> was not used.</p>
+<table class="perf">
+<thead><tr><th>Measurement (JIT OFF → ON, one APK)</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td><code>webgl3d?n=500</code></td><td>47.3 / 47.6</td><td><strong>69.2 / 68.7</strong> (+21.5 fps, +45%)</td></tr>
+<tr><td><code>lab mulonly</code>, JS mean</td><td>7.89 ms</td><td><strong>2.00 ms</strong> (×3.9)</td></tr>
+<tr><td><code>lab jsmath-noalloc</code>, JS mean</td><td>10.38 ms</td><td><strong>2.30 ms</strong> (×4.5)</td></tr>
+</tbody></table>
+<p><code>js-jit-off.flag</code> brings back the same 47.8 fps in the prod build — so the gain really comes from the JIT and not from neighbouring changes. The JIT kicks in after warm-up (threshold 400, warmup 8, asynchronous compilation); 16 s of warm-up was enough in our runs, and time-to-tier-up was not measured separately.</p>
+<h3>GC and allocations: 1.6–2.6 ms instead of 10–14</h3>
+<p>Profiling showed that 83–90% of the stop-the-world pause was <code>finalize_unmarked_cells</code>: <code>ArrayBuffer::finalize</code> was freeing the backing store right inside the pause (about 82,000 cells per collection, 100–130 ns each). What we did:</p>
+<ul class="clean">
+<li><strong>Finalisation moved into sweep.</strong> <code>ArrayBuffer::finalize</code> no longer touches storage: freeing moved to the cell destructor during incremental sweep. Pause <strong>10–14 → 1.6–2.6 ms</strong>; the finalisation phase itself 8.3–11.6 → 0.34–0.71 ms.</li>
+<li><strong>A fixed 16/16 MB threshold.</strong> With the JIT the adaptive threshold crept up to 25–46 MB and pauses to 26–49 ms. Hard 16 MB (min and max) gives flat pauses and a steady minimum; there are more collections, but each is short.</li>
+<li><strong>A 2 ms sweep slice</strong> instead of 5 — incremental batches no longer eat a frame.</li>
+<li><strong>Up to 96 warm small slabs</strong> per size class: empty slabs are not decommitted and their free list is not rebuilt every cycle.</li>
+<li><strong>Inline cached view.</strong> The first TypedArray weak view lives inside the ArrayBuffer, with no <code>Vec</code> malloc per buffer: <code>new Float32Array(16)</code> 1475 → 1289 ns.</li>
+<li><strong>A 16 KiB external-memory batch</strong> (<code>alloc-batch16</code>) — hits <code>will_allocate</code> less often and lowers total GC time.</li>
+</ul>
+<p>GC share of wall time: <strong>12.1%</strong> in the JIT soak before these changes → <strong>4.5%</strong> in the 5-minute lazy-stage soak → <strong>4.3%</strong> in the final 10-minute prod soak (25.84 s out of 600 s, 4910 collections, 8.2/s). Full per-collection cost in the final soak (<code>last</code>, pause + sweep) — mean 5.1 ms, max 6.5 ms.</p>
+<h3>nursery-lite: a bump arena for small ArrayBuffers</h3>
+<p><code>new Float32Array(len)</code> and <code>new Float32Array([...])</code> create thousands of small ArrayBuffers per second in the hot loop. For them (data up to 1 KiB) there is now a <strong>bump arena inside the primitive-storage cage</strong>: 1 MiB chunks (up to 16), allocation is just a pointer bump. When every buffer in a chunk is dead, the chunk is reused as a whole; per dead buffer there is no table write, no mutex, no C++ <code>free</code>, no <code>GcWeak</code>. GC cells, marking, roots, weak refs and the JIT/interpreter are unchanged — only the backing store owner changed.</p>
+<ul class="clean">
+<li>x500: medians <strong>74.6 → 88.6</strong> across windows (mean 73.9 → 88.1); 5-minute soak median <strong>86.4</strong> (mean 85.4, min 66.9, max 95.9).</li>
+<li>GC time: 1385 → 714 ms per 20 s window (<strong>−48%</strong>); average <code>pause+sweep</code> 14.3 → 5.7 ms.</li>
+<li>PSS in the 5-minute soak: <strong>140.5 MB</strong>, even lower than before the arena (150.5 MB).</li>
+<li>Microbench: <code>alloc16</code> 1015 → 716 ns, <code>literal16</code> 1148 → 755 ns, <code>mixed</code> 1565 → 742 ns.</li>
+<li>New <code>ta-nursery-sem</code> — <strong>46/46</strong>: arena wrap, survivor stress 3×120k allocations, resizable grow/shrink/regrow, transfer, structuredClone, DataView/subarray/slice/sort, large and zero-length buffers.</li>
+</ul>
+<h3>Lazy <code>.buffer</code> and direct read: one GC cell instead of two</h3>
+<p>Previously every <code>new Float32Array(16)</code> meant two GC cells (TypedArray + ArrayBuffer), a weak reference and a cached-views entry, even if nobody ever asked for <code>.buffer</code>. Now the TypedArray <strong>owns the storage itself</strong> until <code>.buffer</code> is requested:</p>
+<ul class="clean">
+<li><code>.buffer</code> materialises an ArrayBuffer <strong>in that TypedArray's realm</strong>, moves the storage without copying and only then registers the cached view; <code>ta.buffer === ta.buffer</code> still holds. Cross-realm (iframe) is covered; <code>FinalizationRegistry</code>/WeakRef do not crash.</li>
+<li><strong>WebGL reads bytes directly</strong> from the lazy TypedArray: <code>bufferData</code>/<code>bufferSubData</code>/<code>texImage2D</code>/<code>texSubImage2D</code>/<code>uniform*</code> go through <code>BytesSource::Lazy</code> and never create a <code>.buffer</code>. In x500 for 16 s warm-up + 20 s window and over a 5-minute soak there were <strong>0 materialisations</strong>; <code>lazybuf.log</code> was never created.</li>
+<li>Stage two removed the raw <code>*const Vm</code>: Vm is derived from the traced realm cell. Formally this is one documented <code>unsafe</code> block; cross-realm and all on-device tests cover it.</li>
+<li>Deliberately materialising: write paths (<code>readPixels</code>/<code>getBufferSubData</code> <strong>into</strong> a lazy TA), DataView, Atomics, <code>structuredClone</code>, WebAudio/TextEncoder and other <code>.buffer</code> consumers; <code>from/of/slice/map</code>, subclass and <code>new Float32Array(buffer)</code> take the ordinary path.</li>
+</ul>
+<p><strong>Numbers:</strong> x500 — windows <strong>103.3</strong> (99.8–110.2) and <strong>105.1</strong> (102.1–110.1); 5-minute soak mean <strong>104.5</strong>, median <strong>105.0</strong>, min 91.3, max 112.9. GC in the soak 4.5%, 0 materialisations, 0 errors. Tests: <code>ta-lazybuf-sem</code> <strong>66/66</strong>, <code>webgl-texbuf</code> <strong>17/17</strong>.</p>
+<h3>Everything on by default — and everything can be rolled back</h3>
+<p>In the 0.4.6 JIT release build the whole set runs with <strong>no flags at all</strong>: JIT, TypedArray fast paths, GC/alloc tuning (16/16 MB, 2 ms sweep slice, warm slabs, 16 KiB batch), nursery-lite, lazy <code>.buffer</code> + direct read, shared AHB and GPU fence. Flag-free logs confirm it: <code>WEBGL-SHARED: mode=shared-ahb</code>, <code>WEBGL-FENCE: on mode=gpu-wait</code>, <code>threshold=16</code>.</p>
+<p>Kill-switches are plain files in the app directory <code>/sdcard/Android/data/tech.tenlux.ladybird/files/</code>. Create a file (e.g. <code>adb shell touch …/js-jit-off.flag</code>) and restart Limes: flags are read once per process. Below is x500, 20 s window median; each switch was tested <strong>on its own</strong> in the prod build, with everything else left on.</p>
+<table class="perf">
+<thead><tr><th>Kill-switch</th><th>What it turns off</th><th>x500, fps</th></tr></thead><tbody>
+<tr><td>— (default)</td><td>everything on</td><td><strong>104–105</strong></td></tr>
+<tr><td><code>js-lazybuf-off.flag</code></td><td>lazy <code>.buffer</code> + direct read</td><td>90.0 (87.3–93.3)</td></tr>
+<tr><td><code>js-nursery-off.flag</code></td><td>the bump arena</td><td>86.9 (80.7–91.0)</td></tr>
+<tr><td><code>js-jit-off.flag</code></td><td>JIT (interpreter)</td><td>47.8 (46.9–49.7)</td></tr>
+<tr><td><code>webgl-fence-off.flag</code></td><td>GPU wait; shared AHB + <code>glFinish</code> remains</td><td>53.8 (48.8–57.9)</td></tr>
+<tr><td><code>webgl-shared-off.flag</code></td><td>shared AHB; full CPU path</td><td>34.8 (33.0–36.0)</td></tr>
+</tbody></table>
+<p><strong>The non-JIT build</strong> (<code>ENABLE_JS_JIT=OFF</code>, no prod defaults) is not broken and behaves as before: x500 with no flags — 28.3 (27.6–29.0); with the JS flag set turned on explicitly — 50.3 (48.6–50.6), no crashes, <code>ta-lazybuf-sem</code> 66/66. The 0.4.6 release builds are JIT builds.</p>
+<h3>How we tested it</h3>
+<table class="perf">
+<thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>ta-semantics</code></td><td><strong>57/57</strong> (JIT ON and OFF)</td></tr>
+<tr><td><code>ta-nursery-sem</code></td><td><strong>46/46</strong></td></tr>
+<tr><td><code>ta-lazybuf-sem</code></td><td><strong>66/66</strong> (cross-realm, FinalizationRegistry, all kinds, stress 2×60k + 20k)</td></tr>
+<tr><td><code>webgl-texbuf</code></td><td><strong>17/17</strong> (tex*/buffer*/uniform*, stress 40×, 0 mismatches)</td></tr>
+<tr><td><code>webgl-contextloss</code> (multi-canvas)</td><td><strong>11/11</strong>: 3 independent WebGL contexts, exact pixels, resize 160×120, a 4th 96×96 canvas</td></tr>
+<tr><td>WebGL correctness</td><td>anim, alpha pm1/pm0, preserve→CPU, resize: 60 allocations, 7 sizes, 0 fallbacks, <code>gpu_waits=2400</code>, <code>cpu_waits=0</code></td></tr>
+<tr><td>10-minute soak x500 (prod, no flags)</td><td>median <strong>104.9</strong>, mean 104.2, min 78.4, max 112.5, n=597; GC 4.3%; PSS <strong>149.8 MB</strong>; <strong>0 materialisations</strong>; 0 errors/crashes; <code>gpu_waits=63480</code>, <code>cpu=0</code>, <code>timeouts=0</code>, <code>fallbacks=0</code>; crash buffer empty</td></tr>
+</tbody></table>
+<p>Per-minute medians of the 10-minute soak: 105.1 / 105.2 / 105.1 / 104.8 / 104.2 / 104.7 / 105.1 / 104.0 / 104.2 / 104.9. It contains two short dips — 82.0 fps in minute 3 and 78.4 fps in minute 8; in total 3 seconds below 90 fps and 2 seconds below 85 out of 600. We do not call it “a steady 105 all the time”.</p>
+<p><strong>Real websites (prod, no flags; load + screenshot + OCR, no manual input):</strong> <code>tenlux.tech</code> (home, <code>/limes/</code> with a redirect from the old <code>/ladybird/</code>, <code>/tenlux/</code>, <code>/support/</code>), <code>en.wikipedia.org</code>, <code>threejs.org</code> (WebGL scene) render; PSS 143.8–157.5 MB. <code>vk.com</code> — 4 of 5 loads fine; once a transient “PAGE CRASHED” appeared, the next 4 loads were fine and it did not reproduce. <code>youtube.com</code> — slow first load: 2 runs showed a dark empty screen for 20–30 s; with 40 s and on repeats m.youtube.com rendered. It also reproduced with <code>js-jit-off</code> and with other off flags, so it does not look like a regression — but an unstable first YouTube load is a fact.</p>
+</section>
+<section>
+<h2>Known limitations</h2>
+<ul class="clean">
+<li><strong>One test benchmark on one device.</strong> <code>webgl3d</code>/<code>webgl3d-lab</code> on the Moto G60s, 16 s warm-up, 20 s windows. The scene is synthetic; numbers depend on the device, heat and background load, and will differ on other phones, in games and on heavy SPAs. We do not promise 60 fps on every site and do not compare ourselves with other browsers.</li>
+<li><strong>x500 in the 10-minute soak is not a perfectly flat 105.</strong> Two short dips (82.0 and 78.4 fps, 3 s below 90 out of 600). Median 104.9, mean 104.2, max 112.5.</li>
+<li><strong>Test262 and host tests were not run.</strong> A host <code>test-js</code> build needs a vcpkg checkout and a test262 checkout that are not present in this environment (blocker recorded in the report). Instead we ran extended on-device tests (57 + 46 + 66 + 17 + 11, stress and a 10-minute soak); they are strong but do not replace Test262. Next step: a host build/CI, Test262 (typedarray, ArrayBuffer, DataView, structuredClone, WeakRef, FinalizationRegistry, resizable) and a WebGL WPT subset.</li>
+<li><strong>WebGL context loss is not tested.</strong> <code>WEBGL_lose_context</code> is not implemented (<code>getExtension</code> → null) and the Compositor cannot be killed via <code>adb</code> (EPERM). Three contexts, resize and a 4th canvas were tested; loss/restore needs a separate dev hook.</li>
+<li><strong>No UI toggle yet:</strong> only kill-switch files in <code>files/</code> and a restart. That is the next step.</li>
+<li><strong>Memory.</strong> PSS in the 10-minute soak is 149.8 MB against 140.5 MB for the r9 baseline: <strong>+9.3 MB</strong> (the 5-minute lazy-stage soak was 151.9 MB, +11.4 MB). The causes are a TypedArray cell +56 B (storage + realm) and the arena; blocks 338 → 404. It can be squeezed later, as a separate task.</li>
+<li><strong>VK/YouTube and input.</strong> <code>vk.com</code> — 1 transient failure out of 5; YouTube — slow first load (also with the JIT off). Manual input and scrolling were not tested — load, screenshot and OCR only. The crash reporter cannot write in the sandbox (<code>fchmod: Permission denied</code>), so an empty crash buffer is weak evidence.</li>
+<li><strong>JIT.</strong> Only in the JIT build (<code>ENABLE_JS_JIT=ON</code>); the non-JIT build turns everything off by default and behaves as before. Time-to-tier-up was not measured separately. One documented <code>unsafe</code> block deriving <code>Vm</code> from the realm cell remains; cross-realm and the tests cover it, but formally this is not “safe Rust”.</li>
+<li><strong>WebGL path.</strong> <code>preserveDrawingBuffer=true</code> takes the CPU path; readback in fence mode uses <code>glFinish</code>; WebGL2 specifics, rotation and real context loss were not tested. Without the external semaphore there is CPU-wait or <code>glFinish</code> (slower, but correct).</li>
+<li><strong>0.4.5 limitations still apply:</strong> the Ozon antibot placeholder, no Widevine/DRM, extensions are signed Mozilla XPI only (no CRX/Chrome Web Store), translation requires GMS, PWA has no push/background sync/WebAPK, TenVault is read-only after confirmation. Details are in the 0.4.5 notes.</li>
+<li><strong>Unofficial build.</strong> Limes 0.4.6 is an unofficial build based on the Ladybird engine (BSD-2-Clause); it is not affiliated with the Ladybird Browser Initiative and is not an official Ladybird release.</li>
+</ul>
+</section>
+<section>
+<h2>Upgrade notes</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>limes-0.4.6-arm64.apk</code> — 93,018,513 bytes (88.7 MiB), versionName <code>0.4.6</code>, versionCode <strong>36</strong>, SHA-256 <code>43b789f5105992a5b1d7ba3bb47aa598d6f038a812b4cc5b63c9c099dc3bc0c9</code>. Built-in updater.</li>
+<li><strong>izzy build:</strong> <code>limes-0.4.6-izzy-arm64.apk</code> — 93,018,061 bytes (88.7 MiB), versionName <code>0.4.6-izzy</code>, versionCode <strong>1032</strong>, SHA-256 <code>06c7c2529a96c627fc7a55ac2483f75c8b9b8332844d16d2df046687085b919b</code>; <code>IZZY_BUILD=true</code>, no built-in updater, updates via F-Droid.</li>
+<li>Both builds are arm64, Android 11+ (minSdk 30, targetSdk 35), signed with the same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); the package <code>tech.tenlux.ladybird</code> is unchanged, so 0.4.6 installs over 0.4.5 with data kept.</li>
+<li><strong>Updater manifest:</strong> <code>https://tenlux.tech/limes/latest.json</code> (canonical) and <code>https://tenlux.tech/ladybird/latest.json</code> (legacy URL, kept working) point to 0.4.6 (versionCode 36).</li>
+<li><strong>What is inside:</strong> the 0.4.6 release builds are JIT builds with the production defaults; the whole set is on with no flags. Kill-switches live in <code>/sdcard/Android/data/tech.tenlux.ladybird/files/</code> and are read once per process.</li>
+<li><strong>Unofficial build:</strong> Limes 0.4.6 is an unofficial build based on the Ladybird engine (BSD-2-Clause). Not affiliated with the Ladybird Browser Initiative; not an official Ladybird release.</li>
+</ul>
+</section>
+<section><h2>Files and verification</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-arm64.apk">limes-0.4.6-arm64.apk</a> · 93,018,513 bytes (88.7 MiB) · versionName 0.4.6 · versionCode 36 · built-in updater · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-arm64.apk">GitHub</a> · SHA-256 <code>43b789f5105992a5b1d7ba3bb47aa598d6f038a812b4cc5b63c9c099dc3bc0c9</code></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-izzy-arm64.apk">limes-0.4.6-izzy-arm64.apk</a> · 93,018,061 bytes (88.7 MiB) · versionName 0.4.6-izzy · versionCode 1032 · separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/limes-0.4.6-izzy-arm64.apk">GitHub</a> · SHA-256 <code>06c7c2529a96c627fc7a55ac2483f75c8b9b8332844d16d2df046687085b919b</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; package <code>tech.tenlux.ladybird</code> (unchanged), same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); installs over 0.4.5 with data kept.</li>
+  <li>45 native libraries (same as 0.4.5); <code>assets/ladybird-assets.zip</code> is present in both builds; the APK grew from 87.7 to 88.7 MiB (new native code and the ANGLE patch).</li>
+  <li><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Not an official Ladybird release.</li></ul></section>
+<section><h2>Links</h2><ul class="clean">
+  <li><a href="/limes/en/">Limes main page</a> · <a href="/limes/release-0.4.5/en/">Limes 0.4.5 notes (archive)</a> · <a href="/limes/release-0.4.4/en/">Limes 0.4.4 notes (archive)</a> · <a href="/limes/release-0.4.3/en/">Limes 0.4.3 notes (archive)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.6">GitHub release v0.4.6</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.6/public-notes-ru.md">Full notes (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — unofficial build based on the Ladybird engine</span><span><a href="/limes/en/">← Limes</a></span></div></footer></main></body></html>
