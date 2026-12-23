@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.4.7 — Array 8× faster, GC for heavy pages, and a swipe that no longer opens links</title><meta name="description" content="Limes 0.4.7, released 24 December 2026: Array 8× faster in the local test on the Tecno (70.3 → 8.16 s), an adaptive GC ceiling for heavy pages, a swipe/flick fix so links no longer open while scrolling, and a WAM probe that skips retries on a busy main thread. Full-resolution WebGL, JIT and translation stay. Honest caveats: bitwise/built-in and WebGPU are not in 0.4.7; the GPUScore Overall was not re-measured. APK 93,014,585 bytes (88.7 MiB), versionCode 37.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.4.7/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.7/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.7/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.7/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.4.7 — Array 8× faster, GC for heavy pages, and a swipe that no longer opens links"><meta property="og:description" content="Limes 0.4.7, released 24 December 2026: Array 8× faster in the local test on the Tecno (70.3 → 8.16 s), an adaptive GC ceiling for heavy pages, a swipe/flick fix so links no longer open while scrolling, and a WAM probe that skips retries on a busy main thread. Full-resolution WebGL, JIT and translation stay. Honest caveats: bitwise/built-in and WebGPU are not in 0.4.7; the GPUScore Overall was not re-measured. APK 93,014,585 bytes (88.7 MiB), versionCode 37."><meta property="og:url" content="https://tenlux.tech/limes/release-0.4.7/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Limes 0.4.7 — Array 8× faster, GC for heavy pages, and a swipe that no longer opens links"><meta name="twitter:description" content="Limes 0.4.7, released 24 December 2026: Array 8× faster in the local test on the Tecno (70.3 → 8.16 s), an adaptive GC ceiling for heavy pages, a swipe/flick fix so links no longer open while scrolling, and a WAM probe that skips retries on a busy main thread. Full-resolution WebGL, JIT and translation stay. Honest caveats: bitwise/built-in and WebGPU are not in 0.4.7; the GPUScore Overall was not re-measured. APK 93,014,585 bytes (88.7 MiB), versionCode 37."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.4.7/en/">
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.4.7 (kept from release-0.4.5/0.4.6) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.4.7/en/" aria-current="page">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes//" lang="ru">Русский</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Release · 24 December 2026 · TenLux</div><h1>Limes 0.4.7<br>Array 8× faster, GC for heavy pages and a swipe that never clicks links</h1><p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Release of 24 December 2026. This is a focused release about three things that annoyed us most: slow arrays on heavy pages, a garbage collector that ran too often on large pages, and a swipe that sometimes opened a link instead of scrolling. In our local Array test on the Tecno (GPUScore-compatible) time dropped from 70.3 to 8.16 s — about 8.6× faster; on the Moto, from 50–82 to 10.79 s. The GC got an adaptive ceiling: on pages with 68–105 MB of live data it no longer wakes up every 16 MB. A slow swipe and a fast flick no longer click links, and a single tap still works. Everything from 0.4.6 (full-resolution WebGL, JIT, nursery-lite, lazy <code>.buffer</code>) and 0.4.5 is still here. <strong>Honest:</strong> bitwise/built-in are not accelerated in 0.4.7, WebGPU is not in this version yet, and the full GPUScore Overall was not re-measured — only the Array-test time and local checks.</p>
+<p class="sub" style="margin-top:12px"><strong>How we measured.</strong> Moto G60s (1080×2460, 120 Hz) and Tecno (Android 14; x500 reference is about 106 fps). The local Array test is <code>r17-search</code> / a GPUScore-compatible scenario (the same phases 4–5, N=3500) plus a local copy of the GPUScore Array test. The full GPUScore site was not run in this round, so <strong>the 0.4.7 Overall was not re-measured</strong> — only Array-test time and local checks. Swipes were driven with <code>adb shell input</code> on a page with 80 links and on Google search results. Numbers depend on the device and heat; this is not a promise for every site.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.7/limes-0.4.7-arm64.apk">Download APK (88.7 MiB, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.7/limes-0.4.7-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.7">GitHub release v0.4.7</a></div>
+<div class="stats"><div class="stat"><b>0.4.7</b><span>version</span></div><div class="stat"><b>37</b><span>versionCode (izzy 1033)</span></div><div class="stat"><b>93,014,585</b><span>bytes · arm64 · Android 11+</span></div><div class="stat"><b>c0617ebdf6e4…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>What's changed in 0.4.7</h2>
+<h3>At a glance</h3>
+<table class="perf">
+<thead><tr><th>What</th><th>0.4.6</th><th>0.4.7</th></tr></thead><tbody>
+<tr><td>Local Array test, Tecno</td><td>70.3 s</td><td><strong>8.16 s</strong> (×8.6)</td></tr>
+<tr><td>Local Array test, Moto</td><td>50–82 s</td><td><strong>10.79 s</strong></td></tr>
+<tr><td><code>p4</code> (array search), Moto</td><td>430 ms</td><td><strong>122 ms</strong> (Tecno 111 ms)</td></tr>
+<tr><td><code>p5</code> (<code>unshift</code>/splice/shift), Moto</td><td>141 ms</td><td><strong>7.7 ms</strong> (Tecno 7.0 ms)</td></tr>
+<tr><td>GC during Google scrolling, ~20 s, Moto</td><td>12 collections / 971 ms</td><td><strong>7 / 572 ms</strong></td></tr>
+<tr><td>x500, Moto / Tecno</td><td>104–105</td><td><strong>103.4 / 105.0</strong> and <strong>110.3 / 107.2</strong></td></tr>
+<tr><td>5-minute x500 soak, median</td><td>~105</td><td><strong>102.8</strong>, GC 4.1%</td></tr>
+<tr><td>Slow 4000 ms swipe over links</td><td><code>click=1</code></td><td><strong><code>click=0</code></strong>, scroll grows</td></tr>
+<tr><td>WAM <code>probe-timeout</code> on GPUScore</td><td>1–2</td><td><strong>0</strong></td></tr>
+</tbody></table>
+<h3>Array: splice, includes/lastIndexOf and unshift</h3>
+<p><strong>What it was.</strong> Phase 1 of the Array Test (Sieve of Eratosthenes) calls <code>candidates.splice(k, 1)</code> about 74,000 times on an array of roughly 85,000 elements. Our packed <code>splice</code> fast path moved the tail <strong>element by element</strong> — about <strong>1.8 billion moves per iteration</strong>, taking 19.7 s. Two more operations took the slow generic route: <code>includes</code> and <code>lastIndexOf</code> (generic <code>get</code>/<code>has_property</code> per element), and <code>unshift</code> (a generic <code>has_property</code> + <code>get</code> + <code>set</code> loop).</p>
+<p><strong>What we did:</strong></p>
+<ul class="clean">
+<li><strong><code>splice</code> → bulk move.</strong> The tail shift is now a single <code>core::ptr::copy</code> (overlapping ranges) with the tail cleared to <code>Value::EMPTY</code>. Phase 1: <strong>19.7 → 1.3–1.7 s</strong> (cold start 3.0 s) — 10–15× faster. The whole microbench: <strong>20.6 → 2.0–2.3 s</strong> (≈9×). For reference, Chrome 159 on the same Array test takes 2.6–2.9 s, so we are still slower — just no longer 20× slower.</li>
+<li><strong><code>includes</code> and <code>lastIndexOf</code> get packed fast paths.</strong> <code>includes</code> uses SameValueZero over a slice; <code>lastIndexOf</code> uses IsStrictlyEqual scanning from the end; the conditions match the already-fast <code>indexOf</code>. Holey, sparse and overridden arrays keep the old path — semantics are unchanged.</li>
+<li><strong><code>unshift</code> gets one <code>ptr::copy</code> to the right</strong> plus copying the arguments in; frozen/preventExtensions/non-writable length still take the generic path and throw TypeError.</li>
+</ul>
+<p><strong>Numbers (<code>r17-search</code>, N=3500, ms; “before” is 0.4.6 on the Moto):</strong></p>
+<table class="perf">
+<thead><tr><th>Operation</th><th>0.4.6, Moto</th><th>0.4.7, Moto</th><th>0.4.7, Tecno</th><th>Chrome 159, reference</th></tr></thead><tbody>
+<tr><td><code>includes</code> ×3500</td><td>162.6</td><td><strong>24.9</strong></td><td><strong>23.0</strong></td><td>—</td></tr>
+<tr><td><code>lastIndexOf</code> ×3500</td><td>189.7</td><td><strong>15.6</strong></td><td><strong>14.4</strong></td><td>—</td></tr>
+<tr><td><code>find</code> + <code>findIndex</code> ×1000</td><td>62.1</td><td>64.1</td><td>57.9</td><td>—</td></tr>
+<tr><td><strong>p4 total</strong></td><td><strong>430.4</strong></td><td><strong>122.2</strong></td><td><strong>111.4</strong></td><td>47</td></tr>
+<tr><td><code>unshift</code> ×500</td><td>126.5</td><td><strong>0.6</strong></td><td><strong>0.6</strong></td><td>—</td></tr>
+<tr><td><code>splice(s,1)</code> from the end ×350</td><td>8.2</td><td><strong>0.4</strong></td><td><strong>0.4</strong></td><td>—</td></tr>
+<tr><td><code>shift</code> ×500</td><td>0.7</td><td>0.6</td><td>0.5</td><td>—</td></tr>
+<tr><td><code>splice(mid,0,x)</code> ×200</td><td>5.7</td><td>5.8</td><td>5.3</td><td>—</td></tr>
+<tr><td><strong>p5 total</strong></td><td><strong>141.4</strong></td><td><strong>7.7</strong></td><td><strong>7.0</strong></td><td>3</td></tr>
+</tbody></table>
+<p><code>find</code>/<code>findIndex</code> (58–64 ms) are untouched in 0.4.7 — they are a JS implementation and need a native fast path or a JIT inline; left for next time. <code>splice(mid,0,…)</code> (5.3–5.8 ms) is also left as is.</p>
+<p><strong>Local GPUScore-compatible Array test:</strong> Tecno — <strong>70.3 → 8.16 s</strong> (×8.6), page start 1.0 s; Moto — <strong>50–82 → 10.79 s</strong> (×4.6–7.6), page start 19.9 → 2.47 s in r16 and 3.16 s in r17. Before the splice fix, the Array page start on the Moto took 19.9 s. In 0.4.6 the Moto Array test took 50–82 s depending on heat.</p>
+<p><strong>Semantics:</strong> the new <code>r17-array</code> — <strong>67/67</strong> on Moto and Tecno: <code>includes</code>/<code>lastIndexOf</code> (SameValueZero/NaN/−0/fromIndex/holes/sparse/array-like), <code>unshift</code> (many args, 12 args, holey/sparse, frozen/preventExtensions/non-writable length → TypeError, subclass, extra property, 3000+100). <code>splice</code> — <strong>55/55</strong>; <code>ta-semantics</code> 57/57, <code>ta-nursery-sem</code> 46/46, <code>ta-lazybuf-sem</code> 66/66, <code>webgl-texbuf</code> 17/17.</p>
+<p>Separately: the <code>TypeError: … appendChild on null "_timingsEl"</code> in GPUScore is a <strong>bug of the page itself</strong>, not ours. Chrome on the Moto shows exactly the same exception with the same stack (<code>_addTiming</code> → <code>startPhase</code>): in the top-level document <code>createDashboard()</code> returns early, while the real test runs in an iframe. We fixed nothing there — and it does not affect the result.</p>
+<h3>GC for heavy pages: a ceiling no lower than 2× live data</h3>
+<p><strong>What it was.</strong> In 0.4.6 the threshold was hard-fixed at 16/16 MB. That is right for x500 with ~187 KB live, but heavy pages have 20–105 MB live — so the GC fired every 16 MB, several times a second. On a Google page (Moto) over ~20 s of scrolling: 12 collections and 971 ms; on a heavy generic run on the Tecno: 462 collections and 74 s over 15.7 minutes, pauses up to 307 ms. Invisible on x500, very visible on heavy pages.</p>
+<p><strong>What we did.</strong> In <code>LibGC/Heap.cpp</code> the ceiling became <code>max(fixed_max, 2 × live_cell_bytes)</code>: the fixed maximum no longer pushes the budget below two live heaps (the same minimum growth factor the GC itself considers reasonable). For a small heap (x500, ~0.2 MB live) <code>2×live</code> is far below 16 MB — behaviour is unchanged. On heavy pages the threshold grows with live data.</p>
+<p><strong>Numbers:</strong></p>
+<ul class="clean">
+<li><strong>Moto, GPUScore, 130 s:</strong> threshold <strong>204 MB</strong>; <strong>99 collections / 3.79 s</strong> — <strong>2.9% of the time</strong> with <strong>1752 MB</strong> allocated; the last collection took 220 ms.</li>
+<li><strong>Google scroll, ~20 s, Moto:</strong> GC <strong>12 / 971 ms → 7 / 572 ms</strong>; threshold 16 → 40–43 MB. A single collection still takes ~100–160 ms (~21 MB of live data), so FPS in the short test did not change (39.8 → 39.1 — noise), but there are 1.5–2× fewer collections.</li>
+<li><strong>x500 is not broken:</strong> Moto <strong>103.4</strong> (90.3–109.3) and <strong>105.0</strong> (102.2–107.9); Tecno <strong>110.3</strong> (94.5–119.2) and <strong>107.2</strong> (85.4–117.2). That is within the normal 0.4.6 spread (104–105 on the Moto; Tecno reference ~106).</li>
+<li><strong>5-minute x500 soak, Moto:</strong> median <strong>102.8</strong>, mean 101.9, p5 94.9, min 2.0 (a short pause), max 111.2, n=296; GC 2379 collections, 12.45 s / 300 s = <strong>4.1%</strong>, threshold 16 MB, live 187 KB, last collection 5.3 ms; 0 lazybuf materialisations; 0 crashes.</li>
+</ul>
+<p><strong>The price.</strong> On heavy pages PSS can be higher by roughly <strong>100–150 MB</strong>, because collections are rarer. On the 8 GB Tecno that is fine; on devices with less memory it is worth watching. A single GC pause on a heavy page is still ~100–160 ms — the threshold changes the frequency, not the length of one pause.</p>
+<h3>Swipe and tap: why links opened and what we fixed</h3>
+<p><strong>What it was (P0).</strong> A slow swipe could open a link instead of scrolling; on release 0.4.6 it reproduced like this: <code>input swipe 540 1700 540 900 4000</code> on a page with 80 links → <code>click=1, link=13, scrollY=1312</code>. The causes were in touch handling:</p>
+<ul class="clean">
+<li>slop was measured <strong>between adjacent MOVE events</strong> (8 px), not from the touch-down point: a slow swipe moves in steps smaller than 8 px, so slop was never reached and UP was treated as a tap → <code>touchend</code> → LibWeb synthesised a <code>click</code>;</li>
+<li>after slop, <code>touchcancel</code> was sent only on the <strong>next</strong> MOVE (the engine's verdict arrives asynchronously); if there was only one MOVE or UP arrived earlier, it was <code>touchend</code> and a click again;</li>
+<li>a tap during inertia (within 1.2 s after scrolling) could send a synthetic tap onto a link that had already moved under the finger;</li>
+<li>pinch did not cancel the contact when it ended.</li>
+</ul>
+<p><strong>What we did:</strong></p>
+<ul class="clean">
+<li>slop is measured from <code>ACTION_DOWN</code> (<code>downX/downY</code>), not between MOVE events;</li>
+<li>if the finger went beyond slop, UP is a <strong>swipe</strong>, not a tap: we send <code>touchcancel</code> (never <code>touchend</code>) and flush the accumulated wheel/fling; for a short fast swipe where the verdict has not arrived yet, the flush is sent directly;</li>
+<li>a fast flick that on the Tecno arrives as <strong>DOWN + UP with no MOVE at all</strong> is also a swipe: on ACTION_UP we check whether the finger is still within slop of the down point (follow-up <code>8fcbd16d8be</code>);</li>
+<li>a tap during active inertia does not click (it stops the fling);</li>
+<li>pinch UP → <code>touchcancel</code>; a single tap on a link works as before.</li>
+</ul>
+<p><strong>Regression matrix (r17, Moto and Tecno):</strong></p>
+<table class="perf">
+<thead><tr><th>Gesture</th><th>0.4.6</th><th>0.4.7</th></tr></thead><tbody>
+<tr><td>Slow 4000 ms swipe (800 px)</td><td><code>click=1</code> (link=13)</td><td><strong><code>click=0</code></strong>, scroll grows</td></tr>
+<tr><td>Slow 1500 ms swipe</td><td>borderline</td><td><strong><code>click=0</code></strong>, scroll grows</td></tr>
+<tr><td>Normal 300 ms swipe</td><td><code>click=0</code></td><td><strong><code>click=0</code></strong>, scroll grows</td></tr>
+<tr><td>60 ms flick with no MOVE (Tecno quirk)</td><td>clicked before the follow-up</td><td><strong><code>click=0</code></strong>, scroll 0 → 433</td></tr>
+<tr><td>120 ms flick + tap during inertia</td><td>could click</td><td><strong><code>click=0</code></strong>, scroll grows</td></tr>
+<tr><td>Single tap on a link</td><td><code>click=1</code></td><td><strong><code>click=1</code></strong> ✓</td></tr>
+</tbody></table>
+<p><strong>Google results.</strong> Tecno: a series of slow and normal swipes, flick + tap during inertia — <strong>no navigation at all</strong>; then a tap on a result opened <code>club.dns-shop.ru</code> (confirmed by the manifest probe). Moto: swipes did not leave the page, a tap on the result area worked (an EtchDroid app card from the results opened; the URL was not checked). FATAL/ANR — 0.</p>
+<p><strong>Pinch was not tested on a device:</strong> <code>adb input</code> cannot do two fingers. The code now sends <code>touchcancel</code> when pinch ends, but it needs a manual two-finger check on the Moto/Tecno. The branch for pages that handle <code>touchmove</code> themselves (maps, sliders) is unchanged.</p>
+<h3>WAM probe: no retries when the main thread is busy</h3>
+<p><strong>What it was.</strong> On a heavy page the manifest probe queues behind a busy main thread, answers late and times out at 8 s; after “none” the engine repeated it twice (at 1.2 and 2.8 s), producing <code>probe-timeout</code> and extra probes in the logs while barely affecting page start. The probe is <code>querySelectorAll</code> + a manifest fetch — milliseconds of work; the problem was the busy thread.</p>
+<p><strong>What we did.</strong> If a “none” answer arrives later than <strong>800 ms</strong> after the probe started (the main thread was busy), no further probes are scheduled. On fast pages (answers in single-digit milliseconds) both retries are kept. The auto-probe after a URL change moved from 900 to 1500 ms, giving a heavy page a chance to reach <code>on_load_finish</code>, which starts the probe on a free thread. The <code>ok</code>/<code>none</code>/<code>error</code> logic and the PWA manifest are unchanged.</p>
+<p><strong>Numbers:</strong></p>
+<ul class="clean">
+<li>GPUScore, Moto: <code>probe-timeout</code> — <strong>0</strong> (was 1–2 on array); <strong>9 probes over 130 s</strong> versus <strong>18 over 150 s</strong> in r16. <code>array</code> — <code>none</code> after 3.1 s, no retry; <code>built-in</code> — <code>none</code> after 3.8 s, no retry; fast <code>bitwise</code>/<code>webgl</code> keep their retries.</li>
+<li>GPUScore, Tecno: <code>probe-timeout</code> — <strong>0</strong>, 8 probes in total; <code>array</code> — <code>none</code> after 1.0 s, <code>built-in</code> after 3.2 s, both without retries; <code>bitwise</code>/<code>webgl</code> keep retries.</li>
+<li>Smoke: <code>tenlux.tech/limes</code> — <code>none</code> with retries <code>0/1/2</code> (as before); <code>en.wikipedia.org</code> — <code>ok</code>, manifest “Wikipedia”. PWA/manifest are not broken.</li>
+</ul>
+<h3>What else we tested</h3>
+<table class="perf">
+<thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>r17-array</code></td><td><strong>67/67</strong> (Moto and Tecno)</td></tr>
+<tr><td><code>splice-test</code></td><td><strong>55/55</strong></td></tr>
+<tr><td><code>ta-semantics</code> / <code>ta-nursery-sem</code> / <code>ta-lazybuf-sem</code> / <code>webgl-texbuf</code></td><td><strong>57/57</strong>, <strong>46/46</strong>, <strong>66/66</strong>, <strong>17/17</strong></td></tr>
+<tr><td>Swipe matrix + Google</td><td>Moto and Tecno: swipes do not click, a single tap clicks (see above)</td></tr>
+<tr><td>x500</td><td>Moto 103.4 / 105.0; Tecno 110.3 / 107.2</td></tr>
+<tr><td>5-minute x500 soak (Moto)</td><td>median 102.8; GC 4.1%; 0 materialisations; 0 crashes</td></tr>
+<tr><td>Crashes/ANR/WebContent deaths</td><td><strong>0</strong> in all runs (GPUScore, swipes, Google, soak, TA)</td></tr>
+</tbody></table>
+<h3>What is not in 0.4.7</h3>
+<ul class="clean">
+<li><strong>Bitwise and Built-in are not accelerated.</strong> Bitwise — 7.8–11.6 s (Chrome reference 0.87 s): <code>OPS[i](…)</code> are indirect calls; the JIT goes through a generic call helper with no inline cache. Built-in — 38–59 s (reference 17.8 s): the inline IIFE contains <code>try/catch</code>, the JIT refuses the whole function and it runs in the interpreter. That is 0.4.8+ work: call IC/inlining and <code>catch</code> support (landing pads, unwind) — weeks, not a tweak.</li>
+<li><strong><code>find</code>/<code>findIndex</code></strong> — 58–64 ms, untouched (needs a native fast path or a JIT inline).</li>
+<li><strong>No WebGPU yet.</strong> The GPUScore WebGPU test is Skipped; there are no WebGPU changes in 0.4.7.</li>
+<li><strong>The full GPUScore 0.4.7 Overall was not re-measured</strong> — there was no time for a complete run; we have Array-test time and local checks.</li>
+</ul>
+</section>
+<section>
+<h2>Known limitations</h2>
+<ul class="clean">
+<li><strong>“×8” is the local Array test on the Tecno.</strong> 70.3 → 8.16 s (×8.6), GPUScore-compatible scenario; on the Moto — 50–82 → 10.79 s. The full 0.4.7 Overall was not captured, and on other sites the gain depends on how much <code>splice</code>/<code>includes</code>/<code>lastIndexOf</code>/<code>unshift</code> they use. We are still slower than the Chrome 159 reference on p4 (122 vs 47 ms), p5 (7.7 vs 3 ms), the Array test (10.8 vs 2.6–2.9 s), bitwise (7.8–11.6 vs 0.87 s) and built-in (38–59 vs 17.8 s).</li>
+<li><strong>Bitwise/built-in are not in 0.4.7.</strong> JIT call IC/inlining and <code>try/catch</code> are 0.4.8+; <code>find</code>/<code>findIndex</code> (58–64 ms) and <code>splice(mid,0,…)</code> (5.3–5.8 ms) are left for later too.</li>
+<li><strong><code>_timingsEl</code> is a GPUScore page bug, not the engine.</strong> The same exception reproduces in Chrome 159 on the Moto with the same stack; the real test runs in an iframe.</li>
+<li><strong>GC:</strong> on heavy pages PSS can be higher by ~100–150 MB; a single collection still takes ~100–160 ms; FPS in the short 20-second Google scroll test did not change within noise. A long generic run (Vue/React) on the Tecno with the adaptive threshold was not measured separately — the ~180–210 MB threshold remains an expectation; the 10-minute soak was not repeated this round, we have a 5-minute one.</li>
+<li><strong>Swipe/pinch:</strong> pinch was not tested on a device (<code>adb input</code> cannot do two fingers) — only the <code>touchcancel</code> on pinch end in code; a manual check is needed. A tap on Google on the Moto opened an EtchDroid app card (URL not checked; on the Tecno the navigation was confirmed). The branch for pages with their own <code>touchmove</code> (maps, sliders) is unchanged. Swipe tests are automated <code>adb input</code>, not human gestures.</li>
+<li><strong>WAM:</strong> a heuristic; retries on fast pages are kept, manifest/PWA behaviour is unchanged. Smoke covered <code>tenlux.tech/limes</code> and <code>en.wikipedia.org</code>; the full PWA install flow was not re-tested this round.</li>
+<li><strong>Test262/host tests were not run</strong> (as in 0.4.6: no host build); on-device semantics is 67 + 55 + 57 + 46 + 66 + 17, which does not replace Test262.</li>
+<li><strong>No WebGPU</strong> (Skipped); <strong>Overall 0.4.7 was not re-measured</strong>; no 10-minute soak (5-minute only).</li>
+<li><strong>Functional limitations of 0.4.5/0.4.6 remain:</strong> Ozon antibot placeholder, no Widevine/DRM, extensions are signed Mozilla XPI only, translation requires GMS, PWA without push/background sync/WebAPK, TenVault is read-only after confirmation. Full-resolution WebGL, JIT, GC tuning, nursery-lite and lazy <code>.buffer</code> from 0.4.6 are preserved — no x500/soak regressions found.</li>
+<li><strong>Unofficial build.</strong> Limes 0.4.7 is an unofficial build based on the Ladybird engine (BSD-2-Clause); not affiliated with the Ladybird Browser Initiative and not an official Ladybird release.</li>
+</ul>
+</section>
+<section>
+<h2>Upgrade notes</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>limes-0.4.7-arm64.apk</code> — 93,014,585 bytes (88.7 MiB), versionName <code>0.4.7</code>, versionCode <strong>37</strong>, SHA-256 <code>c0617ebdf6e4a1606b553276cf440e4db5676de2e9db129c5436892a0b98aeea</code>. Built-in updater.</li>
+<li><strong>izzy build:</strong> <code>limes-0.4.7-izzy-arm64.apk</code> — 93,014,125 bytes (88.7 MiB), versionName <code>0.4.7-izzy</code>, versionCode <strong>1033</strong>, SHA-256 <code>889b2b666eeacc47f3d8248a63f99c6aa1132f948c444f0e2ad8527a60f050b6</code>; <code>IZZY_BUILD=true</code>, no built-in updater, updates via F-Droid.</li>
+<li>Both builds are arm64, Android 11+ (minSdk 30, targetSdk 35), signed with the same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); package <code>tech.tenlux.ladybird</code> is unchanged, so 0.4.7 installs over 0.4.6 with data kept.</li>
+<li><strong>Updater manifest:</strong> <code>https://tenlux.tech/limes/latest.json</code> (canonical) and <code>https://tenlux.tech/ladybird/latest.json</code> (legacy URL, kept working) point to 0.4.7 (versionCode 37).</li>
+<li><strong>What is inside:</strong> 0.4.7 release builds are JIT builds with the 0.4.6 production defaults; there are no new user settings or flags: the swipe fix and the WAM heuristic are always on. Sources: branch <code>release/0.4.7</code>, commit <code>83a5f8ecfa8e01b040567675bd5217b6275c07f1</code>.</li>
+<li><strong>Unofficial build:</strong> Limes 0.4.7 is an unofficial build based on the Ladybird engine (BSD-2-Clause). Not affiliated with the Ladybird Browser Initiative; not an official Ladybird release.</li>
+</ul>
+</section>
+<section><h2>Files and verification</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.7/limes-0.4.7-arm64.apk">limes-0.4.7-arm64.apk</a> · 93,014,585 bytes (88.7 MiB) · versionName 0.4.7 · versionCode 37 · built-in updater · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.7/limes-0.4.7-arm64.apk">GitHub</a> · SHA-256 <code>c0617ebdf6e4a1606b553276cf440e4db5676de2e9db129c5436892a0b98aeea</code></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.7/limes-0.4.7-izzy-arm64.apk">limes-0.4.7-izzy-arm64.apk</a> · 93,014,125 bytes (88.7 MiB) · versionName 0.4.7-izzy · versionCode 1033 · separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.7/limes-0.4.7-izzy-arm64.apk">GitHub</a> · SHA-256 <code>889b2b666eeacc47f3d8248a63f99c6aa1132f948c444f0e2ad8527a60f050b6</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; package <code>tech.tenlux.ladybird</code> (unchanged), same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); installs over 0.4.6 with data kept.</li>
+  <li>45 native libraries (same as 0.4.6); <code>assets/ladybird-assets.zip</code> is present in both builds; the APK is practically the same size as 0.4.6: 88.7 MiB (93,014,585 vs 93,018,513 bytes).</li>
+  <li><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Not an official Ladybird release.</li></ul></section>
+<section><h2>Links</h2><ul class="clean">
+  <li><a href="/limes/en/">Limes main page</a> · <a href="/limes/release-0.4.6/en/">Limes 0.4.6 notes (archive)</a> · <a href="/limes/release-0.4.5/en/">Limes 0.4.5 notes (archive)</a> · <a href="/limes/release-0.4.4/en/">Limes 0.4.4 notes (archive)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://tenlux.tech/limes/lab/">Limes Bench — public tests and benchmarks (WebGL, TypedArray, Array, GPUScore)</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.7">GitHub release v0.4.7</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.7/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.7/public-notes-ru.md">Full notes (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — unofficial build based on the Ladybird engine</span><span><a href="/limes/en/">← Limes</a></span></div></footer></main></body></html>
