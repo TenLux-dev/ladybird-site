@@ -188,14 +188,44 @@ a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 <li><strong>Неофициальная сборка:</strong> Limes 0.5.0 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative.</li>
 </ul>
 </section>
-<section><h2>Файлы и проверка</h2><ul class="clean">
+<section><h2>Файлы и проверка</h2><!-- gh-fallback-applied --><p style="margin:10px 0 14px;padding:10px 14px;border:1px solid #3a4258;border-radius:10px;background:#161c2b;font-size:14px;line-height:1.45;color:#c9cfdd">GitHub может не открываться с мобильного интернета. Все файлы зеркалированы на сайте: кнопки «Скачать APK» выше ведут на tenlux.tech; если ссылка на GitHub не отвечает, она автоматически переключится на зеркало сайта.</p><ul class="clean">
   <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.0/limes-0.5.0-arm64.apk">limes-0.5.0-arm64.apk</a> · 95 182 993 Б (90,8 МиБ) · versionName 0.5.0 · versionCode 40 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.0/limes-0.5.0-arm64.apk">GitHub</a> · SHA-256 <code>9ecfabe808e659312b6b2c77cefeacb55bfdfd658d03fe109c5fbbca12fe1222</code></li>
   <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.0/limes-0.5.0-izzy-arm64.apk">limes-0.5.0-izzy-arm64.apk</a> · 95 182 521 Б (90,8 МиБ) · versionName 0.5.0-izzy · versionCode 1036 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.0/limes-0.5.0-izzy-arm64.apk">GitHub</a> · SHA-256 <code>c40964e6ccec85a59147c2c3e671345c978def00d07576148556c48c565f3305</code></li>
   <li>Android 11+ (minSdk 30, targetSdk 35), arm64; пакет <code>tech.tenlux.ladybird</code> (не изменился), тот же сертификат TenLux (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); ставится поверх 0.4.9 с сохранением данных.</li>
   <li>0.5.0 — первый релиз с WebGPU zero-copy: настоящий <code>getContext("webgpu")</code> рисует 3D-канвас через GPU-текстуру напрямую в слой композитора; 3D-куб, текстуры/сэмплеры, readback, два канваса, авто-режим без флагов, error scopes и <code>device.lost</code>/<code>destroy()</code>; внутри все ускорения 0.4.9 и 5 cherry-pick'ов upstream 2026.52. Это упрощённый WebGPU-слой, не полный спек. Изменения 0.4.9 и 0.4.8 включены.</li>
   <li><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Не официальный релиз Ladybird.</li></ul></section>
 <section><h2>Ссылки</h2><ul class="clean">
+  <li><a href="/limes/demos/webgpu/">WebGPU-демо: 3D-куб, два канваса, I6 — открыть в Limes 0.5.0</a></li>
   <li><a href="/limes/">Главная страница Limes</a> · <a href="/limes/release-0.4.9/">Заметки Limes 0.4.9 (архив)</a> · <a href="/limes/release-0.4.8/">Заметки Limes 0.4.8 (архив)</a> · <a href="/limes/release-0.4.7/">Заметки Limes 0.4.7 (архив)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
   <li><a href="https://tenlux.tech/limes/lab/">Limes Bench — публичные тесты и замеры (WebGL, TypedArray, Array, GPUScore)</a></li>
   <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.0">GitHub-релиз v0.5.0</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.0/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.0/public-notes-ru.md">Полные заметки (RU)</a></li></ul></section>
-<footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird</span><span><a href="/limes/">← Limes</a></span></div></footer></main></body></html>
+<footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird</span><span><a href="/limes/">← Limes</a></span></div></footer></main><script>
+(function () {
+  function mirrorFor(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (u.hostname !== 'github.com' || u.pathname.indexOf('/TenLux-dev/ladybird-site/releases/download/') !== 0) return null;
+      var f = u.pathname.split('/').pop();
+      if (/^limes-.*\.apk$/.test(f)) return '/limes/download/' + f;
+      if (f === 'changelog.json') return '/limes/changelog.json';
+      if (f === 'public-notes-ru.md') return '/limes/public-notes-ru.md';
+    } catch (e) {}
+    return null;
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="github.com/TenLux-dev/ladybird-site/releases/download/"]') : null;
+    if (!a) return;
+    var mirror = mirrorFor(a.href);
+    if (!mirror) return;
+    var href = a.href;
+    ev.preventDefault();
+    var done = false;
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { if (!done) { done = true; ctl.abort(); location.href = mirror; } }, 2500);
+    fetch(href, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: ctl.signal, redirect: 'follow' })
+      .then(function () { if (!done) { done = true; clearTimeout(timer); location.href = href; } })
+      .catch(function () { if (!done) { done = true; clearTimeout(timer); location.href = mirror; } });
+  }, true);
+})();
+</script>
+</body></html>
