@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.5.1: 6-thread updater, markdown and Q4 JIT callbacks</title><meta name="description" content="Limes 0.5.1: faster updater (6 threads, resume, mirrors, MB/s and ETA), markdown in What's new and Q4 JIT callbacks — map(String) −80%.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.5.1/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.5.1/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.5.1/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.5.1/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.5.1: 6-thread updater, markdown and Q4 JIT callbacks"><meta property="og:description" content="Limes 0.5.1: faster updater (6 threads, resume, mirrors, MB/s and ETA), markdown in What's new and Q4 JIT callbacks — map(String) −80%."><meta property="og:url" content="https://tenlux.tech/limes/release-0.5.1/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ru_RU"><meta property="article:published_time" content="2026-12-25">
+<meta property="og:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Limes 0.5.1 — WebGPU zero-copy 3D in the Android browser">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Limes 0.5.1: 6-thread updater, markdown and Q4 JIT callbacks"><meta name="twitter:description" content="Limes 0.5.1: faster updater (6 threads, resume, mirrors, MB/s and ETA), markdown in What's new and Q4 JIT callbacks — map(String) −80%."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.5.1/en/"><meta name="twitter:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta name="twitter:image:alt" content="Limes 0.5.1 — WebGPU zero-copy 3D in the Android browser">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Limes 0.5.1 — faster updater, readable What's new and Q4 JIT callbacks", "description": "Limes 0.5.1: faster updater (6 threads, resume, mirrors, MB/s and ETA), markdown in What's new and Q4 JIT callbacks — map(String) −80%.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "en", "author": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "mainEntityOfPage": "https://tenlux.tech/limes/release-0.5.1/en/", "about": {"@type": "SoftwareApplication", "name": "Limes", "softwareVersion": "0.5.1", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Limes", "item": "https://tenlux.tech/limes/en/"}, {"@type": "ListItem", "position": 2, "name": "Releases", "item": "https://tenlux.tech/limes/release-0.5.1/en/"}]}]}</script>
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.4.8 (kept from release-0.4.5/0.4.6) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.5.1/en/" aria-current="page">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes/release-0.5.1/" lang="ru">Русский</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Release · 25 December 2026 · TenLux</div><h1>Limes 0.5.1 — faster updater, readable What's new and Q4 JIT callbacks</h1><p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Release of 25 December 2026. <strong>Limes 0.5.1 is a patch release for Limes 0.5.0</strong>: the built-in updater now downloads with <strong>six parallel HTTP Range streams</strong> (resume from <code>.part</code> files, single-stream fallback), tries mirrors from <code>latest.json</code> with SHA-256 per candidate, and shows speed in <strong>MB/s</strong>, ETA and MB (10⁶): 11.51 MB/s vs 2.06 MB/s on a throttled 2 MB/s-per-connection stand (×5.6), 22.45 s vs 23.36 s on the real Moto→tenlux channel (0–2× — the real-channel gain depends on the network). “What's new” and the update description render <code>**bold**</code>, <code>`code`</code> and <code>*italic*</code>. The <strong>Q4 JIT slice</strong> speeds up built-in callbacks: <code>map(String)</code> 69.9 → 13.8 ms (−80%, ~5×), <code>filter(Boolean)</code> −79%, <code>map(Number)</code> −69%; user-defined callbacks are unchanged, and <code>Call:1→0</code> (r35/r41) is not claimed. Test262 JIT: 53,530 / 579 / 2 / 0, 0 per-file diffs; x500 104.6 / 104.3 / 104.5; Built-in median 25.3 s. WebGPU and the 0.4.9 performance work from 0.5.0 are included. <strong>Honest:</strong> Q4 applies to inlined built-in callbacks only; the updater gain on the real channel is 0–2×; izzy was checked on the Moto (ROUND45: WebGPU auto cube, readback MATCH, rAF 119–120 fps, x500 105.0, 0 crashes; standalone install/F-Droid not tested); the Tecno was not touched. Android browser on the Ladybird engine — no Chromium.</p>
+<p class="sub" style="margin-top:12px"><strong>How we measured.</strong> Moto G60s (Mali-G76 MC4, 1080×2460, 120 Hz), JIT ON, production defaults. Updater — real Moto→tenlux channel (0.5.1 testurl build; baseline — 0.5.0) and local throttled stands at 2 MiB/s per connection (Range and non-Range); resume — on a debug build. Q4 — same-session A/B on the Moto; Test262 — full tc39/test262 on the host LibJS build with JIT; V3-QA — independent verification of the candidate. The Tecno was not touched; EN locale and the izzy updater were not tested separately.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.1/limes-0.5.1-arm64.apk">Download APK (95.2 MB, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.1/limes-0.5.1-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.1">GitHub release v0.5.1</a></div>
+<div class="stats"><div class="stat"><b>0.5.1</b><span>version</span></div><div class="stat"><b>41</b><span>versionCode (izzy 1037)</span></div><div class="stat"><b>95,188,321</b><span>bytes · arm64 · Android 11+</span></div><div class="stat"><b>f0642d8c051f…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>What's changed in 0.5.1</h2>
+<h3>At a glance</h3>
+<table class="perf">
+<thead><tr><th>What</th><th>0.5.0</th><th>0.5.1</th></tr></thead><tbody>
+<tr><td>Updater, local 2 MiB/s-per-connection stand</td><td>2.06 MB/s (single)</td><td><strong>11.51 MB/s (6 threads, ×5.6)</strong></td></tr>
+<tr><td>Updater, real Moto→tenlux</td><td>23.36 s (~4.07 MB/s)</td><td><strong>22.45 s / 4.24 MB/s</strong> (also 16.01 / 5.94 and 11.94 / 7.97)</td></tr>
+<tr><td>Progress</td><td>% only</td><td><strong>% · MB/s · ~N s left · downloaded / total MB (10⁶)</strong></td></tr>
+<tr><td>“What's new” / update description</td><td>plain lines</td><td><strong>bold, mono, italic, bold+code</strong></td></tr>
+<tr><td>Q4: <code>map(String)</code> / <code>filter(Boolean)</code> / <code>map(Number)</code></td><td>69.9 / 74.0 / 82.2 ms</td><td><strong>13.8 / 15.6 / 25.8 ms (−80% / −79% / −69%)</strong></td></tr>
+<tr><td>x500, Moto</td><td>103.8 (median)</td><td><strong>104.6 / 104.3 / 104.5</strong></td></tr>
+<tr><td>Built-in Objects ×6</td><td>24.4–28.2 s</td><td><strong>24,370–27,527 ms, median 25,345, all ≤28 s</strong></td></tr>
+<tr><td>Test262 JIT</td><td>53,530 / 579 / 2 / 0</td><td><strong>53,530 / 579 / 2 / 0, per-file diff 0</strong></td></tr>
+</tbody></table>
+<h3>Updater: six threads, resume, mirrors, MB/s and ETA</h3>
+<p><strong>How it downloads.</strong> <code>probe</code>: <code>HEAD</code> (Accept-Ranges/Content-Length); if that gives nothing — <code>GET Range: bytes=0-0</code> (<code>206</code> + <code>Content-Range: bytes 0-0/total</code>); otherwise a single stream. With Range and size ≥4 MB — <code>THREADS=6</code>: chunks <code>total/n</code> go to <code>ladybird-download.tmp.part&lt;i&gt;</code>, <code>Range: bytes=start+have-end</code>. <strong>Resume:</strong> <code>have = partFile.length()</code>, continue from <code>base+have</code>; <code>partinfo</code> (<code>total|mod|sha</code>) resets parts when the manifest changes. Up to <strong>3 retries</strong> per chunk with backoff, <code>Content-Range</code> and length checks; on error — <code>shutdownNow</code>, parts are cleaned, <strong>fallback to a single stream</strong>; then merge, length check and SHA-256.</p>
+<p><strong>Mirrors.</strong> <code>candidateUrls = [update.url] + update.mirrors</code> (dedupe). For each candidate: download → verify <strong>SHA-256</strong>; error/mismatch — clean up and try the <strong>next URL</strong>; all failed — error. SHA mismatch → toast “Обновление повреждено” (update corrupted), the file is deleted, the installer does not open. <code>mirrors</code> are read from <code>latest.json</code> (top-level, <code>apk</code>, <code>izzy</code>); an old manifest without mirrors works. In 0.5.1 <code>url</code> is the site primary (<code>https://tenlux.tech/limes/download/…</code>), <code>apk.mirrors</code> is the GitHub asset.</p>
+<p><strong>Progress.</strong> Speed — a 0.5 s window (in parallel, from a shared <code>AtomicLong</code>), ETA = <code>ceil(remain/speed)</code>; line: <code>42% · 2.42 MB/s · ~18 s left · 38.2 / 95.2 MB</code>. <strong>MB = 10⁶</strong> (not MiB); speed below 10 MB/s — two decimals, above — one; updates every 0.5 s, the final one — 100% and “verifying”. Average speed goes to logcat only; on resume it is total/attempt time and is inflated (log, not UI).</p>
+<p><strong>Measurements (MB = 10⁶):</strong></p>
+<table class="perf">
+<thead><tr><th>Scenario</th><th>Result</th></tr></thead><tbody>
+<tr><td>A. Real primary (tenlux, 95,182,993 B), 6 threads</td><td><strong>22.45 s → 4.24 MB/s</strong>, SHA ok</td></tr>
+<tr><td>B. primary 404 → <code>mirrors[0]</code> (tenlux)</td><td><strong>16.01 s → 5.94 MB/s</strong>, SHA ok</td></tr>
+<tr><td>A′. Real primary, another run</td><td>11.94 s → 7.97 MB/s</td></tr>
+<tr><td>G. Old 0.5.0, single stream, same tenlux</td><td><strong>23.36 s</strong> (~4.07 MB/s) — baseline</td></tr>
+<tr><td>E. Local Range, 2 MiB/s per connection, 6 threads</td><td><strong>8.27 s → 11.51 MB/s</strong></td></tr>
+<tr><td>F. Local no Range, 2 MiB/s, single stream</td><td><strong>46.27 s → 2.06 MB/s</strong></td></tr>
+<tr><td>H. Resume: kill after 3.4 s, 6 parts = 41,418,752 B</td><td>restart → <strong>finished in 4.80 s</strong>, SHA ok</td></tr>
+<tr><td>C. Bad SHA in the manifest</td><td>~11.9 s → <code>SHA-256 mismatch</code> → toast “update corrupted”, file deleted, no installer</td></tr>
+</tbody></table>
+<p><strong>Honestly:</strong> ×5.6 is the local stand where each socket is capped at 2 MiB/s. On the real Moto→tenlux channel the total is ~4–8 MB/s and six threads give <strong>0–2×</strong> (22.45 / 16.01 / 11.94 s vs 23.36 s single) — it depends on the network and server. Resume was tested on a <strong>debug</strong> build (release is not debuggable); the release logic is the same, but it is worth a real post-release check. Full installation was not confirmed: we verified “up to the installer” — download → SHA → <code>install()</code>/system permission screen. Reverse mirror order was not tested; EN locale was not tested; the izzy build disables the updater (<code>IZZY_BUILD</code>).</p>
+<h3>Markdown in “What's new” and the update description</h3>
+<p><code>LucentDialogs.kt</code> (+100/−1): the shared <code>changelogSheet()</code> (update sheet, “What's new” from <code>assets/changelog.json</code>, check from settings) renders lines via <code>changelogMarkdown</code>/<code>changelogBullet</code>: <code>**bold**</code> → bold, <code></code> <code>code</code> <code></code> → monospace, <code>*italic*</code> → italic, <code>**bold </code>code<code>**</code> → bold+mono, <code>*a **b** c*</code> → italic with bold inside; lines without markup are as before (plain TextView, “•  ” prefix and wrapping untouched). Inside <code></code> <code>code</code> <code></code> markup is literal; unclosed markers and a lone <code>*</code> (“2 * 3”) stay text; <code>****</code> produces no span; <code>***</code> and bold-in-bold are not supported.</p>
+<p>Verified on the testurl build (vc42): screenshot <code>round44/shots/md1-update-sheet.png</code> — bold heading, mono code, bold+mono, italic+bold, a plain line with “•  ”; ui_dump confirms no <code>**</code> or <code></code> <code> </code><code> in the text; **0 crashes**; the parser also passed a mirrored Python test (10 cases). The live sheet on the release 0.5.1 APK was not shown: production </code>latest.json<code> was 0.5.0/vc40 &lt; vc41; after 0.5.1 is published it becomes current. EN locale was not tested; a separate “What's new” run from </code>assets/changelog.json<code> was not done — it is the same </code>changelogSheet()`.</p>
+<h3>Q4 / JIT callbacks: a minimal slice</h3>
+<p>0.5.1 includes a <strong>minimal Q4 slice</strong> (not the whole wave): 9 commits + the pilot floor on top of the 0.5.1 base, <strong>47 files, +4502/−491</strong> (Q4 delta; 51 files, +4541/−548 with the floor), only <code>Libraries/LibJS/**</code> and <code>Tests/LibJS/**</code> (+ <code>JIT/ARCHITECTURE.md</code>). The merge of <code>perf/jitcb3-050</code> into <code>feat/0.5.1-q4</code> had no conflicts. Pilot Intrinsics (Map/TypedArray) + <code>c30 → b71 → 469 → afa5</code>; <strong>afa5</strong> calls the callback of an inlined builtin like a known callee.</p>
+<p><strong>Same-session A/B on the Moto (0.5.1 base → Q4 candidate, release, JIT):</strong></p>
+<table class="perf">
+<thead><tr><th>Call</th><th>0.5.1</th><th>Q4</th><th>Δ</th></tr></thead><tbody>
+<tr><td><code>map(String)</code></td><td>69.9 ms</td><td><strong>13.8 ms</strong></td><td><strong>−80% (~5×)</strong></td></tr>
+<tr><td><code>filter(Boolean)</code></td><td>74.0 ms</td><td><strong>15.6 ms</strong></td><td><strong>−79%</strong></td></tr>
+<tr><td><code>map(Number)</code></td><td>82.2 ms</td><td><strong>25.8 ms</strong></td><td><strong>−69%</strong></td></tr>
+</tbody></table>
+<p><strong>Honestly:</strong> the win is for <code>String</code>/<code>Boolean</code>/<code>Number</code> callbacks of built-in <code>map</code>/<code>filter</code>; <strong>user-defined callbacks are unchanged</strong>. <strong><code>r35/r41 CallSlowPath.Call 1→0</code> is NOT achieved:</strong> afa5 fixes the callback of an inlined builtin, not the cold wrapper; r35/r41 on Q4 are the same as baseline (map len=108 nodes=124 … Call:1 stays). <code>r31-cb-bench</code> is the 0.5.0 line (find 12, findIndex 13, map 27, filter 27, forEach 21–22, some 14–15, every 15, reduce 14, early 1, closure 33, map.closure 47, thisArg 34, bound 53–54, native 0 ms). Built-in Objects are unchanged: 6 runs <strong>24,370 / 25,127 / 25,177 / 25,513 / 25,747 / 27,527 ms</strong>, median <strong>25,345</strong>, all ≤28 s (0.5.1 baseline — 24.85–25.50 s, median 25.31). Slice limits: dynamic fast path only for <code>FunctionPrototypeCall</code>; <code>known_apply_arguments</code> omitted; known gaps — 5 IR CHECK, collection-lookup-hoisting (LICM), <code>GetPrototypeOf</code>, typed-memory-builtins (no <code>jit.helperDeclineCount</code>). No Chrome comparison; no parity claim.</p>
+<p><strong>Test262 and tests.</strong> Host Test262 JIT (0.5.1+Q4): 54,111 → <strong>53,530 PASSED / 579 FAILED / 2 SKIPPED / 0 TIMEOUT</strong>, PROCESS/METADATA/HARNESS/RUNNER — 0; per-file diff <strong>0</strong> against baseline 0.4.8-JIT and ROUND38-JIT; non-PASSED set == baseline. V3-QA on the Moto (candidate <code>feat/0.5.1-q4 @ 755d137d55b</code>): <code>r32-dom</code> <strong>48/48</strong>, <code>r33-style</code> <strong>51/51</strong>, <code>r19-array</code> <strong>133/133</strong>, <code>r22-sort</code> <strong>63/63</strong>, <code>r23-cssom</code> <strong>52/52</strong>, <code>r27-remove</code> <strong>37/37</strong>, <code>r29-regexp</code> <strong>59/59</strong>, <code>r30-freeze</code> <strong>60/60</strong>, <code>splice-test</code> <strong>55/55</strong>, TA <strong>57/46/66/17</strong>, <code>webgl-texbuf</code> <strong>17/17</strong>; <strong>x500 104.6 / 104.3 / 104.5</strong> (all ≥103; <code>WEBGL-FENCE</code>: timeouts=0, fallbacks=0, cpu_waits=0); <strong>0 FATAL/SIGSEGV/ANR</strong>.</p>
+<h3>What else we tested</h3>
+<table class="perf">
+<thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>Test262 JIT (0.5.1+Q4)</td><td><strong>53,530 / 579 / 2 / 0</strong>, 0 timeout/crash, per-file diff 0</td></tr>
+<tr><td>V3-QA device (candidate 0.5.1+Q4)</td><td>r32-dom 48/48, r33-style 51/51, r19-array 133/133, r22-sort 63/63, r23-cssom 52/52, r27-remove 37/37, r29-regexp 59/59, r30-freeze 60/60, splice 55/55, TA 57/46/66/17, webgl-texbuf 17/17</td></tr>
+<tr><td>x500 ×3 / Built-in ×6</td><td><strong>104.6 / 104.3 / 104.5</strong>; Built-in 24,370–27,527 ms, median <strong>25,345</strong>, all ≤28 s; <code>WEBGL-FENCE</code> clean (timeouts=0, fallbacks=0)</td></tr>
+<tr><td>izzy APK on the Moto</td><td><code>install -r</code> over the standard build (vc1037): WebGPU auto — cube, readback <code>MATCH=true</code>, rAF 119–120 fps; x500 <strong>105.0</strong>; 0 crashes</td></tr>
+<tr><td>Updater / markdown</td><td>A/B/C/E/F/G/H — OK; testurl screenshot + ui_dump, 0 crashes; EN locale and release sheet not tested</td></tr>
+<tr><td>Crashes</td><td><strong>0</strong> FATAL EXCEPTION / Fatal signal / SIGSEGV / ANR</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2>Known limitations</h2>
+<ul class="clean">
+<li><strong>Patch release:</strong> 0.5.1 = 0.5.0 (WebGPU zero-copy, 0.4.9 performance, up052) + the 6-thread updater with resume/mirrors/speed/ETA + markdown in “What's new” + the Q4 JIT slice; there are no new features beyond that. The 0.5.0 regressions were re-run in V3-QA and are green (see above).</li>
+<li><strong>Updater speed depends on the channel.</strong> ×5.6 (11.51 vs 2.06 MB/s) is the local throttled stand at 2 MiB/s per connection. On the real Moto→tenlux: 22.45 / 16.01 / 11.94 s (4.24 / 5.94 / 7.97 MB/s) vs 23.36 s for 0.5.0 → <strong>0–2×</strong>, unstable; the channel gives ~4–8 MB/s. We do not claim “6× faster” on a real channel.</li>
+<li><strong>Resume/install:</strong> resume was tested on a debug build (release not debuggable): 41,418,752 B already present → finished in 4.80 s, SHA ok; the release logic is the same but was not tested separately. Full installation was not confirmed — verified up to the system installer screen. The <code>average</code> in logcat on resume is inflated.</li>
+<li><strong>Mirrors:</strong> the primary→mirror fallback was tested (404 → mirrors[0], 16.01 s / 5.94 MB/s); reverse order was not. The izzy build disables the updater (<code>IZZY_BUILD</code>). EN locale was not tested (the device is ru).</li>
+<li><strong>Markdown:</strong> tested on the testurl build (screenshot + ui_dump, 0 crashes); the live sheet on the release APK was not shown because production <code>latest.json</code> was 0.5.0/vc40 &lt; vc41; EN locale was not tested; <code>***</code>/bold-in-bold and unclosed markers stay literal.</li>
+<li><strong>Q4:</strong> A/B <code>map(String)</code> 69.9→13.8 (−80%, ~5×), <code>filter(Boolean)</code> 74.0→15.6 (−79%), <code>map(Number)</code> 82.2→25.8 (−69%); user-defined callbacks unchanged. <strong><code>Call:1→0</code>/r35/r41 are NOT achieved</strong>; r31/Built-in are the 0.5.0 line. This is a minimal slice (9 commits + pilot floor, 47 files, +4502/−491), not the whole wave; dynamic fast path only for <code>FunctionPrototypeCall</code>; <code>known_apply_arguments</code> omitted; gaps: 5 IR CHECK, LICM, <code>GetPrototypeOf</code>, typed-memory-builtins.</li>
+<li><strong>Test262:</strong> host JIT 0.5.1+Q4 — 53,530 / 579 / 2 / 0, 0 timeout/crash, per-file diff 0; non-PASSED == baseline. ECMAScript only; WebGPU/updater/markdown/LibWebView/Android are not covered; host x86_64, not Android; the 579 FAILED are known unsupported features.</li>
+<li><strong>Coverage:</strong> Moto G60s (Mali-G76 MC4); the Tecno was not touched; izzy APK — verified on the Moto (<code>install -r</code> over the standard build): WebGPU I5 auto — cube, readback <code>MATCH=true</code>, rAF 119–120 fps, x500 <strong>105.0</strong>, 0 crashes; a fresh install/F-Droid update was not tested; PSS/long soak were not measured; x500 — 3 runs; 0 crashes/FATAL/ANR. Functional limitations of 0.4.5–0.5.0 remain (Ozon antibot, no Widevine/DRM, signed Mozilla XPI only, GMS for translation, PWA without push/background sync/WebAPK, TenVault read-only); WebGPU limitations of 0.5.0 are unchanged.</li>
+<li><strong>Unofficial build.</strong> Limes 0.5.1 is an unofficial build based on the Ladybird engine (BSD-2-Clause); not affiliated with the Ladybird Browser Initiative; not an official Ladybird release.</li>
+</ul>
+</section>
+<section>
+<h2>Upgrade notes</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>limes-0.5.1-arm64.apk</code> — 95,188,321 bytes (95.2 MB), versionName <code>0.5.1</code>, versionCode <strong>41</strong>, SHA-256 <code>f0642d8c051f6a767e96eeaaa97ad0c1bb03ebcebcf72184517c70e2a9d3bf85</code>. Built-in updater (6 threads, resume, mirrors, MB/s and ETA).</li>
+<li><strong>izzy build:</strong> <code>limes-0.5.1-izzy-arm64.apk</code> — 95,187,829 bytes (95.2 MB), versionName <code>0.5.1-izzy</code>, versionCode <strong>1037</strong>, SHA-256 <code>b32a431e00ab24a92aded74583957d87959687b9ee66194a13be6f8515875e3d</code>; <code>IZZY_BUILD=true</code>, no built-in updater, updates via F-Droid. <strong>Verified on the Moto</strong> (<code>install -r</code> over the standard build): WebGPU auto — cube, readback <code>MATCH=true</code>, rAF 119–120 fps, x500 <strong>105.0</strong>, 0 crashes; a fresh install and an F-Droid update were not tested.</li>
+<li>Both builds are arm64, Android 11+ (minSdk 30, targetSdk 35), signed with the same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); package <code>tech.tenlux.ladybird</code> is unchanged, so 0.5.1 installs over 0.5.0 with data kept.</li>
+<li><strong>Manifest:</strong> <code>https://tenlux.tech/limes/latest.json</code> (<code>url</code> — site primary <code>https://tenlux.tech/limes/download/limes-0.5.1-arm64.apk</code>, <code>apk.mirrors</code> — GitHub asset, <code>izzy.mirrors</code>, <code>notes_url</code>/<code>changelog_url</code> on the site) and <code>https://tenlux.tech/ladybird/latest.json</code> point to 0.5.1 (vc41); the 0.5.1 updater follows <code>mirrors</code> when the primary is unavailable.</li>
+<li><strong>What is inside:</strong> 0.5.1 is a JIT build with production defaults; no new settings or flags. Sources: branch <code>feat/0.5.1-q4</code>, commit <code>755d137d55b9725e1035638fd2b923deddfe3a16</code> (merge <code>perf/jitcb3-050</code> → <code>fix/changelog-markdown-051</code>, 0 conflicts; base — <code>release/0.5.0</code> @ <code>810c09cadd9</code> + 4 updater/markdown/bump commits). Build: standard 365 s, izzy 56 s; <code>apksigner</code> OK for both; <code>aapt2</code>: 41/0.5.1, 1037/0.5.1-izzy.</li>
+<li><strong>Links:</strong> site — [tenlux.tech/limes](https://tenlux.tech/limes/) (EN: [tenlux.tech/limes/en](https://tenlux.tech/limes/en/)); release page — [tenlux.tech/limes/release-0.5.1](https://tenlux.tech/limes/release-0.5.1/); GitHub — [release v0.5.1](https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.1); benchmarks — [Limes Bench](https://tenlux.tech/limes/lab/); changelog — [changelog.json](https://tenlux.tech/limes/changelog.json).</li>
+<li><strong>Thanks</strong> to everyone who tested the night updater builds and sent reports: 0.5.1 is the result of many runs on a real device and honest “stand vs channel” measurements.</li>
+</ul>
+</section>
+<section><h2>Files and verification</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.1/limes-0.5.1-arm64.apk">limes-0.5.1-arm64.apk</a> · 95,188,321 bytes (95.2 MB) · versionName 0.5.1 · versionCode 41 · built-in updater · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.1/limes-0.5.1-arm64.apk">GitHub</a> · SHA-256 <code>f0642d8c051f6a767e96eeaaa97ad0c1bb03ebcebcf72184517c70e2a9d3bf85</code></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.1/limes-0.5.1-izzy-arm64.apk">limes-0.5.1-izzy-arm64.apk</a> · 95,187,829 bytes (95.2 MB) · versionName 0.5.1-izzy · versionCode 1037 · separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.1/limes-0.5.1-izzy-arm64.apk">GitHub</a> · SHA-256 <code>b32a431e00ab24a92aded74583957d87959687b9ee66194a13be6f8515875e3d</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; package <code>tech.tenlux.ladybird</code> (unchanged), same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); installs over 0.5.0 with data kept.</li>
+  <li>0.5.1 is a patch release for 0.5.0: 6-thread HTTP Range updater with resume, mirrors from latest.json and MB/s + ETA; markdown in “What's new”; Q4 JIT callbacks — map(String) −80%, filter(Boolean) −79%, map(Number) −69% for inlined built-in callbacks (user-defined unchanged; Call:1→0 is not claimed). Test262 JIT 53,530 / 579 / 2 / 0; x500 104.6 / 104.3 / 104.5. WebGPU and the 0.4.9 performance work from 0.5.0 are included; the 0.5.0 and 0.4.9 changes are included.</li>
+  <li><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Not an official Ladybird release.</li></ul></section>
+<section><h2>Links</h2><ul class="clean">
+  <li><a href="/limes/en/">Limes main page</a> · <a href="/limes/release-0.5.0/en/">Limes 0.5.0 notes (archive)</a> · <a href="/limes/release-0.4.9/en/">Limes 0.4.9 notes (archive)</a> · <a href="/limes/release-0.4.8/en/">Limes 0.4.8 notes (archive)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://tenlux.tech/limes/lab/">Limes Bench — public tests and benchmarks (WebGL, TypedArray, Array, GPUScore)</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.1">GitHub release v0.5.1</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.1/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.1/public-notes-ru.md">Full notes (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — unofficial build based on the Ladybird engine</span><span><a href="/limes/en/">← Limes</a></span></div></footer></main></body></html>
