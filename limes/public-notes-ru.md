@@ -1,185 +1,141 @@
-# Limes 0.4.9 — только скорость и фиксы: style-бенчмарк на 35–44% быстрее, getComputedStyle в 2,7 раза, sort2 вдвое
+# Limes 0.5.0 — WebGPU в Limes: zero-copy 3D на 106–123 fps, перф 0.4.9 и up052
 
-Релиз от 24 декабря 2026. 0.4.9 — оптимизационный выпуск: **без новых функций и изменений интерфейса**, только скорость и исправления. WebGPU-слой перенесён на следующий выпуск. На Moto (signed 0.4.9, JIT): style-bench **717–815 → 401,8–490,1 мс** (медиана 447; −35…−44%); dom-bench **313–330 → 260–273 мс** (медиана 273; один прогон 307); `getComputedStyle` **126,7 → ~46–49 мс**; `Object.freeze`+`seal` **1668 → 100 мс**; `sort2` **2273 → 971–1071 мс**; `re.create` **112–128 → 32–38 мс**; Built-in Objects **30,8–33,0 → 24,4–28,2 с**.
+Релиз от 25 декабря 2026. Главное — **WebGPU в Limes**: веб-страницы могут вызвать `navigator.gpu`, получить адаптер и устройство, скомпилировать WGSL, построить render pipeline и нарисовать текстурированный 3D-куб с vertex/index/uniform-буферами, depth24plus и `drawIndexed` в обычный `<canvas>`, прочитать результат через `mapAsync` и рисовать сразу в два канваса. Всё включается **автоматически, без флагов**, и выводится через zero-copy слой — **106–123 fps** в 120-кадровых окнах на merged-кандидате и **до 120 fps** на финальной signed-сборке без записи экрана (Moto G60s, дисплей 120 Гц). В 0.5.0 также вошли весь перф-пакет 0.4.9 (style-bench 717–815 → 402–490 мс, `getComputedStyle` 126,7 → ~47 мс, `Object.freeze`/`seal` 1668 → 100 мс, `sort2` −54%, `re.create` −70%) и пять точечных исправлений из upstream 2026.52: сессионные cookies, адресные cookie-изменения, JIT shape-declare, DOMTokenList в Rust и переиспользование соединений.
 
-> **Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.** Это не официальный релиз Ladybird.
+> **Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.** Это не официальный релиз Ladybird. WebGPU в Limes — собственная реализация поверх wgpu, а не Chromium и не официальный WebGPU-стек Ladybird.
 
-**Как мерили.** Moto G60s (1080×2460, 120 Гц), JIT ON, продуктовые дефолты. Основа — смоук **signed** `limes-0.4.9-arm64.apk` (0.4.9 / vc39), 21:09–21:13: `style-bench` — 4 прогона (490,1 / 422,2 / 472,2 / 401,8 мс, медиана 447), `dom-bench` — 3 прогона (273,0 / 260,3 / 307,0, медиана 273), `x500` — 2 окна. Фазы и отдельные микротесты сняты в раундах 27–33 на debug-RC `rc/0.4.9` (та же база кода) и на 0.4.8; числа в диапазонах — потому что девайс «дышит» (состояние, нагрев, фон). Tecno в этом раунде не трогали; izzy-APK собран, подписан и проверен `apksigner`/`aapt2`, но на устройстве не запускался.
+**Как мерили.** Moto G60s (Mali-G76 MC4, 1080×2460, 120 Гц), JIT ON, продуктовые дефолты. WebGPU — на нашей тестовой странице с текстурированным кубом: 120-кадровые окна, zero-copy слой; отдельно — 40-секундный прогон, resize, два канваса, error scopes и readback. На финальной signed 0.5.0: i5-test без записи — 86,5 → 111,5 → 119,1 → 118,9 → 118,4 → 120,0 fps (итог 110,9 за 752 кадра); первый прогон куба с записью экрана — 52,9–79,3 fps (запись + прогрев); два канваса без записи — 95,5–105,6 fps. Поэтому «106–123» — диапазон 120-кадровых окон на merged, а не гарантия на каждом прогоне. Перф 0.4.9 — на signed 0.4.9 (vc 39; 4 прогона style-bench, 3 — dom-bench); merged-кандидат 0.5 — те же тесты и x500 A/B. Test262 — полный tc39/test262 на host-билде LibJS (JIT и non-JIT). Tecno в этом раунде не трогали; izzy-APK — по статусу финальной сборки (см. «Обновление»). Сравнения с Chrome в этом раунде не проводилось — о паритете с Chrome не заявляем.
 
-## Что изменилось в 0.4.9
+## Что изменилось в 0.5.0
 
 ### Коротко
 
-| Что | 0.4.8 | 0.4.9 |
+| Что | Было (0.4.9) | Стало (0.5.0) |
+|---|---:|---:|
+| WebGPU в браузере | нет | **есть: `navigator.gpu`, WGSL, 3D, readback, 2 канваса** |
+| Zero-copy 3D, Moto | — | **106–123 fps** (merged, 120-кадровые окна); на signed без записи — до **120 fps**; 40 с — **118,6 fps** |
+| WebGPU: авто-включение | — | **без флагов**, для `<canvas>` с `getContext('webgpu')` |
+| x500, A/B merged / 0.4.9 | 98,5 (медиана) | **103,8** (медиана merged; разброс ±5–8 fps) |
+| style-bench (0.4.9) | 717–815 мс | **402–490 мс** (медиана 447; −35…−44%) |
+| dom-bench (0.4.9) | 313–330 мс | **260–273 мс** (медиана 273) |
+| `getComputedStyle` (0.4.9) | 126,7 мс | **~46–49 мс** |
+| `Object.freeze`+`seal` (0.4.9) | 1668 мс | **100 мс** (−94%) |
+| `sort2` / `re.create` (0.4.9) | 2273 / 112–128 мс | **971–1071 / 32–38 мс** |
+| Test262 (объединённый 0.5) | 53 530 / 579 / 2 / 0 | **53 530 / 579 / 2 / 0**, новых 0, JIT = non-JIT |
+
+### WebGPU в Limes: что работает
+
+**Точка входа и устройство.** `navigator.gpu` — объект; `requestAdapter()` возвращает `GPUAdapter` (промис), `adapter.requestDevice()` — `GPUDevice`; `device.queue` — `GPUQueue`, причём `device.queue === queue`. `device.lost` — Promise, который резолвится при `device.destroy()` объектом `{reason: "destroyed", message: "GPUDevice.destroy() was called"}` (повторный `await` даёт тот же результат); `destroy()` идемпотентен и реально освобождает ресурсы VM (после него запись в старый буфер ловится error scope'ом, а `:Compositor` PSS падает с 363 307 до 211 243 кБ). `device.limits`/`device.features`, `GPUDeviceLostInfo` как интерфейс и реальная потеря устройства (`reason: "unknown"`) — в 0.5.x.
+
+**Канвас.** `canvas.getContext("webgpu")` возвращает `GPUCanvasContext`; повторный вызов — тот же объект. `configure({device, format: "rgba8unorm"})`, `getCurrentTexture()`, `unconfigure()` (после него `getCurrentTexture()` кидает `InvalidStateError: GPUCanvasContext is not configured`), повторный `configure()`. `getContext` дважды, `configure` дважды и resize проверены: при resize (750×750 → 1050×650) текстура канваса и depth пересоздаются, кадр продолжает идти (113,9 fps после resize). Формат цели — только `rgba8unorm`.
+
+**Шейдеры и пайплайны.** WGSL: `createShaderModule`, `getCompilationInfo()` — настоящие диагностики naga (не заглушка); невалидный WGSL не роняет воркер, а приходит в error scope / `GPUError`. `createRenderPipeline` (и `createRenderPipelineAsync` не проверялся — используйте `createRenderPipeline`): `vertex`/`fragment`, `buffers`, `targets`, `primitive` — `topology` (`triangle-list`, `triangle-strip`, `point-list`; `line-list`/`line-strip` нет), `cullMode` (`back` работает — треугольник с обратной намоткой не рисуется), `frontFace` (`ccw`/`cw`), `blend` (color/alpha: `add`/`subtract`/`reverse-subtract`/`min`/`max`; факторы `zero`/`one`/`src`/`one-minus-src`/`src-alpha`/`one-minus-src-alpha`/`dst`/`one-minus-dst`/`dst-alpha`/`one-minus-dst-alpha`/`src-alpha-saturated`), `depthStencil` с `depth24plus`, `depthWriteEnabled`, `depthCompare`. Один color attachment; без MSAA/resolve.
+
+**Буферы, bind groups, отрисовка.** `GPUBuffer` — vertex, index, uniform; `createBuffer({size, usage, mappedAtCreation})`; `getMappedRange()` (полный диапазон; повторный вызов — тот же `ArrayBuffer`), запись, `unmap()`, затем буфер используется в отрисовке; `writeBuffer(buffer, bufferOffset, data, dataOffset?, size?)` — `dataOffset`/`size` в элементах TypedArray, проверены с Float32Array и DataView; `createBindGroup` с uniform-буфером, текстурой и сэмплером; `createCommandEncoder`, `beginRenderPass` с `loadOp` (`clear`/`load`), `clearValue`, `storeOp` (`store`/`discard`), depth load/store/clearValue; `setPipeline`, `setBindGroup`, `setVertexBuffer`, `setIndexBuffer`, `draw`, `drawIndexed`; `queue.submit`, `onSubmittedWorkDone`. Проверено визуально: текстурированный куб (Mali-G76 MC4), плоский куб, треугольник, `triangle-strip` + alpha-blend, `cullMode:'back'`, второй пасс с `loadOp:'load'` сохраняет первый, `storeOp:'discard'` принимается.
+
+**Readback.** `copyBufferToBuffer` → `mapAsync(READ)` → `getMappedRange` (копия ArrayBuffer; запись в неё в буфер не уходит) → `unmap`; `copyTextureToBuffer` (сигнатура I4: `(texture, buffer, offset, width, height)`) → `mapAsync` → чтение пикселей. Фактические проверки на Moto: uniform readback — `maxDiff=1.91e-7`, `MATCH=true`; texture readback — `px(0,0)=[255,60,200,255]`, `px(5,5)=[255,214,10,255]`, `px(10,6)=[20,30,60,255]`, `MATCH=true`; `mappedAtCreation`-буфер (48 Б, 6 вершин) прочитан обратно — `MATCH=true`; `writeBuffer` с `dataOffset/size` — `MATCH=true`. `mapAsync(WRITE)` не поддерживается; `mappedAtCreation` загружает обратно только полный диапазон.
+
+**Авто-включение без флагов.** Обычный `<canvas>` без `data-webgpu`: как только страница вызывает `getContext("webgpu")`, канвас помечается `data-limes-webgpu="1"`; UI в авто-режиме (опрос каждые 150 мс, старт через 700 мс) лениво поднимает inline-слой при первом WebGPU-канвасе, шлёт union-rect всех канвасов и обновляет его при resize/скролле. На устройстве для теста не было ни одного `webgpu-layer*.flag`. `webgpu-layer-off.flag` — явный opt-out (слой не стартует); `webgpu-layer.flag` + `webgpu-layer-inline.flag` — прежний debug/override, `webgpu-spike.flag` — CPU-copy fallback и A1-оверлей (см. ниже). На обычной странице без WebGPU в логе только строка «авто-режим…» — слой не создаётся.
+
+**Zero-copy.** Текстура WebGPU-канваса сэмплится напрямую Skia на том же wgpu-VkDevice и выводится в swapchain (VkSurfaceKHR/VkSwapchainKHR на устройстве wgpu): без AHB и без CPU-копии в основном пути. 120-кадровые окна на merged-кандидате (textured cube, inline, 750×750): **109,9 / 123,0 / 120,0 / 112,1 / 110,2 / 106,1 fps**; после resize — **113,9 fps**. В 40-секундном прогоне I6 — 4750 кадров, avg **8,43 мс**, p95 **11,07 мс**, **118,6 fps**, штатная остановка при уходе со страницы. Для сравнения: full-content A1-слой на том же кубе — 115,8 / 90,3 fps; два канваса — 91,4–119,6 fps (I5), 90,8 fps в первом окне I6; RC-прогоны I5 — 103,3–119,0 fps. Дисплей Moto — 120 Гц, поэтому «120 fps» — это его потолок, а не обещание на всех устройствах. На финальной signed 0.5.0 (смоук): i5-test без записи экрана — 86,5 → 111,5 → 119,1 → 118,9 → 118,4 → 120,0 fps, итог 110,9 fps за 752 кадра; два канваса без записи — 95,5–105,6 fps; первый прогон куба с записью экрана — 52,9–79,3 fps, два канваса с записью — 62,4–91,9 fps (запись и первый запуск заметно снижают fps).
+
+**Два канваса и один слой.** Два обычных канваса на странице (750×750 и 600×750 px) получают две свои текстуры и рисуются в одном общем inline-слое на union-rect **1350×750**: `canvas mode: 2 JS WebGPU canvas texture(s)`, `auto layout: canvas'ов=2 rects=0,0,750,750,750,0,600,750`. Каждый канвас — со своим depth и своими командами (canvas_id в command buffer); слева куб с жёлто-тёмно-синей текстурой и маджентовой рамкой, справа — зелёно-оранжевой и циановой; HUD `fps 112.1 frame 1156 JS WebGPU canvas 1350x750`. До **8** канвасов в авто-режиме; перекрывающиеся рисуются по возрастанию `canvas_id`, раскладка сопоставляется по порядку DOM/создания; если канвасы не соприкасаются, промежуток чёрный.
+
+**Ошибки и диагностика.** `pushErrorScope("validation" | "out-of-memory" | "internal")` / `popErrorScope()` ловят и WGSL-ошибки, и реальные wgpu-ошибки (validation/OOM/internal) — не только «заглушки». Проверено 7 сценариев на Moto: запись в уничтоженный буфер (`writeBuffer: buffer 3 does not exist (destroyed or never created)`), `writeBuffer` за границы, несовпадение bind group, `copyBufferToBuffer` за границы, `draw` за пределами вершинного буфера, слишком большая текстура (`createTexture: invalid size 10000x10 (allowed 1..=4096, max 256 textures)`), чистый scope → `null`. Тексты ошибок — сырые описания wgpu; после всех ошибок девайс продолжает рендерить (118,6 fps за 40 с). `createBuffer(0)` кидает `InvalidStateError: createBuffer: zero size`. Ошибки **вне** scope не дают `onuncapturederror`/`console.error`: они остаются в VM-логе и выдаются следующему `popErrorScope` (или теряются, если scope не пушился); scope'ы не являются вложенными стеками (ошибка не того фильтра остаётся в логе); OOM-ветка реализована классификацией, но реальный OOM не провоцировался.
+
+### Честные ограничения WebGPU в 0.5.0
+
+- **Один общий inline-слой (union) на все WebGPU-канвасы, до 8 канвасов**, только в авто-режиме. Если канвасы не соприкасаются — промежуток чёрный; перекрывающиеся рисуются по возрастанию `canvas_id` (не по z-index); раскладка сопоставляется канвасам по порядку DOM/создания. Отдельных слоёв на канвас нет.
+- **Один color attachment.** Нет MSAA/`resolveTarget`, timestamps, occlusion query; формат цели фиксирован `rgba8unorm`; `alphaMode` не проверялся (в I4 игнорировался); нет `stripIndexFormat`, `alphaToCoverage`, depth-bias/stencil; `GPUVertexFormat` не расширялся.
+- **Нет storage-текстур/bindings, compute, render bundles, render-to-texture, query sets, лимитов/фич адаптера** (`device.limits`, `device.features`, `maxTextureDimension2D` не реализованы); нет `line-list`/`line-strip`. Текстуры — до 4096, не более 256 в VM.
+- **`mapAsync(WRITE)` не поддерживается**; после `mapAsync(READ)` ArrayBuffer — копия (запись в неё не уходит в буфер); `mappedAtCreation` загружает обратно только полный диапазон (частичный `getMappedRange` не сохраняется).
+- **`copyTextureToBuffer` — старая I4-сигнатура** `(texture, buffer, offset, width, height)`, не спековая `{texture, mipLevel}`/`copySize`; **`copyBufferToTexture` отсутствует**. `copyBufferToBuffer` — как в I4.
+- **`device.lost` резолвится только на `destroy()`**; реальная потеря устройства (GPU reset/`reason:"unknown"`) не детектится; `GPUDeviceLostInfo` — plain-объект, не отдельный интерфейс. `device.destroy()` не убивает канвас-текстуры и zero-copy слой; teardown VM при уходе со страницы не делается — только явный `destroy()`.
+- **Ошибки вне error scope не идут в `onuncapturederror`/console.error**; остаются в VM-логе до следующего `popErrorScope` или теряются. Scope'ы не вложенные стеки; текст ошибок — сырой wgpu, не WebGPU-формат; OOM не провоцировался.
+- **Синхронные mailbox-запросы** (`getCompilationInfo`, проверка WGSL в `popErrorScope`, `onSubmittedWorkDone`) требуют уже работающего слоя: если вызвать их до того, как UI поднял слой (например, сразу при загрузке страницы), они могут не успеть/не ответить.
+- **A1-слой и legacy-флаги остаются:** `webgpu-spike.flag` — CPU-copy fallback (AHB-путь) и A1 full-content оверлей; `webgpu-layer.flag`/`webgpu-layer-inline.flag` — debug-override; `webgpu-layer-off.flag` — opt-out. Авто-режим — основной путь; CPU-copy fallback проверен (`WGPU_LIMES: ok=1 adapter="Mali-G76 MC4" … readback probes center=(109,131,146,255) corner=(10,13,26) error=""`), но это не zero-copy и fps у него не тот.
+- **Проверено только на Moto G60s (Mali-G76 MC4)**; Tecno и другие устройства/GPU не тестировались. 120 fps — потолок дисплея Moto; разброс 106–123 fps; на двух канвасах — 90,8–119,6 fps.
+- **Покрытие — наши тестовые страницы и сценарии (I1–I6), а не официальный WebGPU CTS/полная спецификация.** Сравнения с Chrome не было; о паритете с Chrome и полной поддержке WebGPU не заявляем.
+- **CPU-copy fallback и A1** — отдельные legacy-пути; zero-copy-слой не является «полным WebGPU-стеком» и не заменяет D1/WebGL-рендер.
+
+### Перф-пакет 0.4.9 и регрессии на 0.5
+
+В 0.5.0 целиком вошёл выпуск 0.4.9 — только скорость и фиксы, без новых функций. Напомним главное (подробности — в заметках 0.4.9):
+
+| Что | 0.4.8 | 0.4.9 / в 0.5.0 |
 |---|---:|---:|
 | style-bench total, Moto | 717–815 мс | **401,8–490,1 мс** (медиана 447; −35…−44%) |
 | getComputedStyle | 126,7 мс | **~46–49 мс** (signed-фаза 46,8–55,6; лучший 46,9) |
-| dom-bench total, Moto | 313–330 мс | **260–273 мс** (медиана 273; третий прогон 307) |
-| `Object.freeze`+`seal` | 1668 мс | **100 мс** (−94%) |
-| `sort2` (после `reverse`) | 2273 мс | **971–1071 мс** (−53…−57%) |
-| `reverse` | 415 мс | **11 мс** |
+| dom-bench total | 313–330 мс | **260–273 мс** (медиана 273; третий прогон 307) |
+| `Object.freeze`+`seal` | 1668 мс | **100 мс** |
+| `sort2` / `reverse` | 2273 / 415 мс | **971–1071 / 11 мс** |
 | `sort1` | 4096 мс | **3521–3878 мс** (цель ≤2,8 с не взята) |
-| `re.create` | 112–128 мс | **32–38 мс** (−70%) |
-| Built-in Objects total | 30,8–33,0 с | **24,4–28,2 с** |
-| x500, Moto | 102,5–104,2 | **102–105** (signed: 102,2 / 105,1) |
+| `re.create` | 112–128 мс | **32–38 мс** |
+| Built-in Objects | 30,8–33,0 с | **24,4–28,2 с** |
+| Test262 | 53 530 / 579 / 2 / 0 | **53 530 / 579 / 2 / 0** |
 
-### Стили: повторный CSSOM-сет больше не парсится заново
+**Регрессии на merged-кандидате 0.5 (`feat/0.5-merge-049 @ b9116dbc0a5`):** x500 — **104,1 / 100,3 / 105,2** (медиана 104,1); в контрольном A/B против signed 0.4.9 — merged **103,8** (mean 104,3) против 98,5 (mean 99,7), разброс ±5–8 fps перекрывает разницу; `WEBGL-FENCE` во всех 6 прогонах: `timeouts=0 fallbacks=0`, `gpu_waits=3360/3480`, `cpu_waits=0`. style-bench на merged: первый прогон после install — 755 мс (явный outlier: cssText 110,7, getComputedStyle 92,0), далее **467,0 / 424,8 / 450,0 / 448,7 / 457,6 / 445,1**, медиана валидных ~449,7 — в верхней половине исторической полосы 0.4.9 (402–490); чистого регресс-сигнала нет. dom-bench: **259,7 / 265,9**. Тесты merged: r33-style 51/51, r32-dom 48/48, r23-cssom 52/52, r30-freeze 60/60, r29-regexp 59/59, r22-sort 63/63, r27-remove 37/37, r19-array 133/133, splice 55/55, TA 57/46/66/17. **0 FATAL/SIGSEGV/ANR.**
 
-**Что было.** Каждая установка `style.opacity`, `style.color`, `style.display`, `setProperty` и т.п. заново парсила значение и проходила prepare/update, даже если в том же блоке уже стояло ровно то же значение.
+**Test262 — GO для объединённого кандидата 0.5 (`b9116dbc0a5`):** полный tc39/test262 (54 111) на host-билде LibJS: **53 530 PASSED / 579 FAILED / 2 SKIPPED / 0 TIMEOUT**, process/metadata/harness/runner — 0; с JIT — **53 530 / 579 / 2 / 0**, идентично; **0 новых падений/таймаутов/крешей** против baseline 0.4.8, **0 пофайловых расхождений** против upstream `libjs-data` и ROUND33, **0** между JIT и non-JIT; 579 FAILED — тот же список штатных неподдержанных фич. Q1b/Q5a/Q5b, WebGPU IDL, RequestServer/LibWebView/Android — вне Test262 и в host-сборке не компилируются; их вердикт — браузерные/устройственные прогоны.
 
-**Что сделано.** В `DeclarationBlock` добавлено **мемо последнего CSSOM-сета** (`be5fbea6fd4`): `set_supported_property` сравнивает входящий текст свойства с текстом последнего сета этого блока **до парсинга и до prepare/update**. Если совпадают свойство, текст, флаг `!important` и **revision блока** — сет пропускается. Revision меняется при любом другом изменении деклараций, поэтому устаревшего попадания нет; при несовпадении всё идёт прежним путём. Плюс в 0.4.8 уже был `cssText` early-out (F2) — он остался.
+### up052: пять точечных исправлений из upstream 2026.52
 
-**Результат (signed 0.4.9, Moto, 4 прогона):** style-bench total **490,1 / 422,2 / 472,2 / 401,8 мс**, медиана **447**; база 0.4.8 в тот же период **717–815 мс** → **−35…−44%**. Каждый из 4 прогонов ниже базы. На одном и том же билде разброс заметный (402–490 мс), это состояние девайса, а не разные сборки.
+В 0.5.0 вошли пять cherry-pick'ов (28 файлов, +771/−96), не полный merge 2026.52:
 
-**Фазы style-bench на signed 0.4.9 (мс, минимум–максимум за 4 прогона):**
+- **Сессионные cookies** (`9aeebc8d934`, #18666): при старте новой сессии session cookies сбрасываются — новая сессия не наследует старые session-cookie.
+- **Адресные cookie-изменения** (`4a7db4703ff`, #19493): изменения cookie отправляются только документам, которые действительно могут их использовать.
+- **JIT shape-declare** (`7f3b7a6053c`): первый realm-watch helper'а объявляет изменения shape для `REGEXP.test` и `array.splice` — меньше лишних инвалидаций JIT-кэшей; Test262 подтверждает отсутствие регрессий.
+- **DOMTokenList → Rust** (`66d761ff0d4`): хуки `DOMTokenList` переведены на Rust-биндинги (хвост classList-работы Q5a).
+- **Переиспользование HTTP-соединений** (`e49857d050f`, #18792/#19299): RequestServer делит соединения в пределах top-level site.
 
-| Фаза | 0.4.9 |
-|---|---:|
-| opacityVar | 48,9–55,8 |
-| opacitySame | 22,1–27,6 |
-| opacityDetached | 38,0–44,4 |
-| colorVar | 20,9–29,1 |
-| displayToggle | 19,5–27,7 |
-| setProperty | 25,4–30,8 |
-| cssText | 51,9–67,9 |
-| getComputedStyle | 46,8–55,6 |
-| classList | 42,7–57,2 |
-| setAttr | 11,2–14,5 |
-
-`opacityOneEl` (там каждый раз разные значения, мемо не попадает) — 57–99 мс: не трогали, шум. В раунде CSSOM-фиксов 0.4.8 total был 1361 мс, но к 0.4.9 база — 717–815; честное сравнение здесь именно с ней.
-
-### getComputedStyle и инвалидация после remove: убрана квадратичная зависимость
-
-**Причина.** После удаления большой группы узлов style invalidation шла по цепочке `departed_next_map` заново для каждого удалённого узла: `live_from(node)` проходил цепочку до первого живого соседа, и на N удалённых получалось O(N²). На remove 6000 это давало 700+ мс.
-
-**Фикс** (`1753ecbce78`, 1 файл, +40): мемоизация `departed_live_map` в `invalidate_in` — для каждого удалённого узла первый живой узел его departed-цепочки вычисляется один раз за транзакцию (один проход с заполнением всего пути); `live_from` для уже известных узлов отвечает из карты. Стили и дерево не меняются — только сложность.
-
-**Цифры (Moto, 0.4.8 → 0.4.9):**
-
-| Что | 0.4.8 | 0.4.9 |
-|---|---:|---:|
-| style update после remove 3000 | 98,2 мс | **17,9 мс** |
-| style update после remove 6000 | 701,5 мс | **35,1 мс** |
-| min2 afterRemove | 290,5 мс | **26,2 мс** |
-| первый getComputedStyle (pre1) | 106,3 мс | **26–27,5 мс** |
-| getComputedStyle (фаза style-bench) | 126,7 мс | **~46–49 мс** |
-
-`getComputedStyle` теперь — это ~26–27 мс на обновление стилей после remove плюс ~17 мс на сами чтения; цель ≤35–40 мс **не взята**, осталось ~46–49 (в signed-смоуке фаза 46,8–55,6, лучший 46,9). Это всё равно в 2,7 раза быстрее, чем 126,7 в 0.4.8. `r27-remove-test` — **37/37** (одинаковый JSON до/после).
-
-### Array: `sort` и `reverse` — адаптивная сортировка и специализированный компаратор
-
-**Что сделано (`5272864a367`, 3 файла, +196/−37):**
-- **SortComparator** — специализированный повторный вызов компаратора: на сортировку один раз вычисляются function/callee/executable/StackFrameInfo, дальше компаратор вызывается напрямую через `with_callee_context → prepare`, а не общим `call_function_object`; проводка в `Array.prototype.sort` и `toSorted`.
-- **Natural-run adaptive merge sort** с `MIN_RUN=32` и бинарной вставкой: восходящий run остаётся как есть, строго нисходящий стабильно разворачивается, короткий run добирается стабильной бинарной вставкой до 32, затем попарные слияния. Стабильность сохранена.
-- **Packed `reverse`** — быстрый путь `Array.prototype.reverse` через `Object::reverse_packed_indexed_elements`.
-
-**Цифры (Moto, JIT; 0.4.8 → 0.4.9, A/B в один период):**
-
-| Метрика | 0.4.8 | 0.4.9 | Δ |
-|---|---:|---:|---:|
-| `sort1` (3500 сортировок ×512) | 4096 мс | **3521–3878 мс** | −5…−15% |
-| `sort2` (почти отсортированный, после reverse) | 2273 мс | **971–1071 мс** | −53…−57% |
-| `reverse` | 415 мс | **11 мс** | −97% |
-| сравнений в `sort2` | 23,9 млн | **11,6 млн** | −51% |
-| стоимость сравнения | 100 нс | **85–91 нс** | −9…−15% |
-
-Цель `sort2 ≤ 1,6 с` взята с запасом; цель `sort1 ≤ 2,8 с` **не взята** (3,5–3,9 с): компаратор ускорился, но сравнений в `sort1` столько же — 41,6 млн; для 2,8 с нужен call-путь/инлайн следующего уровня.
-
-**Built-in Objects total:** 30,8–33,0 → **24,4–28,2 с** (лучший прогон 24,4 с — после Q3b; далее 28,2 с — шум устройства; в 0.4.8 диапазон 30,8–33,0). Это не паритет с Chrome: сравнения в этом раунде нет, а разброс велик.
-
-### RegExp: `new RegExp` с тем же паттерном берёт готовый regex
-
-**Что сделано (4 upstream-cherry-pick'а Q3a):** `03b6ab44595` — общий кэш скомпилированных regex между вызовами конструктора `RegExp`; `ae1e2ba7d07` — прямое чтение/запись слотов `lastIndex` в исполнении; `34b3d8290ab` — матчи для replace выделяются при первом совпадении; `b3ba6240b70` — аргументы функций-replacer'ов собираются на месте.
-
-**Цифры (Moto, JIT; 0.4.8 → 0.4.9):**
-
-| Метрика | 0.4.8 | 0.4.9 | Δ |
-|---|---:|---:|---:|
-| `re.create` (`new RegExp(pattern, flags)` ×3500) | 112–128 мс | **32–38 мс** | −70% (68–73%) |
-| `re.exec` (exec-loop) | 889–1012 мс | 882–887 мс | −3…−10%, шум |
-| `re.replace` (string/function replacers) | 1611–1800 мс | 1512–1589 мс | −4…−13%, шум |
-| regexp-блок целиком | 2,60–2,94 с | **2,43–2,50 с** | −5…−12% |
-
-Цель «regexp-блок ≤1,5–1,8 с» **не взята**: основной выигрыш дал только compile-кэш (`re.create` −70%, ~80–90 мс из ~30 с общего Built-in), а `exec`/`replace` по-прежнему определяются движком. `r29-regexp-test` — **59/59** (кэш/шаринг, независимые `lastIndex`, literal vs конструктор, `new RegExp(rx)`, флаги, replace-функции).
-
-### Object.freeze/seal: один shape вместо цепочки переходов
-
-**Причина.** Для каждого уникального shape `Object.freeze`/`seal` строили цепочку из N `create_configure_transition` (до ~50 промежуточных shape на объект; ~175 тысяч shape-объектов на 3500 заморозок) — отсюда аллокации, GC и время.
-
-**Фикс (`986f4bbde6f`, 2 файла, +37/−14):** `Shape::create_integrity_level_shape(vm, level, properties)` собирает итоговый shape за один шаг: один `new_from_previous_shape`, одна копия descriptor-array, выставление атрибутов (configurable=false; для frozen ещё и writable=false) и non-extensible-переход.
-
-**Цифры (Moto, JIT; 0.4.8 → 0.4.9):**
-
-| Метрика | 0.4.8 | 0.4.9 | Δ |
-|---|---:|---:|---:|
-| `freezeOnly` | 836 мс | **58 мс** | −93% |
-| `sealOnly` | 832 мс | **42 мс** | −95% |
-| **freeze + seal в тесте** | **1668 мс** | **100 мс** | **−94%** |
-| `obj.fields` | 977 мс | **733 мс** | −25% |
-| `obj.json` | 837 мс | **654 мс** | −22% |
-
-`obj.fields` и `obj.json` ускорились заодно: меньше промежуточных shape-аллокаций и GC-давления. `r30-freeze-test` — **60/60** (включая уникальные shape'ы, повторные freeze/seal, frozen-дескрипторы, массивы, вложенность).
-
-### classList, события и DOM: no-write для classList и меньше аллокаций на слушателях
-
-- **classList no-write** (`df72247a448`): `run_update_steps` не пишет атрибут `class`, если сериализованный token set совпадает с сохранённой строкой, с которой он синхронизирован (шаг 2 update steps). На no-op `add` уже существующего токена — **−40…−50%** (8,2–10,6 → 5,2 мкс/операция), мульти-токеновые вызовы — −10…−27%; `toggle('hot')` и обычные `add/remove` — без изменений.
-- **События** — upstream `2441b9c739` «Store Web IDL callbacks directly on event listeners» (cherry-pick `7342d40042c`): `IDLEventListener` как отдельная C++-клетка удалён, callback хранится прямо в слушателе; меньше аллокаций на 1000 слушателей. В замерах `events` — −0…−10%, в шуме; изменение оставлено как упрощение хранилища и upstream-тест.
-- **dom-bench total:** 313–330 → **260–273 мс** (два прогона 260,3 / 273,0; третий 307,0; медиана 273). Цель ≤280 мс взята по медиане; третий прогон выше — устройство «дышало». Отдельного ≥10–15% выигрыша Q5a не даёт; изменения оставлены, потому что регрессий нет, а no-op-путь classList и хранилище слушателей стали чище.
+Взяты и их upstream-тесты (TestCookieJar, cookie-change-events, same-host-iframe-connections, `shared_connections.rs`), но отдельные host-тесты из этих коммитов **не запускались**: TestCookieJar/LibWebText security/RequestServer на устройстве не идут; Test262 merged покрывает JS-часть (включая JIT shape-declare), но не cookies/сеть. Не вошли: CSP-prefetch #19485 (в нашем дереве нет Rust-файла CSP), blob-origin #19496 (нет Hub-архитектуры), typed-array shape-declare `3765f5cd328` (нет нужного intrinsic), animation/idle callbacks → Rust (8 конфликтных файлов); Generational GC/idle collection — не трогали. Это точечный набор, а не полный перенос 2026.52.
 
 ### Что ещё проверяли
 
 | Проверка | Результат |
 |---|---|
-| `r33-style` | **51/51** (signed 0.4.9) |
-| `r32-dom` | **48/48** |
-| `r23-cssom` | **52/52** |
-| `r30-freeze` | **60/60** |
-| `r29-regexp` | **59/59** |
-| `r22-sort` | **63/63** |
-| `r27-remove` | **37/37** |
-| `r19-array` / `splice` / TA | **133/133**, **55/55**, **57/46/66/17** (на RC `rc/0.4.9` до signed-смоука) |
-| x500, Moto | **102,2 / 105,1** (lo 91,2–100,3); `WEBGL-FENCE: created=3495 gpu_waits=3240 cpu_waits=0 timeouts=0 fallbacks=0` |
-| Краши | **0** FATAL/SIGSEGV/ANR |
+| WebGPU I1 (API) | `typeof navigator.gpu = object`, `requestAdapter()` → `GPUAdapter`, `requestDevice()` → `GPUDevice`, `device.queue === queue` — ок |
+| WebGPU I2 / I3 / I4 (регрессии) | треугольник, плоский куб, текстурированный куб с текстурой/depth/readback — ок; readback `MATCH=true` |
+| WebGPU I5 (авто, 2 канваса, ошибки) | авто без флагов: 103,3–119,0 fps; 2 канваса: 90,8–119,6 fps; naga-диагностики/ошибки — ок |
+| WebGPU I6 | `device.lost`/`destroy`, error scopes (7 сценариев), `mappedAtCreation`, `writeBuffer` offsets, blend/cull/topology/loadOp/storeOp — ок; 0 крашей; 118,6 fps за 40 с |
+| WebGPU: CPU-copy fallback / A1 / обычная Limes | работают; normal — без слоя; 0 ошибок |
+| `r33-style` / `r32-dom` / `r23-cssom` / `r30-freeze` / `r29-regexp` / `r22-sort` / `r27-remove` | **51/51, 48/48, 52/52, 60/60, 59/59, 63/63, 37/37** (merged 0.5) |
+| `r19-array` / `splice` / TA | **133/133, 55/55, 57/46/66/17** (merged 0.5) |
+| Test262 (JIT и non-JIT) | **53 530 / 579 / 2 / 0**, новых 0, 0 пофайловых расхождений |
+| x500 + `WEBGL-FENCE` | merged: 104,1 / 100,3 / 105,2; A/B: 103,8 против 98,5 у 0.4.9; timeouts=0, fallbacks=0; 0 крашей |
+| Память | I6: app PSS 141 523 → 148 072 кБ за 12→36 с; `:Compositor` после `device.destroy()` 211 243 кБ против 363 307 кБ до destroy (2 канваса, I5); 4750 кадров за 40,1 с |
 
-**Test262 — GO.** Кандидат `perf/dom2-049 @ df72247a448` (Q1b + Q2 + Q3a + Q3b + Q5a) прогнан на полном tc39/test262 (54 111 тестов) на host-билде LibJS: **53 530 PASSED / 579 FAILED / 2 SKIPPED / 0 TIMEOUT**, process/metadata/harness/runner — 0; с JIT — **53 530 / 579 / 2 / 0**, идентично; **0 новых падений/таймаутов/крешей** относительно baseline `host-tests/0.4.8` и upstream; **0 пофайловых расхождений** с baseline, upstream и между JIT/не-JIT. Набор 579 FAILED — тот же список, что у baseline/upstream (штатные неподдержанные фичи: source-phase imports, `import defer`, Promise keyed, immutable ArrayBuffer, ShadowRealm, TCO, decorators, RegExp buffer-boundaries, AbstractModuleSource).
+### Чего в 0.5.0 нет
 
-Test262 — чисто ECMAScript-набор: **Q5b (CSSOM-мемо)** и Q5a (events/classList) относятся к LibWeb, который в host-сборке не компилируется. Они проверены на устройстве (`r33-style` 51/51, `r32-dom` 48/48, `r23-cssom` 52/52); GO относится к кандидату `df72247a448`, финальный `release/0.4.9` — тот же код плюс bump и Q5b.
-
-### Чего в 0.4.9 нет
-
-- **Новых функций и изменений интерфейса нет** — только скорость и фиксы. Меню, вкладки, настройки, Limes Bench — как в 0.4.8.
-- **WebGPU-слой не входит** — перенесён (решение владельца); `rc/0.4.9-webgpu` и `feat/webgpu-*` не трогались и не собирались в этом раунде. WebGPU в браузере по-прежнему нет.
-- **Q4 callbacks / `find` / `findIndex` / `map` / `filter` не вошли** — запаркованы. Runtime-специализация вызова callback (аналог SortComparator) оказалась **в 2–3 раза медленнее** штатных JS-builtin'ов на JIT-устройстве (find 35 против 12–17 мс, map 78 против 27–33, filter 101 против 27–33 на 600k вызовов) и была откачена. Порт `b2529a4f` начат, но для продолжения нужна волна builtin-intrinsics; в `perf/jitcb-049` только `b2529a4f`.
-- **A1 (нативный `find`/`findIndex`) и IDL-изменения не вошли** — перенесены.
-- **`sort1 ≤2,8 с` не достигнут** (3,5–3,9 с); **`getComputedStyle ≤35–40` не достигнут** (~46–49); **`re`-блок ≤1,5–1,8 с не достигнут** (2,43–2,50 с). F1-fast numeric не включался — его роль закрыл CSSOM-memo.
-- **Сравнения с Chrome нет**; о паритете с Chrome не заявляем.
+- **Полного WebGPU-стека нет** — см. «Честные ограничения WebGPU»: один union-слой до 8 канвасов, один color attachment, без MSAA/resolve, compute, storage-текстур/bindings, render bundles, query sets; `rgba8unorm`; `device.lost` только на destroy; нет `onuncapturederror`; `mapAsync(WRITE)` и спековые copy-сигнатуры не поддерживаются; нет WebGPU CTS.
+- **Q4 callbacks / `find` / `findIndex` / `map` / `filter` не вошли** — запаркованы (runtime-специализация оказалась в 2–3 раза медленнее JS-builtin'ов; нужна волна builtin-intrinsics). `sort1 ≤2,8 с`, `getComputedStyle ≤35–40` и re-блок ≤1,5–1,8 с из целей 0.4.9 остаются не взятыми; F1-fast numeric не включался.
+- **Не полный upstream 2026.52:** только 5 cherry-pick'ов (cookies/security, JIT shape-declare, DOMTokenList→Rust, connection reuse); CSP-prefetch, blob-origin, typed-array shape-declare, animation/idle→Rust, Generational GC — не вошли. Host-тесты из up052-коммитов отдельно не запускались.
+- **Новых функций интерфейса, кроме WebGPU, нет:** меню, вкладки, настройки, Limes Bench — как в 0.4.9. WebGPU-настройки/переключателя в UI нет: авто-режим по умолчанию, `webgpu-layer-off.flag` — только файл-флаг для отключения.
+- **Сравнения с Chrome нет**; о паритете с Chrome и полной поддержке WebGPU не заявляем.
 
 ## Ограничения
 
-- **Style-bench плавает.** Signed 0.4.9: 490,1 / 422,2 / 472,2 / 401,8 мс (медиана 447), база 0.4.8 в тот же период 717–815 мс → −35…−44%. На одном билде разброс 402–490; фазы тоже гуляют. Смотрите диапазоны и медиану, а не одно число. **dom-bench:** 260–273 мс в двух прогонах из трёх, третий — 307; медиана 273; база 313–330; цель ≤280 взята по медиане.
-- **`getComputedStyle`:** ~46–49 мс (signed-фаза 46,8–55,6, лучший 46,9) против 126,7 в 0.4.8; цель ≤35–40 не взята. Основное время — ~26–27 мс обновление стилей + ~17 мс чтения.
-- **`sort1`:** 3521–3878 мс против 4096 (−5…−15%); цель ≤2,8 с не взята. `sort2` 971–1071 мс (цель ≤1,6 с взята), `reverse` 11 мс.
-- **Built-in Objects:** 24,4–28,2 с против 30,8–33,0 — диапазон широкий из-за состояния девайса; о паритете с Chrome не заявляем, сравнение с Chrome в этом раунде не проводилось.
-- **RegExp:** `re.create` 112–128 → 32–38 мс (−70%); `exec`/`replace` — в пределах шума; regexp-блок 2,60–2,94 → 2,43–2,50 с. Цель ≤1,5–1,8 с не взята.
-- **Test262:** GO — на кандидате `df72247a448` (Q1b+Q2+Q3a+Q3b+Q5a), не на финальном коммите; Q5b/Q5a Test262 не покрывает (LibWeb) — они проверены на устройстве (`r33-style` 51/51, `r32-dom` 48/48, `r23-cssom` 52/52). Test262 — только ECMAScript, host x86_64, не Android; 579 FAILED — штатные неподдержанные фичи, не регрессии.
-- **Только Moto.** Tecno в этом раунде не трогали. **izzy-APK на устройстве не запускался** — только `apksigner verify` и `aapt2 dump badging`; signed standard установлен и прогнан на Moto.
-- **PSS не измерялся**, длительный соак (5/10 минут) в этом раунде не проводился; `x500` — два окна (102,2 / 105,1, lo 91,2–100,3), `WEBGL-FENCE` без таймаутов/фолбэков.
-- **`r19-array` 133/133, `splice` 55/55, TA 57/46/66/17** прогнаны на RC-сборке `rc/0.4.9` до signed-смоука; на signed 0.4.9 — `r33-style`, `r32-dom`, `r23-cssom`, `r30-freeze`, `r29-regexp`, `r22-sort`, `r27-remove`.
-- **Не вошло:** WebGPU-слой (перенесён), Q4 callbacks/`find`/`findIndex`/`map`/`filter` (запарковано), A1/IDL (перенесены), F1-fast numeric; `sort1`, `getComputedStyle ≤35–40` и `re`-блок ≤1,5–1,8 с целей не достигли.
-- **Функциональные ограничения 0.4.5–0.4.8 остаются:** Ozon antibot, нет Widevine/DRM, только подписанные Mozilla XPI, перевод требует GMS, PWA без push/background sync/WebAPK, TenVault read-only.
-- **Неофициальная сборка.** Limes 0.4.9 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative и не является официальным релизом Ladybird.
+- **WebGPU-цифры — только Moto G60s (Mali-G76 MC4), 120 Гц.** Zero-copy 106–123 fps (120-кадровые окна, merged), 40 с — 118,6 fps (avg 8,43 мс, p95 11,07); 2 канваса — 90,8–119,6 fps; resize — 113,9 fps. На финальном signed 0.5.0: без записи — до 120 fps (i5-test, после прогрева 118–120; два канваса 95,5–105,6), с записью экрана — 52,9–79,3 fps (куб, первый прогон) и 62,4–91,9 fps (два канваса). Запись экрана и первый запуск снижают fps; 120 fps — потолок дисплея Moto. На других GPU/устройствах не проверялось. Покрытие — наши страницы I1–I6, не WebGPU CTS.
+- **WebGPU-ограничения:** один union-слой до 8 канвасов, только авто-режим; промежутки между несоприкасающимися канвасами чёрные; перекрытия — по `canvas_id`; один color attachment; нет MSAA/resolve, compute, storage, render bundles, query sets, timestamps; формат только `rgba8unorm`; `mapAsync(WRITE)` и частичный `mappedAtCreation` не поддерживаются; `copyTextureToBuffer` — I4-сигнатура, `copyBufferToTexture` нет; `device.lost` только на `destroy()` (реальная потеря устройства не детектится, `GPUDeviceLostInfo` — plain-объект); ошибки вне scope не идут в `onuncapturederror`; scopes не вложенные стеки; OOM не провоцировался; синхронные mailbox-запросы требуют уже поднятого слоя; `device.destroy()` не убивает канвас-текстуры/слой; teardown VM при уходе со страницы не делается.
+- **A1-слой и legacy-флаги остаются:** `webgpu-spike.flag` — CPU-copy fallback/A1-оверлей (не zero-copy), `webgpu-layer.flag`/`webgpu-layer-inline.flag` — debug-override, `webgpu-layer-off.flag` — opt-out. Авто-режим — основной путь.
+- **Регрессии 0.5 — по merged-кандидату `b9116dbc0a5`:** x500 A/B 103,8 против 98,5 у 0.4.9 (разброс ±5–8 fps); style-bench merged — первый прогон 755 мс (outlier после install), далее 424,8–467,0, медиана ~450; dom 259,7 / 265,9; тесты зелёные, 0 крашей. Это не финальный коммит 0.5.0, а кандидат, на котором гонялись WebGPU/регрессии; финальная сборка — тот же код + bump и I6 (см. «Обновление» и отчёт сборки).
+- **Test262:** GO — для кандидата `b9116dbc0a5` (54 111: 53 530 / 579 / 2 / 0; JIT = non-JIT; новых 0; расхождений 0). Test262 — только ECMAScript; WebGPU, Q1b/Q5a/Q5b, LibWebView/RequestServer/Android им не покрываются; host x86_64, не Android; 579 FAILED — штатные неподдержанные фичи, не регрессии. Host-тесты из up052 (TestCookieJar, security, shared_connections) не запускались.
+- **Перф-пакет 0.4.9:** style-bench 401,8–490,1 (медиана 447) при базе 717–815; на одном билде разброс 402–490; `dom-bench` 260–273 в двух прогонах из трёх, третий 307 (медиана 273); `getComputedStyle` ~46–49 (signed-фаза 46,8–55,6; лучший 46,9; цель ≤35–40 не взята); `sort1` 3521–3878 (цель ≤2,8 с не взята); `re.create` −70%, но `exec`/`replace` в шуме и re-блок ≤1,5–1,8 с не взят. Сравнения с Chrome в этом раунде не было; о паритете с Chrome не заявляем.
+- **Только Moto.** Tecno в этом раунде не трогали. **izzy-APK — по статусу сборки:** см. «Обновление»; если на устройстве не запускался — только `apksigner`/`aapt2`. PSS измерялся в I4/I6 (app PSS 141–148 МБ; `:Compositor` 211 МБ после destroy против 363 МБ до); длительного соака больше 40 с не было; утечки отдельно не исследовались.
+- **Q4 callbacks/find/findIndex/map/filter** — запаркованы; A1-native find (0.4.9) и F1-fast numeric не вошли. Функциональные ограничения 0.4.5–0.4.9 остаются: Ozon antibot, нет Widevine/DRM, только подписанные Mozilla XPI, перевод требует GMS, PWA без push/background sync/WebAPK, TenVault read-only. Всё из 0.4.9 (включая Test262-фикс), 0.4.8, 0.4.7, 0.4.6 и 0.4.5 сохранено.
+- **Неофициальная сборка.** Limes 0.5.0 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative; не официальный релиз Ladybird.
 
 ## Обновление
 
-- **Standard APK:** `limes-0.4.9-arm64.apk` — 93 054 821 Б (88,7 МиБ), versionName `0.4.9`, versionCode **39**, SHA-256 `fb484b4cc4aa8d1e5a00633eab17ed414eef59618c1570bf62b78ce0612357f9`. Встроенный апдейтер.
-- **izzy-сборка:** `limes-0.4.9-izzy-arm64.apk` — 93 054 357 Б (88,7 МиБ), versionName `0.4.9-izzy`, versionCode **1035**, SHA-256 `ed5e915986ba4ff4165da60dede0c1f65b1d42d3a43d151a2ccb2866ed7806a8`; `IZZY_BUILD=true`, без встроенного апдейтера, обновления через F-Droid. **На устройстве izzy-APK не запускался** — только `apksigner`/`aapt2`.
-- Обе сборки — arm64, Android 11+ (minSdk 30, targetSdk 35), подписаны тем же сертификатом TenLux (SHA-256 `340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917`); пакет `tech.tenlux.ladybird` не меняется, поэтому 0.4.9 ставится поверх 0.4.8 с сохранением данных.
-- **Манифест обновлений:** `https://tenlux.tech/limes/latest.json` (канонический) и `https://tenlux.tech/ladybird/latest.json` (старый URL, продолжает работать) указывают на 0.4.9 (versionCode 39).
-- **Что внутри:** 0.4.9 — JIT-сборка с продуктовыми дефолтами, новых пользовательских настроек и флагов нет: все оптимизации включены по умолчанию. Исходники: ветка `release/0.4.9`, коммит `9b9dd6044eea979edf4cfedaf07c36fa6f2b30e4` (12 коммитов от `release/0.4.8`, 40 файлов, +623/−314). Сборка: standard `BUILD SUCCESSFUL` 397 с, izzy 71 с.
-- **Ссылки:** сайт — [tenlux.tech/limes](https://tenlux.tech/limes/) (EN: [tenlux.tech/limes/en](https://tenlux.tech/limes/en/)); страница релиза — [tenlux.tech/limes/release-0.4.9](https://tenlux.tech/limes/release-0.4.9/); GitHub — [release v0.4.9](https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.9); публичные бенч-страницы — [Limes Bench](https://tenlux.tech/limes/lab/); changelog — [changelog.json](https://tenlux.tech/limes/changelog.json).
-- **Спасибо** всем, кто тестировал сборки и присылал отчёты: этот выпуск — результат многих прогонов на реальном устройстве. WebGPU вернётся отдельным релизом.
-- **Неофициальная сборка:** Limes 0.4.9 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative.
+- **Standard APK:** `limes-0.5.0-arm64.apk` — 95 182 993 Б (90,8 МиБ), versionName `0.5.0`, versionCode **40**, SHA-256 `9ecfabe808e659312b6b2c77cefeacb55bfdfd658d03fe109c5fbbca12fe1222`. Встроенный апдейтер.
+- **izzy-сборка:** `limes-0.5.0-izzy-arm64.apk` — 95 182 521 Б (90,8 МиБ), versionName `0.5.0-izzy`, versionCode **1036**, SHA-256 `c40964e6ccec85a59147c2c3e671345c978def00d07576148556c48c565f3305`; `IZZY_BUILD=true`, без встроенного апдейтера, обновления через F-Droid. **На устройстве izzy-APK не запускался** — только `apksigner verify` и `aapt2 dump badging`.
+- Обе сборки — arm64, Android 11+ (minSdk 30, targetSdk 35), подписаны тем же сертификатом TenLux (SHA-256 `340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917`); пакет `tech.tenlux.ladybird` не меняется, поэтому 0.5.0 ставится поверх 0.4.9 (и 0.4.8) с сохранением данных.
+- **Манифест обновлений:** `https://tenlux.tech/limes/latest.json` (канонический) и `https://tenlux.tech/ladybird/latest.json` (старый URL, продолжает работать) указывают на 0.5.0 (versionCode 40).
+- **Что внутри:** релизные сборки 0.5.0 — JIT-сборка с продуктовыми дефолтами; новых пользовательских настроек и флагов нет: WebGPU-авто-режим и все оптимизации включены по умолчанию. Исходники: ветка `release/0.5.0`, коммит `810c09cadd98368f915e495584f5eb77b3be3465`. Сборка: standard `BUILD SUCCESSFUL` 6m 42s (402 с), izzy 1m 09s (70 с); JIT ON в обоих CMakeCache; 21 коммит от `release/0.4.9`, 99 файлов, +5935/−106; родитель — `feat/0.5-merge-049 @ 626e8053f60` (WebGPU I5+I6 поверх merge `b9116dbc0a5`).
+- **Ссылки:** сайт — [tenlux.tech/limes](https://tenlux.tech/limes/) (EN: [tenlux.tech/limes/en](https://tenlux.tech/limes/en/)); страница релиза — [tenlux.tech/limes/release-0.5.0](https://tenlux.tech/limes/release-0.5.0/); GitHub — [release v0.5.0](https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.0); публичные бенч-страницы — [Limes Bench](https://tenlux.tech/limes/lab/); changelog — [changelog.json](https://tenlux.tech/limes/changelog.json).
+- **Спасибо** всем, кто тестировал ночные сборки, гонял WebGPU-страницы и присылал отчёты: 0.5.0 — результат многих прогонов на реальном устройстве. WebGPU в Limes продолжает развиваться; ограничения выше — честная карта того, что уже работает, а что — в 0.5.x.
+- **Неофициальная сборка:** Limes 0.5.0 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative.
 
 ## Контрольные суммы
-- `limes-0.4.9-arm64.apk` — 93 054 821 Б, versionCode 39, versionName 0.4.9, SHA-256 `fb484b4cc4aa8d1e5a00633eab17ed414eef59618c1570bf62b78ce0612357f9`.
-- `limes-0.4.9-izzy-arm64.apk` — 93 054 357 Б, versionCode 1035, versionName 0.4.9-izzy, SHA-256 `ed5e915986ba4ff4165da60dede0c1f65b1d42d3a43d151a2ccb2866ed7806a8`.
+- `limes-0.5.0-arm64.apk` — 95 182 993 Б, versionCode 40, versionName 0.5.0, SHA-256 `9ecfabe808e659312b6b2c77cefeacb55bfdfd658d03fe109c5fbbca12fe1222`.
+- `limes-0.5.0-izzy-arm64.apk` — 95 182 521 Б, versionCode 1036, versionName 0.5.0-izzy, SHA-256 `c40964e6ccec85a59147c2c3e671345c978def00d07576148556c48c565f3305`.
