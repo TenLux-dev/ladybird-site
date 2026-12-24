@@ -1,174 +1,185 @@
-# Limes 0.4.8 — вставка в середину массива быстрее в 20 раз, style-бенчмарк на 44% быстрее и Test262 без расхождений
+# Limes 0.4.9 — только скорость и фиксы: style-бенчмарк на 35–44% быстрее, getComputedStyle в 2,7 раза, sort2 вдвое
 
-Релиз от 24 декабря 2026. `splice` в середину массива перестал двигать хвост поэлементно, CSSOM/style получили разбор значений в Rust и ранний выход для `cssText`, а впервые поднятый host-билд LibJS прошёл полный Test262 без единого пофайлового расхождения с эталоном. В микробенчмарке `splice_mid_insert200` (200 вставок в середину) — 5,4–5,8 → **0,2–0,3 мс** (×~20); весь p5 — 7,1–8,0 → **2,3 мс (Moto) / 1,9 мс (Tecno)**. Style-бенчмарк на Moto: **1361 → 758 мс (−44%)**, `cssText` — 352,8 → 55,0 мс (−84%), dom-bench — 373,5 → 329,3 мс (−12%). В боковом меню — пункт «Тесты и замеры» → Limes Bench. Честно: цифры GPUScore-цикла искажены багом харнесса, bitwise/built-in не ускорены, WebGPU в 0.4.8 нет. Всё из 0.4.7, 0.4.6 и 0.4.5 на месте.
+Релиз от 24 декабря 2026. 0.4.9 — оптимизационный выпуск: **без новых функций и изменений интерфейса**, только скорость и исправления. WebGPU-слой перенесён на следующий выпуск. На Moto (signed 0.4.9, JIT): style-bench **717–815 → 401,8–490,1 мс** (медиана 447; −35…−44%); dom-bench **313–330 → 260–273 мс** (медиана 273; один прогон 307); `getComputedStyle` **126,7 → ~46–49 мс**; `Object.freeze`+`seal` **1668 → 100 мс**; `sort2` **2273 → 971–1071 мс**; `re.create` **112–128 → 32–38 мс**; Built-in Objects **30,8–33,0 → 24,4–28,2 с**.
 
 > **Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.** Это не официальный релиз Ladybird.
 
-**Как мерили.** Moto G60s (1080×2460, 120 Гц) и Tecno. Array — `r17-search` (N=3500) и `splice_mid_insert200` (200 вставок), до/после на одном устройстве. Style — `style-bench` (20 тыс. set-операций на фазу; baseline — 6 прогонов 0.4.7, финал — 4), `dom-bench` — 3 прогона; **только Moto**, Tecno в этом раунде не трогали. Test262 — полный tc39/test262 (HEAD `3bdf15a6e251`) на host-билде LibJS под x86_64 Linux, два раннера: без JIT и с JIT. Chrome 159 — ориентир на том же Moto, где указано; style-Chrome снят на Tecno и с Moto напрямую не сравнивается.
+**Как мерили.** Moto G60s (1080×2460, 120 Гц), JIT ON, продуктовые дефолты. Основа — смоук **signed** `limes-0.4.9-arm64.apk` (0.4.9 / vc39), 21:09–21:13: `style-bench` — 4 прогона (490,1 / 422,2 / 472,2 / 401,8 мс, медиана 447), `dom-bench` — 3 прогона (273,0 / 260,3 / 307,0, медиана 273), `x500` — 2 окна. Фазы и отдельные микротесты сняты в раундах 27–33 на debug-RC `rc/0.4.9` (та же база кода) и на 0.4.8; числа в диапазонах — потому что девайс «дышит» (состояние, нагрев, фон). Tecno в этом раунде не трогали; izzy-APK собран, подписан и проверен `apksigner`/`aapt2`, но на устройстве не запускался.
 
-## Что изменилось в 0.4.8
+## Что изменилось в 0.4.9
 
 ### Коротко
 
-| Что | Было (0.4.7) | Стало (0.4.8) |
-|---|---|---|
-| `splice(mid,0,…)` 200 вставок, мс | 5,4–5,8 | **0,2–0,3** |
-| `p5` итого, мс | 7,1–8,0 | **2,3 (Moto) / 1,9 (Tecno)** |
-| style-bench total, Moto | 1361 мс | **758 мс (−44%)** |
-| `cssText`, Moto | 352,8 мс | **55,0 мс (−84%)** |
-| dom-bench total / style, Moto | 373,5 / 124,5 мс | **329,3 / 90,4 мс (−12% / −27%)** |
-| Test262: passed / failed / skipped / timeout | — | **53 530 / 579 / 2 / 0** из 54 111 |
-| Расхождений с upstream `libjs-data` пофайлово | — | **0 из 54 111** (JIT и не-JIT) |
-| x500, Moto | 103–105 | **103,2 / 104,8** |
+| Что | 0.4.8 | 0.4.9 |
+|---|---:|---:|
+| style-bench total, Moto | 717–815 мс | **401,8–490,1 мс** (медиана 447; −35…−44%) |
+| getComputedStyle | 126,7 мс | **~46–49 мс** (signed-фаза 46,8–55,6; лучший 46,9) |
+| dom-bench total, Moto | 313–330 мс | **260–273 мс** (медиана 273; третий прогон 307) |
+| `Object.freeze`+`seal` | 1668 мс | **100 мс** (−94%) |
+| `sort2` (после `reverse`) | 2273 мс | **971–1071 мс** (−53…−57%) |
+| `reverse` | 415 мс | **11 мс** |
+| `sort1` | 4096 мс | **3521–3878 мс** (цель ≤2,8 с не взята) |
+| `re.create` | 112–128 мс | **32–38 мс** (−70%) |
+| Built-in Objects total | 30,8–33,0 с | **24,4–28,2 с** |
+| x500, Moto | 102,5–104,2 | **102–105** (signed: 102,2 / 105,1) |
 
-### Array: `splice` в середину — bulk-перенос
+### Стили: повторный CSSOM-сет больше не парсится заново
 
-**Что было.** В packed-фаст-пути `splice` ветка роста (`item_count > delete_count`, вставка с увеличением длины) сдвигала хвост **поэлементно** через `indexed_put`: 200 вставок в середину занимали 5,4–5,8 мс.
+**Что было.** Каждая установка `style.opacity`, `style.color`, `style.display`, `setProperty` и т.п. заново парсила значение и проходила prepare/update, даже если в том же блоке уже стояло ровно то же значение.
 
-**Что сделано.** Вставка идёт через тот же `splice_packed_indexed_elements`, что и удаление: собираются `items: Vec<Value>` из аргументов, один `core::ptr::copy` сдвигает хвост вправо (перекрытие допустимо), `copy_nonoverlapping` кладёт вставленные элементы, размер выставляется один раз. Условия входа прежние (simple packed, дефолтные прототипы, `size == initial_length`, extensible, writable length, размеры ≤ `u32::MAX`); holey/sparse, frozen/preventExtensions, non-writable length и subclass идут старым generic-путём. В `object.rs` снят `#[cfg(feature = "jit")]` с `splice_packed_indexed_elements` — метод доступен и не-JIT сборке.
+**Что сделано.** В `DeclarationBlock` добавлено **мемо последнего CSSOM-сета** (`be5fbea6fd4`): `set_supported_property` сравнивает входящий текст свойства с текстом последнего сета этого блока **до парсинга и до prepare/update**. Если совпадают свойство, текст, флаг `!important` и **revision блока** — сет пропускается. Revision меняется при любом другом изменении деклараций, поэтому устаревшего попадания нет; при несовпадении всё идёт прежним путём. Плюс в 0.4.8 уже был `cssText` early-out (F2) — он остался.
 
-**Цифры (`r17-search`, мс; «до» — 0.4.7/r17, r19-билд):**
+**Результат (signed 0.4.9, Moto, 4 прогона):** style-bench total **490,1 / 422,2 / 472,2 / 401,8 мс**, медиана **447**; база 0.4.8 в тот же период **717–815 мс** → **−35…−44%**. Каждый из 4 прогонов ниже базы. На одном и том же билде разброс заметный (402–490 мс), это состояние девайса, а не разные сборки.
 
-| Операция | до (r17) | 0.4.8, Moto | 0.4.8, Tecno |
-|---|---|---|---|
-| `p5_splice_mid_insert200` | 5,4–5,8 | **0,2–0,3** | **0,2–0,3** |
-| `iso_splice_mid200` | 6,0–6,5 | **0,2–0,3** | **0,2–0,3** |
-| `p5_splice_from_end` | 0,4 | 0,3–0,4 | 0,3–0,4 |
-| `p5_unshift500` / `shift500` | 0,7–0,8 / 0,6–0,7 | 0,7 / 0,6–0,7 | 0,6 / 0,5 |
-| **p5 итого** | **7,1–8,0** | **1,9–2,3** | **1,9** |
+**Фазы style-bench на signed 0.4.9 (мс, минимум–максимум за 4 прогона):**
 
-Цель p5 ≤ 4 мс выполнена. **p4 не изменился:** 117,0 мс (Moto) / 112,0 мс (Tecno) — основная его часть это `find` + `findIndex` (58–62 мс), а они остались JS-реализацией, которую компилирует JIT. Нативный `find`/`findIndex` пробовали — он оказался **медленнее** JIT-JS (70,3 против 58,0 мс на Tecno; 74,6 против 62–64 на Moto) и был откачен. Ускорять `find` нужно через call-путь/инлайн (B2), а не нативным циклом.
+| Фаза | 0.4.9 |
+|---|---:|
+| opacityVar | 48,9–55,8 |
+| opacitySame | 22,1–27,6 |
+| opacityDetached | 38,0–44,4 |
+| colorVar | 20,9–29,1 |
+| displayToggle | 19,5–27,7 |
+| setProperty | 25,4–30,8 |
+| cssText | 51,9–67,9 |
+| getComputedStyle | 46,8–55,6 |
+| classList | 42,7–57,2 |
+| setAttr | 11,2–14,5 |
 
-**Семантика:** `r19-array` — **133/133** (67 старых + 66 новых: `find`/`findIndex` и `splice-mid` — от basic/at0/negative до holey/sparse/frozen/preventExtensions/non-writable length/subclass, 3500 элементов, 12 аргументов, 50 вставок), `splice-test` — **55/55**, `ta-semantics` 57/57, `ta-nursery-sem` 46/46, `ta-lazybuf-sem` 66/66, `webgl-texbuf` 17/17 — на финальной сборке (Moto); r19-набор также на Tecno. 0 крашей.
+`opacityOneEl` (там каждый раз разные значения, мемо не попадает) — 57–99 мс: не трогали, шум. В раунде CSSOM-фиксов 0.4.8 total был 1361 мс, но к 0.4.9 база — 717–815; честное сравнение здесь именно с ней.
 
-### CSSOM и style: разбор значений в Rust и cssText early-out
+### getComputedStyle и инвалидация после remove: убрана квадратичная зависимость
 
-**Что было.** Сеттеры `CSSStyleProperties` ходили в C++ `web_css_style_map_parse` → `parse_css_value` round-trip через FFI-границу.
+**Причина.** После удаления большой группы узлов style invalidation шла по цепочке `departed_next_map` заново для каждого удалённого узла: `live_from(node)` проходил цепочку до первого живого соседа, и на N удалённых получалось O(N²). На remove 6000 это давало 700+ мс.
 
-**Что сделано — два шага:**
+**Фикс** (`1753ecbce78`, 1 файл, +40): мемоизация `departed_live_map` в `invalidate_in` — для каждого удалённого узла первый живой узел его departed-цепочки вычисляется один раз за транзакцию (один проход с заполнением всего пути); `live_from` для уже известных узлов отвечает из карты. Стили и дерево не меняются — только сложность.
 
-1. **Upstream `f2e11677c7` «Parse CSSOM property values directly in Rust»** (чистый cherry-pick, 9 файлов, +86/−76). Сеттер `set_declared_property` больше не ходит в C++ `web_css_style_map_parse` → `parse_css_value` round-trip: Rust `CSSStyleDeclaration::parse_value()` берёт `web_css_declaration_in_quirks_mode()` и вызывает `parse_declaration_value()` → `parse_standalone_property_value()` — тот же парсер, что у атрибутов, но без FFI-обёртки. Typed OM parse-пути идут через `parse_value_for_property`/`declaration.parse_value`; `web_css_style_map_parse` убран. Upstream-тест `style-property-owner-quirks` (quirks-mode unitless width + relative url в `backgroundImage`) воспроизведён в нашем наборе.
-2. **Своя F2 — `cssText` string early-out** (4 файла, +45). `CSSStyleProperties` запоминает последний текст, присвоенный через `cssText`; если присваивается тот же текст и декларации с тех пор не менялись — `set_css_text` сразу возвращает `Ok(())`, не запуская prepare/parse/replace/changed. Кэш сбрасывается на **любом** другом изменении: `declarations_changed()`, `set_declarations_from_text()`, `set_declarations_from()` (`setAttribute('style')`, adopt/копии); invalid-сеттер ничего не меняет — кэш остаётся. No-op только когда текст совпал с последним `cssText` и декларации не трогали другим путём.
+**Цифры (Moto, 0.4.8 → 0.4.9):**
 
-**Почему F2 понадобился.** Один upstream-фикс ускорил parse-фазы на 9–27%, но `cssText` стал хуже: 352,8 → 415,0 мс (+18%), а total — 1361 → 1293 мс (−5%, шум). Early-out переломил картину: `cssText` 54–60 мс во всех 4 финальных прогонах (было 325–455).
+| Что | 0.4.8 | 0.4.9 |
+|---|---:|---:|
+| style update после remove 3000 | 98,2 мс | **17,9 мс** |
+| style update после remove 6000 | 701,5 мс | **35,1 мс** |
+| min2 afterRemove | 290,5 мс | **26,2 мс** |
+| первый getComputedStyle (pre1) | 106,3 мс | **26–27,5 мс** |
+| getComputedStyle (фаза style-bench) | 126,7 мс | **~46–49 мс** |
 
-**Style-bench, Moto (мс, медианы; 20k set-операций на фазу):**
+`getComputedStyle` теперь — это ~26–27 мс на обновление стилей после remove плюс ~17 мс на сами чтения; цель ≤35–40 мс **не взята**, осталось ~46–49 (в signed-смоуке фаза 46,8–55,6, лучший 46,9). Это всё равно в 2,7 раза быстрее, чем 126,7 в 0.4.8. `r27-remove-test` — **37/37** (одинаковый JSON до/после).
 
-| Фаза | 0.4.7 | +f2e | **+f2e+F2 (0.4.8)** | Δ к 0.4.7 |
-|---|---:|---:|---:|---:|
-| opacityVar | 141,8 | 120,4 | **94,9** | −33% |
-| opacitySame | 101,6 | 74,1 | **64,4** | −37% |
-| opacityDetached | 127,7 | 115,9 | **84,9** | −34% |
-| opacityOneEl | 84,5 | 84,8 | **53,0** | −37% |
-| colorVar | 118,9 | 96,2 | **72,8** | −39% |
-| displayToggle | 93,2 | 74,6 | **57,5** | −38% |
-| cssText | 352,8 | 415,0 | **55,0** | −84% |
-| setProperty | 112,5 | 96,5 | **69,0** | −39% |
-| getComputedStyle | 126,2 | 125,9 | **126,7** | 0% |
-| classList | 86,0 | 77,0 | 69,0 | шум |
-| setAttr | 13,9 | 18,4 | 12,8 | шум |
-| **total** | **1361,1** | **1293,5** | **758,2** | **−44%** |
+### Array: `sort` и `reverse` — адаптивная сортировка и специализированный компаратор
 
-**dom-bench, Moto (3 прогона):** total **373,5 → 329,3 мс (−12%)**, style-фаза **124,5 → 90,4 мс (−27%)**; остальные фазы (`create`, `innerHTML`, `getById`, `qsa`, `qs`, `classList`, `setAttr`, `events`) — в шуме.
+**Что сделано (`5272864a367`, 3 файла, +196/−37):**
+- **SortComparator** — специализированный повторный вызов компаратора: на сортировку один раз вычисляются function/callee/executable/StackFrameInfo, дальше компаратор вызывается напрямую через `with_callee_context → prepare`, а не общим `call_function_object`; проводка в `Array.prototype.sort` и `toSorted`.
+- **Natural-run adaptive merge sort** с `MIN_RUN=32` и бинарной вставкой: восходящий run остаётся как есть, строго нисходящий стабильно разворачивается, короткий run добирается стабильной бинарной вставкой до 32, затем попарные слияния. Стабильность сохранена.
+- **Packed `reverse`** — быстрый путь `Array.prototype.reverse` через `Object::reverse_packed_indexed_elements`.
 
-**Что осталось.** `getComputedStyle` не тронут: **126,7 против 11,5 мс у Chrome-ориентира** (10×, другой класс задач). Основной оставшийся разрыв — он и per-set prepare/invalidation (`opacityVar` 94,9 против 22,4 мс). Это 0.4.9. Разброс style-bench большой (baseline 1229–1481, финал 735–894), поэтому смотрим и на отдельные фазы.
+**Цифры (Moto, JIT; 0.4.8 → 0.4.9, A/B в один период):**
 
-**Проверки CSSOM:** `r23-cssom-test` — **52/52** на 0.4.7 и на финальной 0.4.8-сборке (26 новых проверок F2: same-text no-op, сброс после `style.opacity`/`setAttribute('style')`/`removeProperty`, `cssText=''`, invalid setter, смена текста, detached→attach, `getComputedStyle`). x500: **103,2 / 104,8** (2 окна), 0 крашей; FATAL/SIGSEGV/ANR нет.
-
-### Test262: первый полный прогон на host-билде LibJS
-
-**Что сделано.** В отдельном worktree `host-tests/0.4.8` (ветка от `release/0.4.7`) впервые поднят **host-билд LibJS** под x86_64 Linux (clang 20.1.8, без GUI) и собран `test262-runner`. Прогнан **весь tc39/test262** (HEAD `3bdf15a6e251`): 54 406 `.js`-файлов минус 295 фикстур = **54 111 тестов**. Дополнительно собран второй раннер с `ENABLE_JS_JIT=ON` — на нём прогнан тот же полный набор.
-
-**Результат после включения фикса (0.4.8):**
-
-| Прогон | Total | PASSED | FAILED | SKIPPED | TIMEOUT | Process / metadata / harness / runner |
-|---|---:|---:|---:|---:|---:|---:|
-| host, `ENABLE_JS_JIT=OFF` | 54 111 | **53 530** | **579** | **2** | **0** | 0 / 0 / 0 / 0 |
-| host, `ENABLE_JS_JIT=ON` | 54 111 | **53 530** | **579** | **2** | **0** | 0 / 0 / 0 / 0 |
-| upstream `libjs-data` (тот же test262) | 54 111 | 53 530 | 579 | 2 | 0 | 0 / 0 / 0 / 0 |
-
-**Пофайловое сравнение с эталоном upstream `libjs-data`:** **0 расхождений из 54 111** — и на не-JIT, и на JIT-раннере.
-
-**Единственный таймаут и что исправлено.** До фикса было 53 529 / 579 / 2 / **1**: `test/staging/sm/String/replace-math.js` уходил в `TIMEOUT_ERROR` (10 с, и >60 с даже при `-t 60`), хотя у upstream проходил. Причина — старая разница ветки с master: тест делает `x.replace(/(.+)/g, rep)` на строках в миллионы символов и ждёт длину ~68 млрд; LibJS уходил в гигантскую аллокацию/копирование до проверки размера. В 0.4.8 включён upstream-фикс **`2281b50a873` «LibJS: Check the size of expanded replacements before allocation»** — после него тест проходит за **0,0155 с**, итог — 53 530 / 579 / 2 / 0. JIT-раннер даёт идентичный результат.
-
-**Из чего состоят 579 FAILED (до фикса — 580 с таймаутом):**
-
-| Кол-во | Категория |
-|---:|---|
-| 163 | source-phase imports / import attributes (`import.source(...)`, import bytes) — синтаксис/API не поддержаны |
-| 99 | `import defer` — синтаксис не поддержан |
-| 87 | Promise keyed combinators (`Promise.allKeyed` / `allSettledKeyed`) не реализованы |
-| 65 | ArrayBuffer immutability (immutable buffers, `sliceToImmutable`, `transferToImmutable`) |
-| 64 | ShadowRealm не реализован |
-| 34 | переполнение стека (TCO / proper tail calls) |
-| 20 | decorators — синтаксис не поддержан |
-| 8 | RegExp v/u-mode `buffer-boundaries` |
-| 8 | AbstractModuleSource не реализован |
-| 32 | прочее (мелкие Test262Error/SyntaxError; до фикса сюда входил и таймаут `replace-math`) |
-
-Это штатный профиль неподдержанных proposals/фич (пробелы `test/language` — 323, `test/built-ins` — 250, остальное staging/intl402), а не падения host-сборки. **2 SKIPPED** — `Atomics.wait`-тесты с метаданными `CanBlockIsFalse` (как и у upstream).
-
-**Что это значит.** Появился воспроизводимый conformance-оракул: регрессии LibJS теперь ловятся на полном Test262, а не только на своих on-device наборах. Но Test262 проверяет JS-семантику, а не DOM/CSS/Android; гонялся **host x86_64**, не Android-сборка; `test262-parser-tests` и `test-js`/`test-wasm` не запускались. 579 падений — отсутствующие фичи языка, не регрессии; в 0.4.8 они не чинились.
-
-### Боковое меню: «Тесты и замеры» → Limes Bench
-
-В боковое меню браузера добавлен пункт **«Тесты и замеры»** (EN: **«Benchmarks & tests»**) с иконкой `ic_article`. Он открывает **`https://tenlux.tech/limes/lab/`** — публичные бенч-страницы Limes (WebGL, TypedArray, Array и другие). Строки — RU и EN; пункт доступен из меню на любой странице; lab — обычный сайт, без специальных прав.
-
-### Честно про GPUScore: где баг харнесса, а где — мы
-
-Мы сняли Chrome 159 через CDP на том же Moto и том же `/run/`, чтобы не гадать. **`TypeError: Cannot read properties of null (reading 'appendChild')` в `_addTiming`/`benchmarkHelpers.js:173` — баг самого GPUScore, а не Limes.** Top-level страница `/run/tests/.../?bmQueueIndex=…` — wrapper (title, `BenchmarkHelpers`, но `#bm-dashboard` нет, `window === window.top`); она-то и бросает исключение, а настоящий тест грузится в **iframe** `content.html` (`window !== window.top`, дашборд есть). Chrome бросает то же исключение с тем же стеком, и iframe-тест при этом проходит. Наши `iframe`, `blob:`-iframe, `srcdoc`, `about:blank`+`document.write` и sandbox-фреймы работают. **Фикса нет и не нужно.**
-
-Поэтому **цифры GPUScore core-тестов (Array/Bitwise) искажены харнессом и не годятся для сравнения**: цикл wrapper→iframe→навигация у Limes 9,39 / 7,39 / 43,0 с против Chrome 4,1 / 3,86 / 18,3 с — это время обвязки и загрузки, а не время JS-теста. Честные локальные ориентиры (одинаковые страницы, один Moto):
-
-| Локальная страница | Limes 0.4.8 | Chrome 159 | Отношение |
+| Метрика | 0.4.8 | 0.4.9 | Δ |
 |---|---:|---:|---:|
-| Bitwise content в iframe (3 итерации) | **375 мс** | 272 мс | 1,38× |
-| Built-in (локальная копия, 3 итерации) | **32,29 с** | 16,47 с | 1,96× |
+| `sort1` (3500 сортировок ×512) | 4096 мс | **3521–3878 мс** | −5…−15% |
+| `sort2` (почти отсортированный, после reverse) | 2273 мс | **971–1071 мс** | −53…−57% |
+| `reverse` | 415 мс | **11 мс** | −97% |
+| сравнений в `sort2` | 23,9 млн | **11,6 млн** | −51% |
+| стоимость сравнения | 100 нс | **85–91 нс** | −9…−15% |
 
-То есть реальный разрыв — примерно **1,4× на Bitwise и 2× на Built-in**, а не «8×» и не «в 3 раза быстрее». Мы всё ещё медленнее — и не обещаем обратного.
+Цель `sort2 ≤ 1,6 с` взята с запасом; цель `sort1 ≤ 2,8 с` **не взята** (3,5–3,9 с): компаратор ускорился, но сравнений в `sort1` столько же — 41,6 млн; для 2,8 с нужен call-путь/инлайн следующего уровня.
 
-**Что пробовали и не вошло.** Для Built-in пробовали natural-run adaptive merge sort + packed-фаст-путь `Array.prototype.reverse`: `reverse` 412 → 10 мс, `sort2` 2227 → ~1476 мс, но итог Built-in 30,88 → 30,54 с — **1–4%, в пределах разброса baseline и ниже порога 10–15%** → откатили, в 0.4.8 не вошло. B2 (call feedback → CallDirect) и B3 не вошли. **WebGPU-спайк** (wgpu-native + naga, `WGPU_TRI_PASS` на Tecno) — не в 0.4.8, только планы 0.4.9+; WebGPU в браузере по-прежнему нет (в GPUScore тест Skipped).
+**Built-in Objects total:** 30,8–33,0 → **24,4–28,2 с** (лучший прогон 24,4 с — после Q3b; далее 28,2 с — шум устройства; в 0.4.8 диапазон 30,8–33,0). Это не паритет с Chrome: сравнения в этом раунде нет, а разброс велик.
+
+### RegExp: `new RegExp` с тем же паттерном берёт готовый regex
+
+**Что сделано (4 upstream-cherry-pick'а Q3a):** `03b6ab44595` — общий кэш скомпилированных regex между вызовами конструктора `RegExp`; `ae1e2ba7d07` — прямое чтение/запись слотов `lastIndex` в исполнении; `34b3d8290ab` — матчи для replace выделяются при первом совпадении; `b3ba6240b70` — аргументы функций-replacer'ов собираются на месте.
+
+**Цифры (Moto, JIT; 0.4.8 → 0.4.9):**
+
+| Метрика | 0.4.8 | 0.4.9 | Δ |
+|---|---:|---:|---:|
+| `re.create` (`new RegExp(pattern, flags)` ×3500) | 112–128 мс | **32–38 мс** | −70% (68–73%) |
+| `re.exec` (exec-loop) | 889–1012 мс | 882–887 мс | −3…−10%, шум |
+| `re.replace` (string/function replacers) | 1611–1800 мс | 1512–1589 мс | −4…−13%, шум |
+| regexp-блок целиком | 2,60–2,94 с | **2,43–2,50 с** | −5…−12% |
+
+Цель «regexp-блок ≤1,5–1,8 с» **не взята**: основной выигрыш дал только compile-кэш (`re.create` −70%, ~80–90 мс из ~30 с общего Built-in), а `exec`/`replace` по-прежнему определяются движком. `r29-regexp-test` — **59/59** (кэш/шаринг, независимые `lastIndex`, literal vs конструктор, `new RegExp(rx)`, флаги, replace-функции).
+
+### Object.freeze/seal: один shape вместо цепочки переходов
+
+**Причина.** Для каждого уникального shape `Object.freeze`/`seal` строили цепочку из N `create_configure_transition` (до ~50 промежуточных shape на объект; ~175 тысяч shape-объектов на 3500 заморозок) — отсюда аллокации, GC и время.
+
+**Фикс (`986f4bbde6f`, 2 файла, +37/−14):** `Shape::create_integrity_level_shape(vm, level, properties)` собирает итоговый shape за один шаг: один `new_from_previous_shape`, одна копия descriptor-array, выставление атрибутов (configurable=false; для frozen ещё и writable=false) и non-extensible-переход.
+
+**Цифры (Moto, JIT; 0.4.8 → 0.4.9):**
+
+| Метрика | 0.4.8 | 0.4.9 | Δ |
+|---|---:|---:|---:|
+| `freezeOnly` | 836 мс | **58 мс** | −93% |
+| `sealOnly` | 832 мс | **42 мс** | −95% |
+| **freeze + seal в тесте** | **1668 мс** | **100 мс** | **−94%** |
+| `obj.fields` | 977 мс | **733 мс** | −25% |
+| `obj.json` | 837 мс | **654 мс** | −22% |
+
+`obj.fields` и `obj.json` ускорились заодно: меньше промежуточных shape-аллокаций и GC-давления. `r30-freeze-test` — **60/60** (включая уникальные shape'ы, повторные freeze/seal, frozen-дескрипторы, массивы, вложенность).
+
+### classList, события и DOM: no-write для classList и меньше аллокаций на слушателях
+
+- **classList no-write** (`df72247a448`): `run_update_steps` не пишет атрибут `class`, если сериализованный token set совпадает с сохранённой строкой, с которой он синхронизирован (шаг 2 update steps). На no-op `add` уже существующего токена — **−40…−50%** (8,2–10,6 → 5,2 мкс/операция), мульти-токеновые вызовы — −10…−27%; `toggle('hot')` и обычные `add/remove` — без изменений.
+- **События** — upstream `2441b9c739` «Store Web IDL callbacks directly on event listeners» (cherry-pick `7342d40042c`): `IDLEventListener` как отдельная C++-клетка удалён, callback хранится прямо в слушателе; меньше аллокаций на 1000 слушателей. В замерах `events` — −0…−10%, в шуме; изменение оставлено как упрощение хранилища и upstream-тест.
+- **dom-bench total:** 313–330 → **260–273 мс** (два прогона 260,3 / 273,0; третий 307,0; медиана 273). Цель ≤280 мс взята по медиане; третий прогон выше — устройство «дышало». Отдельного ≥10–15% выигрыша Q5a не даёт; изменения оставлены, потому что регрессий нет, а no-op-путь classList и хранилище слушателей стали чище.
 
 ### Что ещё проверяли
 
 | Проверка | Результат |
 |---|---|
-| `r23-cssom-test` | **52/52** (0.4.7 и финальная 0.4.8; 26 новых проверок F2) |
-| `r19-array` | **133/133** (67 старых + 66 новых) |
-| `splice-test` | **55/55** |
-| `ta-semantics` / `ta-nursery-sem` / `ta-lazybuf-sem` / `webgl-texbuf` | **57/57**, **46/46**, **66/66**, **17/17** |
-| Test262 (host, JIT OFF и ON) | **53 530 / 579 / 2 / 0**, 0 расхождений с upstream из 54 111 |
-| x500, Moto | **103,2 / 104,8** (2 окна; база 103–105) |
-| Краши/ANR | **0** (FATAL/SIGSEGV/ANR в logcat нет) |
+| `r33-style` | **51/51** (signed 0.4.9) |
+| `r32-dom` | **48/48** |
+| `r23-cssom` | **52/52** |
+| `r30-freeze` | **60/60** |
+| `r29-regexp` | **59/59** |
+| `r22-sort` | **63/63** |
+| `r27-remove` | **37/37** |
+| `r19-array` / `splice` / TA | **133/133**, **55/55**, **57/46/66/17** (на RC `rc/0.4.9` до signed-смоука) |
+| x500, Moto | **102,2 / 105,1** (lo 91,2–100,3); `WEBGL-FENCE: created=3495 gpu_waits=3240 cpu_waits=0 timeouts=0 fallbacks=0` |
+| Краши | **0** FATAL/SIGSEGV/ANR |
 
-### Чего в 0.4.8 нет
+**Test262 — GO.** Кандидат `perf/dom2-049 @ df72247a448` (Q1b + Q2 + Q3a + Q3b + Q5a) прогнан на полном tc39/test262 (54 111 тестов) на host-билде LibJS: **53 530 PASSED / 579 FAILED / 2 SKIPPED / 0 TIMEOUT**, process/metadata/harness/runner — 0; с JIT — **53 530 / 579 / 2 / 0**, идентично; **0 новых падений/таймаутов/крешей** относительно baseline `host-tests/0.4.8` и upstream; **0 пофайловых расхождений** с baseline, upstream и между JIT/не-JIT. Набор 579 FAILED — тот же список, что у baseline/upstream (штатные неподдержанные фичи: source-phase imports, `import defer`, Promise keyed, immutable ArrayBuffer, ShadowRealm, TCO, decorators, RegExp buffer-boundaries, AbstractModuleSource).
 
-- **Bitwise и Built-in не ускорены** (локально 375 против 272 мс и 32,29 против 16,47 с; «в 3 раза» из GPUScore — артефакт харнесса); Built-in-оптимизация (natural-run sort) дала 1–4% и откачена.
-- **`find`/`findIndex` не ускорены** (нативный вариант медленнее JIT-JS, откачен; p4 117/112 мс); **`getComputedStyle`** — 126,7 против 11,5 мс, это 0.4.9.
-- **WebGPU нет** (спайк wgpu-native+naga — только исследование, 0.4.9+); Test262-парсер-тесты и `test-js`/`test-wasm` не запускались; Test262 — host x86_64, не Android; Tecno в CSSOM-раунде не участвовал; 5-мин соак и полный набор 0.4.7 не повторялись.
+Test262 — чисто ECMAScript-набор: **Q5b (CSSOM-мемо)** и Q5a (events/classList) относятся к LibWeb, который в host-сборке не компилируется. Они проверены на устройстве (`r33-style` 51/51, `r32-dom` 48/48, `r23-cssom` 52/52); GO относится к кандидату `df72247a448`, финальный `release/0.4.9` — тот же код плюс bump и Q5b.
+
+### Чего в 0.4.9 нет
+
+- **Новых функций и изменений интерфейса нет** — только скорость и фиксы. Меню, вкладки, настройки, Limes Bench — как в 0.4.8.
+- **WebGPU-слой не входит** — перенесён (решение владельца); `rc/0.4.9-webgpu` и `feat/webgpu-*` не трогались и не собирались в этом раунде. WebGPU в браузере по-прежнему нет.
+- **Q4 callbacks / `find` / `findIndex` / `map` / `filter` не вошли** — запаркованы. Runtime-специализация вызова callback (аналог SortComparator) оказалась **в 2–3 раза медленнее** штатных JS-builtin'ов на JIT-устройстве (find 35 против 12–17 мс, map 78 против 27–33, filter 101 против 27–33 на 600k вызовов) и была откачена. Порт `b2529a4f` начат, но для продолжения нужна волна builtin-intrinsics; в `perf/jitcb-049` только `b2529a4f`.
+- **A1 (нативный `find`/`findIndex`) и IDL-изменения не вошли** — перенесены.
+- **`sort1 ≤2,8 с` не достигнут** (3,5–3,9 с); **`getComputedStyle ≤35–40` не достигнут** (~46–49); **`re`-блок ≤1,5–1,8 с не достигнут** (2,43–2,50 с). F1-fast numeric не включался — его роль закрыл CSSOM-memo.
+- **Сравнения с Chrome нет**; о паритете с Chrome не заявляем.
 
 ## Ограничения
 
-- **«В 20 раз» — это `splice_mid_insert200`:** 200 вставок в середину, 5,4–5,8 → 0,2–0,3 мс на Moto и Tecno; весь p5 — 7,1–8,0 → 2,3 (Moto) / 1,9 (Tecno) мс. Выигрыш зависит от доли вставок в середину; p4 не изменился.
-- **Style/dom — только Moto.** style-bench total 1361 → 758 мс (−44%) — медианы; разброс большой (baseline 1229–1481, финал 735–894), поэтому есть и отдельные фазы, и 4/4 прогона с `cssText` 54–60. Chrome-ориентир 162 мс снят на Tecno — другое устройство, не сравнение один-в-один. На Tecno 0.4.8 в этом раунде не мерили.
-- **`getComputedStyle` остался медленным:** 126,7 против 11,5 мс у Chrome-ориентира; per-set prepare/invalidation — 94,9 против 22,4 мс. Это 0.4.9.
-- **GPUScore:** `_timingsEl` — баг харнесса (Chrome в top-wrapper ловит тот же), iframe/blob работают; цифры core-тестов искажены обвязкой и для публичных обещаний не годятся. Локальные ориентиры — Bitwise 375 vs 272 мс (1,38×), Built-in 32,29 vs 16,47 с (1,96×): мы всё ещё медленнее; «быстрее Built-in/Bitwise» в 0.4.8 нет.
-- **Не вошло:** Built-in-оптимизация (natural-run sort + reverse, 1–4%, шум), B2/B3, `find`/`findIndex` native (откачен), WebGPU-спайк (0.4.9+).
-- **Test262:** 53 530 / 579 / 2 / 0 и 0 расхождений с upstream — host-билд LibJS (x86_64), не Android-раннер; `test262-parser-tests`, `test-js`, `test-wasm` не запускались. 579 падений — неподдержанные фичи (source-phase imports, import defer, Promise keyed, ArrayBuffer immutability, ShadowRealm, TCO, decorators и др.), не регрессии; 2 skipped — `Atomics.wait` с `CanBlockIsFalse`, как у upstream.
-- **Меню:** пункт «Тесты и замеры» открывает `https://tenlux.tech/limes/lab/` — отдельный сайт; без сети страница, как и любой сайт, не откроется.
-- **Охват:** финальная 0.4.8-сборка проверена на Moto (CSSOM 52/52, r19-array 133/133, splice 55/55, TA 57/46/66/17, x500 103,2/104,8); Tecno в r23 не трогали; 10-минутный соак, свайп-матрица и WAM-смоук 0.4.7 не повторялись; 0 крашей/FATAL/ANR.
-- **Функциональные ограничения 0.4.5–0.4.7 остаются:** Ozon antibot, нет Widevine/DRM, только подписанные Mozilla XPI, перевод требует GMS, PWA без push/background sync/WebAPK, TenVault read-only.
-- **Неофициальная сборка.** Limes 0.4.8 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative и не является официальным релизом Ladybird.
+- **Style-bench плавает.** Signed 0.4.9: 490,1 / 422,2 / 472,2 / 401,8 мс (медиана 447), база 0.4.8 в тот же период 717–815 мс → −35…−44%. На одном билде разброс 402–490; фазы тоже гуляют. Смотрите диапазоны и медиану, а не одно число. **dom-bench:** 260–273 мс в двух прогонах из трёх, третий — 307; медиана 273; база 313–330; цель ≤280 взята по медиане.
+- **`getComputedStyle`:** ~46–49 мс (signed-фаза 46,8–55,6, лучший 46,9) против 126,7 в 0.4.8; цель ≤35–40 не взята. Основное время — ~26–27 мс обновление стилей + ~17 мс чтения.
+- **`sort1`:** 3521–3878 мс против 4096 (−5…−15%); цель ≤2,8 с не взята. `sort2` 971–1071 мс (цель ≤1,6 с взята), `reverse` 11 мс.
+- **Built-in Objects:** 24,4–28,2 с против 30,8–33,0 — диапазон широкий из-за состояния девайса; о паритете с Chrome не заявляем, сравнение с Chrome в этом раунде не проводилось.
+- **RegExp:** `re.create` 112–128 → 32–38 мс (−70%); `exec`/`replace` — в пределах шума; regexp-блок 2,60–2,94 → 2,43–2,50 с. Цель ≤1,5–1,8 с не взята.
+- **Test262:** GO — на кандидате `df72247a448` (Q1b+Q2+Q3a+Q3b+Q5a), не на финальном коммите; Q5b/Q5a Test262 не покрывает (LibWeb) — они проверены на устройстве (`r33-style` 51/51, `r32-dom` 48/48, `r23-cssom` 52/52). Test262 — только ECMAScript, host x86_64, не Android; 579 FAILED — штатные неподдержанные фичи, не регрессии.
+- **Только Moto.** Tecno в этом раунде не трогали. **izzy-APK на устройстве не запускался** — только `apksigner verify` и `aapt2 dump badging`; signed standard установлен и прогнан на Moto.
+- **PSS не измерялся**, длительный соак (5/10 минут) в этом раунде не проводился; `x500` — два окна (102,2 / 105,1, lo 91,2–100,3), `WEBGL-FENCE` без таймаутов/фолбэков.
+- **`r19-array` 133/133, `splice` 55/55, TA 57/46/66/17** прогнаны на RC-сборке `rc/0.4.9` до signed-смоука; на signed 0.4.9 — `r33-style`, `r32-dom`, `r23-cssom`, `r30-freeze`, `r29-regexp`, `r22-sort`, `r27-remove`.
+- **Не вошло:** WebGPU-слой (перенесён), Q4 callbacks/`find`/`findIndex`/`map`/`filter` (запарковано), A1/IDL (перенесены), F1-fast numeric; `sort1`, `getComputedStyle ≤35–40` и `re`-блок ≤1,5–1,8 с целей не достигли.
+- **Функциональные ограничения 0.4.5–0.4.8 остаются:** Ozon antibot, нет Widevine/DRM, только подписанные Mozilla XPI, перевод требует GMS, PWA без push/background sync/WebAPK, TenVault read-only.
+- **Неофициальная сборка.** Limes 0.4.9 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative и не является официальным релизом Ladybird.
 
 ## Обновление
 
-- **Standard APK:** `limes-0.4.8-arm64.apk` — 93 036 965 Б (88.7 МиБ), versionName `0.4.8`, versionCode **38**, SHA-256 `e05f441030e0279825a7d10cb9d8e1b00beb69f4d38e1dee6e8d615802ea1e39`. Встроенный апдейтер.
-- **izzy-сборка:** `limes-0.4.8-izzy-arm64.apk` — 93 036 493 Б (88.7 МиБ), versionName `0.4.8-izzy`, versionCode **1034**, SHA-256 `23c85d683afb3c1ac2a9b04e2fb34d0b2e0ec79c029a130dfa9e4b8f50912d1b`; `IZZY_BUILD=true`, без встроенного апдейтера, обновления через F-Droid.
-- Обе сборки — arm64, Android 11+ (minSdk 30, targetSdk 35), подписаны тем же сертификатом TenLux (SHA-256 `340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917`); пакет `tech.tenlux.ladybird` не меняется, поэтому 0.4.8 ставится поверх 0.4.7 с сохранением данных.
-- **Манифест обновлений:** `https://tenlux.tech/limes/latest.json` (канонический) и `https://tenlux.tech/ladybird/latest.json` (старый URL, продолжает работать) указывают на 0.4.8 (versionCode 38).
-- **Что внутри:** релизные сборки 0.4.8 — JIT-сборка с продуктовыми дефолтами; новых пользовательских настроек и флагов нет: пункт меню «Тесты и замеры» и все оптимизации работают по умолчанию. Исходники: ветка `release/0.4.8`, коммит `e8da06cbebd573c3791ecb97cc4ddd8674e1e110`.
-- **Неофициальная сборка:** Limes 0.4.8 — неофициальная сборка на движке Ladybird (BSD-2-Clause). Не связана с Ladybird Browser Initiative; не официальный релиз Ladybird.
+- **Standard APK:** `limes-0.4.9-arm64.apk` — 93 054 821 Б (88,7 МиБ), versionName `0.4.9`, versionCode **39**, SHA-256 `fb484b4cc4aa8d1e5a00633eab17ed414eef59618c1570bf62b78ce0612357f9`. Встроенный апдейтер.
+- **izzy-сборка:** `limes-0.4.9-izzy-arm64.apk` — 93 054 357 Б (88,7 МиБ), versionName `0.4.9-izzy`, versionCode **1035**, SHA-256 `ed5e915986ba4ff4165da60dede0c1f65b1d42d3a43d151a2ccb2866ed7806a8`; `IZZY_BUILD=true`, без встроенного апдейтера, обновления через F-Droid. **На устройстве izzy-APK не запускался** — только `apksigner`/`aapt2`.
+- Обе сборки — arm64, Android 11+ (minSdk 30, targetSdk 35), подписаны тем же сертификатом TenLux (SHA-256 `340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917`); пакет `tech.tenlux.ladybird` не меняется, поэтому 0.4.9 ставится поверх 0.4.8 с сохранением данных.
+- **Манифест обновлений:** `https://tenlux.tech/limes/latest.json` (канонический) и `https://tenlux.tech/ladybird/latest.json` (старый URL, продолжает работать) указывают на 0.4.9 (versionCode 39).
+- **Что внутри:** 0.4.9 — JIT-сборка с продуктовыми дефолтами, новых пользовательских настроек и флагов нет: все оптимизации включены по умолчанию. Исходники: ветка `release/0.4.9`, коммит `9b9dd6044eea979edf4cfedaf07c36fa6f2b30e4` (12 коммитов от `release/0.4.8`, 40 файлов, +623/−314). Сборка: standard `BUILD SUCCESSFUL` 397 с, izzy 71 с.
+- **Ссылки:** сайт — [tenlux.tech/limes](https://tenlux.tech/limes/) (EN: [tenlux.tech/limes/en](https://tenlux.tech/limes/en/)); страница релиза — [tenlux.tech/limes/release-0.4.9](https://tenlux.tech/limes/release-0.4.9/); GitHub — [release v0.4.9](https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.9); публичные бенч-страницы — [Limes Bench](https://tenlux.tech/limes/lab/); changelog — [changelog.json](https://tenlux.tech/limes/changelog.json).
+- **Спасибо** всем, кто тестировал сборки и присылал отчёты: этот выпуск — результат многих прогонов на реальном устройстве. WebGPU вернётся отдельным релизом.
+- **Неофициальная сборка:** Limes 0.4.9 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative.
 
 ## Контрольные суммы
-- `limes-0.4.8-arm64.apk` — 93 036 965 Б, versionCode 38, versionName 0.4.8, SHA-256 `e05f441030e0279825a7d10cb9d8e1b00beb69f4d38e1dee6e8d615802ea1e39`.
-- `limes-0.4.8-izzy-arm64.apk` — 93 036 493 Б, versionCode 1034, versionName 0.4.8-izzy, SHA-256 `23c85d683afb3c1ac2a9b04e2fb34d0b2e0ec79c029a130dfa9e4b8f50912d1b`.
+- `limes-0.4.9-arm64.apk` — 93 054 821 Б, versionCode 39, versionName 0.4.9, SHA-256 `fb484b4cc4aa8d1e5a00633eab17ed414eef59618c1570bf62b78ce0612357f9`.
+- `limes-0.4.9-izzy-arm64.apk` — 93 054 357 Б, versionCode 1035, versionName 0.4.9-izzy, SHA-256 `ed5e915986ba4ff4165da60dede0c1f65b1d42d3a43d151a2ccb2866ed7806a8`.

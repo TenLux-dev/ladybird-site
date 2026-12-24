@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.4.9 — speed and fixes only: style benchmark 35–44% faster, getComputedStyle 2.7× faster, sort2 twice as fast</title><meta name="description" content="Limes 0.4.9, released 24 December 2026: performance and fixes only, no new features. style-bench 717–815 → 402–490 ms (−35…−44%), getComputedStyle 126.7 → ~47 ms (−63%), freeze/seal 1668 → 100 ms (−94%), sort2 2273 → 971–1071 ms, re.create 112–128 → 32–38 ms, DOM-bench −14…−20%. There is no WebGPU in 0.4.9 — it moved to the next release. APK 93,054,821 bytes (88.7 MiB), versionCode 39.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.4.9/en/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.4.9/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.4.9/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.4.9/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.4.9 — speed and fixes only: style benchmark 35–44% faster, getComputedStyle 2.7× faster, sort2 twice as fast"><meta property="og:description" content="Limes 0.4.9, released 24 December 2026: performance and fixes only, no new features. style-bench 717–815 → 402–490 ms (−35…−44%), getComputedStyle 126.7 → ~47 ms (−63%), freeze/seal 1668 → 100 ms (−94%), sort2 2273 → 971–1071 ms, re.create 112–128 → 32–38 ms, DOM-bench −14…−20%. There is no WebGPU in 0.4.9 — it moved to the next release. APK 93,054,821 bytes (88.7 MiB), versionCode 39."><meta property="og:url" content="https://tenlux.tech/limes/release-0.4.9/en/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Limes 0.4.9 — speed and fixes only: style benchmark 35–44% faster, getComputedStyle 2.7× faster, sort2 twice as fast"><meta name="twitter:description" content="Limes 0.4.9, released 24 December 2026: performance and fixes only, no new features. style-bench 717–815 → 402–490 ms (−35…−44%), getComputedStyle 126.7 → ~47 ms (−63%), freeze/seal 1668 → 100 ms (−94%), sort2 2273 → 971–1071 ms, re.create 112–128 → 32–38 ms, DOM-bench −14…−20%. There is no WebGPU in 0.4.9 — it moved to the next release. APK 93,054,821 bytes (88.7 MiB), versionCode 39."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.4.9/en/">
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.4.7 (kept from release-0.4.5/0.4.6) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/en/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· formerly Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/en/">Limes</a><a href="/limes/release-0.4.9/en/" aria-current="page">Release notes</a><a href="https://github.com/TenLux-dev/ladybird-android">Source</a><a href="/limes//" lang="ru">Русский</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Release · 24 December 2026 · TenLux</div><h1>Limes 0.4.9<br>speed and fixes only: style benchmark 35–44% faster, getComputedStyle 2.7×, sort2 twice as fast</h1><p class="lead"><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Release of 24 December 2026. 0.4.9 is a performance-and-fixes release: <strong>no new features</strong>, only faster existing paths and fixes. Setting the same CSS value again no longer parses it or writes the attribute — style-bench on the Moto 717–815 → 402–490 ms (−35…−44%); <code>getComputedStyle</code> went from 126.7 to ~47 ms (−63%) after removing quadratic invalidation on node removal (remove 6000: 701.5 → 35.1 ms); <code>Object.freeze</code>/<code>seal</code> build the shape in one transition (1668 → 100 ms, −94%); <code>Array.sort</code> got adaptive natural-run sort and a specialised comparator call (<code>sort2</code> 2273 → 971–1071 ms, <code>reverse</code> 415 → 11 ms); <code>new RegExp</code> reuses a compiled regex (112–128 → 32–38 ms, −70%). <strong>There is no WebGPU in 0.4.9</strong> — it moved to the next release. <strong>Honest:</strong> the smoke is Moto-only, style-bench fluctuates 402–490 ms on the same build, <code>sort1 ≤ 2.8 s</code> (3.5–3.9 s) and <code>getComputedStyle ≤ 35–40 ms</code> (~47 ms) were not reached. Everything from 0.4.8, 0.4.7, 0.4.6 and 0.4.5 is still here.</p>
+<p class="sub" style="margin-top:12px"><strong>How we measured.</strong> Moto G60s (1080×2460, 120 Hz), JIT ON, production defaults. The basis is the <strong>signed</strong> <code>limes-0.4.9-arm64.apk</code> smoke (0.4.9 / vc39), 21:09–21:13: <code>style-bench</code> — 4 runs (490.1 / 422.2 / 472.2 / 401.8 ms, median 447), <code>dom-bench</code> — 3 runs (273.0 / 260.3 / 307.0, median 273), <code>x500</code> — 2 windows. Phase numbers and microbenchmarks come from rounds 27–33 on the debug RC <code>rc/0.4.9</code> (same code base) and on 0.4.8; ranges are given because the device "breathes" (state, heat, background). The Tecno was not touched in this round; the izzy APK was built, signed and checked with <code>apksigner</code>/<code>aapt2</code>, but was not launched on a device.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.9/limes-0.4.9-arm64.apk">Download APK (88.7 MiB, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.9/limes-0.4.9-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.9">GitHub release v0.4.9</a></div>
+<div class="stats"><div class="stat"><b>0.4.9</b><span>version</span></div><div class="stat"><b>39</b><span>versionCode (izzy 1035)</span></div><div class="stat"><b>93,054,821</b><span>bytes · arm64 · Android 11+</span></div><div class="stat"><b>fb484b4cc4aa…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>What's changed in 0.4.9</h2>
+<h3>At a glance</h3>
+<table class="perf">
+<thead><tr><th>What</th><th>0.4.8</th><th>0.4.9</th></tr></thead><tbody>
+<tr><td>style-bench total, Moto</td><td>717–815 ms</td><td><strong>401.8–490.1 ms</strong> (median 447; −35…−44%)</td></tr>
+<tr><td>getComputedStyle</td><td>126.7 ms</td><td><strong>~46–49 ms</strong> (signed phase 46.8–55.6; best 46.9)</td></tr>
+<tr><td>dom-bench total, Moto</td><td>313–330 ms</td><td><strong>260–273 ms</strong> (median 273; third run 307)</td></tr>
+<tr><td><code>Object.freeze</code>+<code>seal</code></td><td>1668 ms</td><td><strong>100 ms</strong> (−94%)</td></tr>
+<tr><td><code>sort2</code> (after <code>reverse</code>)</td><td>2273 ms</td><td><strong>971–1071 ms</strong> (−53…−57%)</td></tr>
+<tr><td><code>reverse</code></td><td>415 ms</td><td><strong>11 ms</strong></td></tr>
+<tr><td><code>sort1</code></td><td>4096 ms</td><td><strong>3521–3878 ms</strong> (≤2.8 s target not met)</td></tr>
+<tr><td><code>re.create</code></td><td>112–128 ms</td><td><strong>32–38 ms</strong> (−70%)</td></tr>
+<tr><td>Built-in Objects total</td><td>30.8–33.0 s</td><td><strong>24.4–28.2 s</strong></td></tr>
+<tr><td>x500, Moto</td><td>102.5–104.2</td><td><strong>102–105</strong> (signed: 102.2 / 105.1)</td></tr>
+</tbody></table>
+<h3>Styles: repeated CSSOM sets are no longer parsed again</h3>
+<p><strong>What it was.</strong> Every <code>style.opacity</code>, <code>style.color</code>, <code>style.display</code>, <code>setProperty</code>, etc. parsed the value and went through prepare/update again, even when that block already held exactly the same value.</p>
+<p><strong>What we did.</strong> <code>DeclarationBlock</code> got a <strong>memo of the last CSSOM set</strong> (<code>be5fbea6fd4</code>): <code>set_supported_property</code> compares the incoming property text with the last set text of this block <strong>before parsing and before prepare/update</strong>. If the property, the text, the <code>!important</code> flag and the <strong>block revision</strong> all match, the set is skipped. The revision changes on any other declaration change, so there are no stale hits; on a mismatch the old path runs. The <code>cssText</code> early-out (F2) from 0.4.8 is still there.</p>
+<p><strong>Result (signed 0.4.9, Moto, 4 runs):</strong> style-bench total <strong>490.1 / 422.2 / 472.2 / 401.8 ms</strong>, median <strong>447</strong>; the 0.4.8 baseline in the same period <strong>717–815 ms</strong> → <strong>−35…−44%</strong>. Every one of the 4 runs is below the baseline. The same build varies by 402–490 ms — that is device state, not different builds.</p>
+<p><strong>style-bench phases on signed 0.4.9 (ms, min–max over 4 runs):</strong></p>
+<table class="perf">
+<thead><tr><th>Phase</th><th>0.4.9</th></tr></thead><tbody>
+<tr><td>opacityVar</td><td>48.9–55.8</td></tr>
+<tr><td>opacitySame</td><td>22.1–27.6</td></tr>
+<tr><td>opacityDetached</td><td>38.0–44.4</td></tr>
+<tr><td>colorVar</td><td>20.9–29.1</td></tr>
+<tr><td>displayToggle</td><td>19.5–27.7</td></tr>
+<tr><td>setProperty</td><td>25.4–30.8</td></tr>
+<tr><td>cssText</td><td>51.9–67.9</td></tr>
+<tr><td>getComputedStyle</td><td>46.8–55.6</td></tr>
+<tr><td>classList</td><td>42.7–57.2</td></tr>
+<tr><td>setAttr</td><td>11.2–14.5</td></tr>
+</tbody></table>
+<p><code>opacityOneEl</code> (different values every time, so the memo never hits) — 57–99 ms: untouched, noise. In the 0.4.8 CSSOM round the total was 1361 ms, but by 0.4.9 the baseline had moved to 717–815; that is the honest comparison here.</p>
+<h3>getComputedStyle and invalidation after remove: the quadratic dependency is gone</h3>
+<p><strong>The cause.</strong> After removing a large group of nodes, style invalidation walked the <code>departed_next_map</code> chain again for every removed node: <code>live_from(node)</code> followed the chain to the first live sibling, giving O(N²) for N removed nodes. At remove 6000 that cost 700+ ms.</p>
+<p><strong>The fix</strong> (<code>1753ecbce78</code>, 1 file, +40): a <code>departed_live_map</code> memo in <code>invalidate_in</code> — for every departed node the first live node of its departed chain is computed once per transaction (one pass filling the whole path); <code>live_from</code> answers from the map for known nodes. Styles and the tree are unchanged — only the complexity.</p>
+<p><strong>Numbers (Moto, 0.4.8 → 0.4.9):</strong></p>
+<table class="perf">
+<thead><tr><th>What</th><th>0.4.8</th><th>0.4.9</th></tr></thead><tbody>
+<tr><td>style update after remove 3000</td><td>98.2 ms</td><td><strong>17.9 ms</strong></td></tr>
+<tr><td>style update after remove 6000</td><td>701.5 ms</td><td><strong>35.1 ms</strong></td></tr>
+<tr><td>min2 afterRemove</td><td>290.5 ms</td><td><strong>26.2 ms</strong></td></tr>
+<tr><td>first getComputedStyle (pre1)</td><td>106.3 ms</td><td><strong>26–27.5 ms</strong></td></tr>
+<tr><td>getComputedStyle (style-bench phase)</td><td>126.7 ms</td><td><strong>~46–49 ms</strong></td></tr>
+</tbody></table>
+<p><code>getComputedStyle</code> is now ~26–27 ms for the style update after remove plus ~17 ms for the reads themselves; the ≤35–40 ms target was <strong>not met</strong>, leaving ~46–49 ms (signed smoke phase 46.8–55.6, best 46.9). That is still 2.7× faster than 126.7 in 0.4.8. <code>r27-remove-test</code> — <strong>37/37</strong> (identical JSON before/after).</p>
+<h3>Array: <code>sort</code> and <code>reverse</code> — adaptive sort and a specialised comparator</h3>
+<p><strong>What we did (<code>5272864a367</code>, 3 files, +196/−37):</strong></p>
+<ul class="clean">
+<li><strong>SortComparator</strong> — a specialised repeated comparator call: per sort, function/callee/executable/StackFrameInfo are computed once, then the comparator is called directly via <code>with_callee_context → prepare</code> instead of the generic <code>call_function_object</code>; wired into <code>Array.prototype.sort</code> and <code>toSorted</code>.</li>
+<li><strong>Natural-run adaptive merge sort</strong> with <code>MIN_RUN=32</code> and binary insertion: an ascending run stays as is, a strictly descending one is reversed stably, a short run is extended to 32 by stable binary insertion, then pairwise merges. Stability is preserved.</li>
+<li><strong>Packed <code>reverse</code></strong> — a fast path through <code>Object::reverse_packed_indexed_elements</code>.</li>
+</ul>
+<p><strong>Numbers (Moto, JIT; 0.4.8 → 0.4.9, A/B in one period):</strong></p>
+<table class="perf">
+<thead><tr><th>Metric</th><th>0.4.8</th><th>0.4.9</th><th>Δ</th></tr></thead><tbody>
+<tr><td><code>sort1</code> (3500 sorts ×512)</td><td>4096 ms</td><td><strong>3521–3878 ms</strong></td><td>−5…−15%</td></tr>
+<tr><td><code>sort2</code> (nearly sorted, after reverse)</td><td>2273 ms</td><td><strong>971–1071 ms</strong></td><td>−53…−57%</td></tr>
+<tr><td><code>reverse</code></td><td>415 ms</td><td><strong>11 ms</strong></td><td>−97%</td></tr>
+<tr><td>comparisons in <code>sort2</code></td><td>23.9M</td><td><strong>11.6M</strong></td><td>−51%</td></tr>
+<tr><td>cost per comparison</td><td>100 ns</td><td><strong>85–91 ns</strong></td><td>−9…−15%</td></tr>
+</tbody></table>
+<p>The <code>sort2 ≤ 1.6 s</code> target is met with margin; the <code>sort1 ≤ 2.8 s</code> target is <strong>not met</strong> (3.5–3.9 s): the comparator got faster, but <code>sort1</code> still does the same 41.6M comparisons; 2.8 s needs the next level of call path/inlining.</p>
+<p><strong>Built-in Objects total:</strong> 30.8–33.0 → <strong>24.4–28.2 s</strong> (best run 24.4 s after Q3b; then 28.2 s — device noise; the 0.4.8 range is 30.8–33.0). This is not parity with Chrome: no Chrome comparison was made in this round, and the spread is wide.</p>
+<h3>RegExp: <code>new RegExp</code> with the same pattern reuses a compiled regex</h3>
+<p><strong>What we did (4 upstream cherry-picks, Q3a):</strong> <code>03b6ab44595</code> — share compiled regexes between <code>RegExp</code> constructor calls; <code>ae1e2ba7d07</code> — read/write <code>lastIndex</code> slots directly during execution; <code>34b3d8290ab</code> — allocate replace matches at the first match; <code>b3ba6240b70</code> — build replacement-function arguments in place.</p>
+<p><strong>Numbers (Moto, JIT; 0.4.8 → 0.4.9):</strong></p>
+<table class="perf">
+<thead><tr><th>Metric</th><th>0.4.8</th><th>0.4.9</th><th>Δ</th></tr></thead><tbody>
+<tr><td><code>re.create</code> (<code>new RegExp(pattern, flags)</code> ×3500)</td><td>112–128 ms</td><td><strong>32–38 ms</strong></td><td>−70% (68–73%)</td></tr>
+<tr><td><code>re.exec</code> (exec loop)</td><td>889–1012 ms</td><td>882–887 ms</td><td>−3…−10%, noise</td></tr>
+<tr><td><code>re.replace</code> (string/function replacers)</td><td>1611–1800 ms</td><td>1512–1589 ms</td><td>−4…−13%, noise</td></tr>
+<tr><td>regexp block total</td><td>2.60–2.94 s</td><td><strong>2.43–2.50 s</strong></td><td>−5…−12%</td></tr>
+</tbody></table>
+<p>The "regexp block ≤1.5–1.8 s" target is <strong>not met</strong>: only the compile cache gave a clear win (<code>re.create</code> −70%, ~80–90 ms out of ~30 s of Built-in); <code>exec</code>/<code>replace</code> are still dominated by the engine. <code>r29-regexp-test</code> — <strong>59/59</strong> (cache/sharing, independent <code>lastIndex</code>, literal vs constructor, <code>new RegExp(rx)</code>, flags, replace functions).</p>
+<h3>Object.freeze/seal: one shape instead of a transition chain</h3>
+<p><strong>The cause.</strong> For every unique shape <code>Object.freeze</code>/<code>seal</code> built a chain of N <code>create_configure_transition</code> steps (up to ~50 intermediate shapes per object; ~175 thousand shape objects for 3500 freezes) — allocations, GC and time.</p>
+<p><strong>The fix (<code>986f4bbde6f</code>, 2 files, +37/−14):</strong> <code>Shape::create_integrity_level_shape(vm, level, properties)</code> builds the final shape in one step: one <code>new_from_previous_shape</code>, one descriptor-array copy, attribute updates (configurable=false; for frozen also writable=false) and the non-extensible transition.</p>
+<p><strong>Numbers (Moto, JIT; 0.4.8 → 0.4.9):</strong></p>
+<table class="perf">
+<thead><tr><th>Metric</th><th>0.4.8</th><th>0.4.9</th><th>Δ</th></tr></thead><tbody>
+<tr><td><code>freezeOnly</code></td><td>836 ms</td><td><strong>58 ms</strong></td><td>−93%</td></tr>
+<tr><td><code>sealOnly</code></td><td>832 ms</td><td><strong>42 ms</strong></td><td>−95%</td></tr>
+<tr><td><strong>freeze + seal in the test</strong></td><td><strong>1668 ms</strong></td><td><strong>100 ms</strong></td><td><strong>−94%</strong></td></tr>
+<tr><td><code>obj.fields</code></td><td>977 ms</td><td><strong>733 ms</strong></td><td>−25%</td></tr>
+<tr><td><code>obj.json</code></td><td>837 ms</td><td><strong>654 ms</strong></td><td>−22%</td></tr>
+</tbody></table>
+<p><code>obj.fields</code> and <code>obj.json</code> got faster too: fewer intermediate shape allocations and less GC pressure. <code>r30-freeze-test</code> — <strong>60/60</strong> (unique shapes, repeated freeze/seal, frozen descriptors, arrays, nesting).</p>
+<h3>classList, events and DOM: classList no-write and fewer allocations per listener</h3>
+<ul class="clean">
+<li><strong>classList no-write</strong> (<code>df72247a448</code>): <code>run_update_steps</code> does not write the <code>class</code> attribute when the serialized token set equals the saved string it is synced with (update steps, step 2). A no-op <code>add</code> of an existing token is <strong>−40…−50%</strong> faster (8.2–10.6 → 5.2 µs/op), multi-token calls −10…−27%; <code>toggle('hot')</code> and normal <code>add/remove</code> are unchanged.</li>
+<li><strong>Events</strong> — upstream <code>2441b9c739</code> "Store Web IDL callbacks directly on event listeners" (cherry-pick <code>7342d40042c</code>): the separate <code>IDLEventListener</code> C++ cell is gone, the callback lives in the listener; fewer allocations for 1000 listeners. <code>events</code> timings — −0…−10%, noise; kept as a simpler store plus an upstream test.</li>
+<li><strong>dom-bench total:</strong> 313–330 → <strong>260–273 ms</strong> (two runs 260.3 / 273.0; third 307.0; median 273). The ≤280 ms target is met by the median; the third run is higher — the device "breathed". Q5a alone is not a ≥10–15% win; the changes stay because there are no regressions and the classList no-op path and listener store are cleaner.</li>
+</ul>
+<h3>What else we tested</h3>
+<table class="perf">
+<thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>r33-style</code></td><td><strong>51/51</strong> (signed 0.4.9)</td></tr>
+<tr><td><code>r32-dom</code></td><td><strong>48/48</strong></td></tr>
+<tr><td><code>r23-cssom</code></td><td><strong>52/52</strong></td></tr>
+<tr><td><code>r30-freeze</code></td><td><strong>60/60</strong></td></tr>
+<tr><td><code>r29-regexp</code></td><td><strong>59/59</strong></td></tr>
+<tr><td><code>r22-sort</code></td><td><strong>63/63</strong></td></tr>
+<tr><td><code>r27-remove</code></td><td><strong>37/37</strong></td></tr>
+<tr><td><code>r19-array</code> / <code>splice</code> / TA</td><td><strong>133/133</strong>, <strong>55/55</strong>, <strong>57/46/66/17</strong> (on RC <code>rc/0.4.9</code> before the signed smoke)</td></tr>
+<tr><td>x500, Moto</td><td><strong>102.2 / 105.1</strong> (lo 91.2–100.3); <code>WEBGL-FENCE: created=3495 gpu_waits=3240 cpu_waits=0 timeouts=0 fallbacks=0</code></td></tr>
+<tr><td>Crashes</td><td><strong>0</strong> FATAL/SIGSEGV/ANR</td></tr>
+</tbody></table>
+<p><strong>Test262 — GO.</strong> The candidate <code>perf/dom2-049 @ df72247a448</code> (Q1b + Q2 + Q3a + Q3b + Q5a) ran the full tc39/test262 (54,111 tests) on the host LibJS build: <strong>53,530 PASSED / 579 FAILED / 2 SKIPPED / 0 TIMEOUT</strong>, process/metadata/harness/runner — 0; with JIT — <strong>53,530 / 579 / 2 / 0</strong>, identical; <strong>0 new failures/timeouts/crashes</strong> vs baseline <code>host-tests/0.4.8</code> and upstream; <strong>0 per-file differences</strong> vs baseline, upstream and between JIT/non-JIT. The 579 FAILED set is the same list as baseline/upstream (known unsupported features: source-phase imports, <code>import defer</code>, Promise keyed, immutable ArrayBuffer, ShadowRealm, TCO, decorators, RegExp buffer-boundaries, AbstractModuleSource).</p>
+<p>Test262 is an ECMAScript-only suite: <strong>Q5b (CSSOM memo)</strong> and Q5a (events/classList) are LibWeb, which the host build does not compile. They were tested on the device (<code>r33-style</code> 51/51, <code>r32-dom</code> 48/48, <code>r23-cssom</code> 52/52); the GO is for candidate <code>df72247a448</code>, and the final <code>release/0.4.9</code> is that code plus the bump and Q5b.</p>
+<h3>What is not in 0.4.9</h3>
+<ul class="clean">
+<li><strong>No new features or interface changes</strong> — speed and fixes only. Menu, tabs, settings and Limes Bench are as in 0.4.8.</li>
+<li><strong>The WebGPU layer is not included</strong> — moved (owner's decision); <code>rc/0.4.9-webgpu</code> and <code>feat/webgpu-*</code> were not touched or built in this round. There is still no WebGPU in the browser.</li>
+<li><strong>Q4 callbacks / <code>find</code> / <code>findIndex</code> / <code>map</code> / <code>filter</code> are not in</strong> — parked. Runtime callback specialisation (like SortComparator) turned out <strong>2–3× slower</strong> than the JS builtins on the JIT device (find 35 vs 12–17 ms, map 78 vs 27–33, filter 101 vs 27–33 for 600k calls) and was rolled back. The <code>b2529a4f</code> port has started, but it needs the builtin-intrinsics wave to continue; <code>perf/jitcb-049</code> holds only <code>b2529a4f</code>.</li>
+<li><strong>A1 (native <code>find</code>/<code>findIndex</code>) and IDL changes are not in</strong> — moved.</li>
+<li><strong><code>sort1 ≤ 2.8 s</code> not met</strong> (3.5–3.9 s); <strong><code>getComputedStyle ≤ 35–40</code> not met</strong> (~46–49); <strong>regexp block ≤ 1.5–1.8 s not met</strong> (2.43–2.50 s). F1-fast numeric was not enabled — the CSSOM memo covered its role.</li>
+<li><strong>No Chrome comparison</strong>; we do not claim parity with Chrome.</li>
+</ul>
+</section>
+<section>
+<h2>Known limitations</h2>
+<ul class="clean">
+<li><strong>style-bench fluctuates.</strong> Signed 0.4.9: 490.1 / 422.2 / 472.2 / 401.8 ms (median 447), 0.4.8 baseline in the same period 717–815 ms → −35…−44%. On one build the spread is 402–490; phases fluctuate too. Look at ranges and the median, not a single number. <strong>dom-bench:</strong> 260–273 ms in two runs out of three, the third 307; median 273; baseline 313–330; the ≤280 target is met by the median.</li>
+<li><strong><code>getComputedStyle</code>:</strong> ~46–49 ms (signed phase 46.8–55.6, best 46.9) vs 126.7 in 0.4.8; the ≤35–40 target is not met. It is ~26–27 ms of style update plus ~17 ms of reads.</li>
+<li><strong><code>sort1</code>:</strong> 3521–3878 ms vs 4096 (−5…−15%); the ≤2.8 s target is not met. <code>sort2</code> 971–1071 ms (≤1.6 s target met), <code>reverse</code> 11 ms.</li>
+<li><strong>Built-in Objects:</strong> 24.4–28.2 s vs 30.8–33.0 — a wide range due to device state; we do not claim parity with Chrome, and no Chrome comparison was made in this round.</li>
+<li><strong>RegExp:</strong> <code>re.create</code> 112–128 → 32–38 ms (−70%); <code>exec</code>/<code>replace</code> are within noise; regexp block 2.60–2.94 → 2.43–2.50 s. The ≤1.5–1.8 s target is not met.</li>
+<li><strong>Test262:</strong> the GO is for candidate <code>df72247a448</code> (Q1b+Q2+Q3a+Q3b+Q5a), not the final commit; Q5b/Q5a are not covered by Test262 (LibWeb) — they were verified on the device (<code>r33-style</code> 51/51, <code>r32-dom</code> 48/48, <code>r23-cssom</code> 52/52). Test262 is ECMAScript-only, host x86_64, not Android; the 579 FAILED are known unsupported features, not regressions.</li>
+<li><strong>Moto only.</strong> The Tecno was not touched in this round. <strong>The izzy APK was not launched on a device</strong> — only <code>apksigner verify</code> and <code>aapt2 dump badging</code>; the signed standard build was installed and run on the Moto.</li>
+<li><strong>PSS was not measured</strong>, no long soak (5/10 minutes) was run in this round; <code>x500</code> — two windows (102.2 / 105.1, lo 91.2–100.3), <code>WEBGL-FENCE</code> with no timeouts/fallbacks.</li>
+<li><strong><code>r19-array</code> 133/133, <code>splice</code> 55/55, TA 57/46/66/17</strong> ran on the RC build <code>rc/0.4.9</code> before the signed smoke; on signed 0.4.9 — <code>r33-style</code>, <code>r32-dom</code>, <code>r23-cssom</code>, <code>r30-freeze</code>, <code>r29-regexp</code>, <code>r22-sort</code>, <code>r27-remove</code>.</li>
+<li><strong>Not included:</strong> the WebGPU layer (moved), Q4 callbacks/<code>find</code>/<code>findIndex</code>/<code>map</code>/<code>filter</code> (parked), A1/IDL (moved), F1-fast numeric; the <code>sort1</code>, <code>getComputedStyle ≤ 35–40</code> and regexp-block ≤ 1.5–1.8 s targets were not reached.</li>
+<li><strong>Functional limitations of 0.4.5–0.4.8 remain:</strong> Ozon antibot, no Widevine/DRM, signed Mozilla XPI only, translation requires GMS, PWA without push/background sync/WebAPK, TenVault read-only. Everything from 0.4.8 (including the Test262 fix), 0.4.7, 0.4.6 and 0.4.5 is preserved.</li>
+<li><strong>Unofficial build.</strong> Limes 0.4.9 is an unofficial build based on the Ladybird engine (BSD-2-Clause); not affiliated with the Ladybird Browser Initiative and not an official Ladybird release.</li>
+</ul>
+</section>
+<section>
+<h2>Upgrade notes</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>limes-0.4.9-arm64.apk</code> — 93,054,821 bytes (88.7 MiB), versionName <code>0.4.9</code>, versionCode <strong>39</strong>, SHA-256 <code>fb484b4cc4aa8d1e5a00633eab17ed414eef59618c1570bf62b78ce0612357f9</code>. Built-in updater.</li>
+<li><strong>izzy build:</strong> <code>limes-0.4.9-izzy-arm64.apk</code> — 93,054,357 bytes (88.7 MiB), versionName <code>0.4.9-izzy</code>, versionCode <strong>1035</strong>, SHA-256 <code>ed5e915986ba4ff4165da60dede0c1f65b1d42d3a43d151a2ccb2866ed7806a8</code>; <code>IZZY_BUILD=true</code>, no built-in updater, updates via F-Droid. <strong>The izzy APK was not launched on a device</strong> — only <code>apksigner</code>/<code>aapt2</code>.</li>
+<li>Both builds are arm64, Android 11+ (minSdk 30, targetSdk 35), signed with the same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); package <code>tech.tenlux.ladybird</code> is unchanged, so 0.4.9 installs over 0.4.8 with data kept.</li>
+<li><strong>Updater manifest:</strong> <code>https://tenlux.tech/limes/latest.json</code> (canonical) and <code>https://tenlux.tech/ladybird/latest.json</code> (legacy URL, kept working) point to 0.4.9 (versionCode 39).</li>
+<li><strong>What is inside:</strong> 0.4.9 is a JIT build with production defaults; there are no new user settings or flags: all optimisations are on by default. Sources: branch <code>release/0.4.9</code>, commit <code>9b9dd6044eea979edf4cfedaf07c36fa6f2b30e4</code> (12 commits from <code>release/0.4.8</code>, 40 files, +623/−314). Build: standard <code>BUILD SUCCESSFUL</code> 397 s, izzy 71 s.</li>
+<li><strong>Links:</strong> site — [tenlux.tech/limes](https://tenlux.tech/limes/) (EN: [tenlux.tech/limes/en](https://tenlux.tech/limes/en/)); release page — [tenlux.tech/limes/release-0.4.9](https://tenlux.tech/limes/release-0.4.9/); GitHub — [release v0.4.9](https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.9); public benchmarks — [Limes Bench](https://tenlux.tech/limes/lab/); changelog — [changelog.json](https://tenlux.tech/limes/changelog.json).</li>
+<li><strong>Thanks</strong> to everyone who tested builds and sent reports: this release is the result of many runs on a real device. WebGPU will return in a separate release when it is ready.</li>
+<li><strong>Unofficial build:</strong> Limes 0.4.9 is an unofficial build based on the Ladybird engine (BSD-2-Clause). Not affiliated with the Ladybird Browser Initiative; not an official Ladybird release.</li>
+</ul>
+</section>
+<section><h2>Files and verification</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.9/limes-0.4.9-arm64.apk">limes-0.4.9-arm64.apk</a> · 93,054,821 bytes (88.7 MiB) · versionName 0.4.9 · versionCode 39 · built-in updater · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.9/limes-0.4.9-arm64.apk">GitHub</a> · SHA-256 <code>fb484b4cc4aa8d1e5a00633eab17ed414eef59618c1570bf62b78ce0612357f9</code></li>
+  <li><strong>izzy build:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.9/limes-0.4.9-izzy-arm64.apk">limes-0.4.9-izzy-arm64.apk</a> · 93,054,357 bytes (88.7 MiB) · versionName 0.4.9-izzy · versionCode 1035 · separate build without the built-in updater (IZZY_BUILD=true), updates via F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.9/limes-0.4.9-izzy-arm64.apk">GitHub</a> · SHA-256 <code>ed5e915986ba4ff4165da60dede0c1f65b1d42d3a43d151a2ccb2866ed7806a8</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; package <code>tech.tenlux.ladybird</code> (unchanged), same TenLux certificate (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); installs over 0.4.8 with data kept.</li>
+  <li>0.4.9 is a performance-and-fixes release: style/CSSOM repeated sets and getComputedStyle invalidation, Object.freeze/seal in one shape transition, adaptive Array.sort + reverse, a RegExp compile cache and cheaper DOM/classList. There are no new features and no new user settings; WebGPU is not in 0.4.9 (moved to the next release). The 0.4.8 and 0.4.7 changes are included.</li>
+  <li><strong>Unofficial build based on the Ladybird engine. Not affiliated with the Ladybird Browser Initiative.</strong> Not an official Ladybird release.</li></ul></section>
+<section><h2>Links</h2><ul class="clean">
+  <li><a href="/limes/en/">Limes main page</a> · <a href="/limes/release-0.4.8/en/">Limes 0.4.8 notes (archive)</a> · <a href="/limes/release-0.4.7/en/">Limes 0.4.7 notes (archive)</a> · <a href="/limes/release-0.4.6/en/">Limes 0.4.6 notes (archive)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Source (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://tenlux.tech/limes/lab/">Limes Bench — public tests and benchmarks (WebGL, TypedArray, Array, GPUScore)</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.4.9">GitHub release v0.4.9</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.9/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.4.9/public-notes-ru.md">Full notes (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — unofficial build based on the Ladybird engine</span><span><a href="/limes/en/">← Limes</a></span></div></footer></main></body></html>
