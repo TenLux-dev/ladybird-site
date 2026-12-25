@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.5.2: zoom, недавно закрытые и WebGPU onuncapturederror</title><meta name="description" content="Limes 0.5.2: zoom 50–300% в меню, «Недавно закрытые» вкладки, WebGPU onuncapturederror и EN /audit. Плюс 0.5.1: апдейтер, markdown, Q4.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.5.2/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.5.2/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.5.2/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.5.2/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.5.2: zoom, недавно закрытые и WebGPU onuncapturederror"><meta property="og:description" content="Limes 0.5.2: zoom 50–300% в меню, «Недавно закрытые» вкладки, WebGPU onuncapturederror и EN /audit. Плюс 0.5.1: апдейтер, markdown, Q4."><meta property="og:url" content="https://tenlux.tech/limes/release-0.5.2/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="article:published_time" content="2026-12-25">
+<meta property="og:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Limes 0.5.2 — zoom в меню, недавно закрытые вкладки и WebGPU">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Limes 0.5.2: zoom, недавно закрытые и WebGPU onuncapturederror"><meta name="twitter:description" content="Limes 0.5.2: zoom 50–300% в меню, «Недавно закрытые» вкладки, WebGPU onuncapturederror и EN /audit. Плюс 0.5.1: апдейтер, markdown, Q4."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.5.2/"><meta name="twitter:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta name="twitter:image:alt" content="Limes 0.5.2 — zoom в меню, недавно закрытые вкладки и WebGPU">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Limes 0.5.2 — zoom в меню, «Недавно закрытые» и WebGPU onuncapturederror", "description": "Limes 0.5.2: zoom 50–300% в меню, «Недавно закрытые» вкладки, WebGPU onuncapturederror и EN /audit. Плюс 0.5.1: апдейтер, markdown, Q4.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "ru", "author": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "mainEntityOfPage": "https://tenlux.tech/limes/release-0.5.2/", "about": {"@type": "SoftwareApplication", "name": "Limes", "softwareVersion": "0.5.2", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Limes", "item": "https://tenlux.tech/limes/"}, {"@type": "ListItem", "position": 2, "name": "Релизы", "item": "https://tenlux.tech/limes/release-0.5.2/"}]}]}</script>
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.4.9 (kept from release-0.4.5/0.4.6) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· бывший Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/">Limes</a><a href="/limes/release-0.5.2/" aria-current="page">Заметки о релизе</a><a href="https://github.com/TenLux-dev/ladybird-android">Исходники</a><a href="/limes/release-0.5.2/en/" lang="en">English</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Релиз · 25 декабря 2026 · TenLux</div><h1>Limes 0.5.2 — zoom в меню, «Недавно закрытые» и WebGPU onuncapturederror</h1><p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Релиз от 25 декабря 2026. <strong>Limes 0.5.2 — патч-релиз для Limes 0.5.1.</strong> В боковом меню появилась секция <strong>«МАСШТАБ: N%»</strong> (EN «ZOOM: N%»): «Увеличить», «Уменьшить», «Сбросить масштаб (100%)» — шаг 10%, <strong>50–300%</strong>, per-tab, на границах кнопка disabled; при reload/навигации zoom сбрасывается к 100%. Пункт <strong>«Недавно закрытые»</strong> (Данные → после «История») показывает закрытые вкладки с заголовком, доменом и временем, открывает их в новой вкладке, удаляет запись, переживает перезапуск, дедуплицирует по URL, хранит до 25 записей и умеет очищать список. В WebGPU добавлен <strong><code>GPUDevice.onuncapturederror</code></strong> (и вложенные error scopes): демо проходит <strong>7/7</strong> — <code>event.error.message</code>, <code>addEventListener</code>, вложенные scopes, render+readback и поведение без handler'а. На сайте — английская версия лендинга <strong><code>/audit/?lang=en</code></strong> (live-проверка 68/68 PASS). База 0.5.1 (6-поточный апдейтер, markdown в «Что нового», Q4-срез JIT) внутри. <strong>Честно:</strong> zoom — per-tab/per-document (reload/навигация сбрасывают); pinch→меню — code-reviewed, пальцами не проверялся; один pre-existing краш PW-138 в длинном прогоне (не регрессия 0.5.2, не исправлялся); WebGPU A1 может дать 2 события на невалидную операцию, есть stale-доставка, единый класс <code>GPUError</code>; только Moto, Tecno не трогали. Неофициальная сборка на движке Ladybird — без Chromium.</p>
+<p class="sub" style="margin-top:12px"><strong>Как мерили.</strong> Moto G60s (Mali-G76 MC4, 1080×2460, 120 Гц), JIT ON, прод-дефолты. QA — на кандидатах vc41; финальная 0.5.2/vc42 — тот же код + bump, смоук QA-052. Tecno не трогали.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.2/limes-0.5.2-arm64.apk">Скачать APK (95,2 МБ, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.2/limes-0.5.2-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.2">GitHub release v0.5.2</a></div>
+<div class="stats"><div class="stat"><b>0.5.2</b><span>version</span></div><div class="stat"><b>42</b><span>versionCode (izzy 1038)</span></div><div class="stat"><b>95 223 277</b><span>Б · arm64 · Android 11+</span></div><div class="stat"><b>80bc5ac46fb6…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>Что нового в 0.5.2</h2>
+<table class="perf">
+<thead><tr><th>Что</th><th>Результат</th></tr></thead><tbody>
+<tr><td>Zoom в меню</td><td><strong>50–300%</strong>, шаг 10%, per-tab, disabled на границах; 100→300, 300→50, reset→100; RU/EN</td></tr>
+<tr><td>«Недавно закрытые»</td><td><strong>ДАННЫЕ → после «История»</strong>; reopen в новой вкладке, persist, дедуп, «Очистить список», пустое состояние; лимит 25</td></tr>
+<tr><td>WebGPU <code>onuncapturederror</code></td><td>демо <strong>PASS 7/7</strong>; <code>.error.message</code>, <code>addEventListener</code>, вложенные scopes, render+readback; без handler'а не роняет</td></tr>
+<tr><td>Регрессии</td><td>r32-dom <strong>48/48</strong>, r33-style <strong>51/51</strong>, все 13 страниц; x500 <strong>106,5 / 103,7 / 103,6</strong>, FENCE чистый; 0 крашей*</td></tr>
+</tbody></table>
+<p>\* Известный pre-existing PW-138 — см. «Ограничения»; финальный QA-052 — 0 крашей.</p>
+</section>
+<section>
+<h2>Zoom в меню</h2>
+<p>В главном меню между «Навигацией» и «Данными» — секция <strong>«МАСШТАБ: N%»</strong> (EN «ZOOM: N%»): «Увеличить» (+10%), «Уменьшить» (−10%), «Сбросить масштаб (100%)». На <strong>50%</strong> и <strong>300%</strong> кнопка disabled (тап — no-op); на 100% disabled сброс. Масштаб применяется к активной вкладке и реально меняет страницу: <code>iw 432@100 → 392@110 → 288@150 → … → 864@50</code>, <code>dpr 2.5 → 3.75@150 → 1.25@50</code>; reset → 432/2.5.</p>
+<p><strong>Per-tab:</strong> tab1 150% → новая вкладка 100% → tab2 130% → переключение на tab1 показывает 150%, обратно 130%. На стартовой новой вкладки секция есть (100%, «Увеличить» работает). Поворот zoom не сбрасывает (portrait 110% → landscape → portrait 110%). RU/EN проверены сменой языка.</p>
+<p><strong>WebGPU при zoom</strong> (<code>webgpu-i5-test.html</code>): @100% — auto zero-copy; <strong>@130%</strong> — rect 1365×845, canvas не уезжает, HUD <strong>120,6 fps</strong>, layer stats 95–118, <code>readback=done</code>; <strong>@150%</strong> — stats 91–94 fps, rAF 120, readback done; reset→100 ~102 fps. 0 крашей.</p>
+<p><strong>Исправлено в QA:</strong> двойной <code>%</code> в «Сбросить масштаб (100%%)» (r1); рассинхрон после reload/навигации (страница 100%, меню 150%) → rev3 сбрасывает <code>currentZoom</code> при новом документе/reload/навигации. Сохранение через навигацию (per-host) — возможное развитие, не в 0.5.2.</p>
+<p><strong>Оговорка:</strong> pinch→меню <strong>на устройстве не автоматизирован</strong> (adb <code>input</code> одно-пальцевый, multitouch без root недоступен). Code review: pinch и меню пишут один <code>currentZoom</code>/<code>setZoomLevel</code>, меню читает <code>zoomPercent</code>; после rev3 новый документ сбрасывает zoom и для pinch. Рекомендуем pinch-смоук при приёмке.</p>
+</section>
+<section>
+<h2>Недавно закрытые</h2>
+<p><strong>Где.</strong> Меню → <strong>ДАННЫЕ</strong> → <strong>«Недавно закрытые»</strong> сразу после «История» (<code>ic_history</code>). Шторка «НЕДАВНО ЗАКРЫТЫЕ»: «заголовок» + «домен · время» («только что», «N мин назад»), последняя закрытая сверху. Пусто: «Пока пусто. Закройте вкладку — она появится здесь.» , без «Очистить список».</p>
+<p><strong>Что умеет.</strong> Тап → страница в <strong>новой вкладке</strong>, шторка закрыта, запись исчезла. Закрытие крестиком/меню, «Закрыть все вкладки» (включая активную) и последней (window.close → onClosed → closeTab → finish) — всё попадает в список. Список переживает force-stop/перезапуск (<code>commit()</code> вместо <code>apply()</code>). <strong>Дедуп по URL</strong>: повторно закрытый URL — одна строка сверху; reopen удаляет запись, повторное закрытие возвращает. <strong>«Очистить список»</strong> очищает; после повторного открытия — пусто. Лимит <strong>25</strong> — по коду (UI 25+ нет). Приватные/стартовая не пишутся; только http(s). RU/EN, тёмная/светлая — проверены.</p>
+<p><strong>Исправлено в rev2:</strong> close-all теряла активную вкладку (теперь и она <code>recordRecentlyClosed</code>); <code>apply()</code> → <code>commit()</code>, чтобы последняя вкладка пережила <code>finish()</code>.</p>
+<p><strong>PW-138 — pre-existing краш (не регрессия).</strong> В длинном прогоне (≈15 мин работы с вкладками) — 1 <code>SIGTRAP</code>: <code>ak_verification_failed</code> → <code>VERIFICATION FAILED: m_ref_count at AK/RefCounted.h:51</code>, стек <code>WebViewImplementationNative::evaluate_javascript</code> / <code>m_js_result_timer</code>. Код PW-138 (<code>b5edda25cd7</code>, 0.4.x) в diff zoom/recent не менялся. 4 репро — не воспроизвёлся; после перезапуска crash-буфер пуст. Отдельный тикет; в 0.5.2 не исправлялся.</p>
+</section>
+<section>
+<h2>WebGPU: onuncapturederror</h2>
+<p><strong>Что добавлено.</strong> <code>GPUDevice.onuncapturederror</code> и <code>addEventListener('uncapturederror')</code>: ошибки validation/OOM/internal <strong>вне</strong> error scope (или не обработанные scope'ом) приходят событием <code>GPUUncapturedErrorEvent</code> с <code>.error</code> (<code>.error.message</code>). Вложенные <code>pushErrorScope</code>/<code>popErrorScope</code> работают: ошибка уходит в ближайший подходящий scope. 7 файлов, +183/−13 (Rust-биндинги WebGPU, IDL, новый <code>gpu_uncaptured_error_event.rs</code>); ключевой фикс последней итерации — <code>GetTheParent for GPUDevice</code> → <code>None</code> (как у EventSource/ServiceWorkerContainer), иначе event loop умирал после первой ошибки.</p>
+<p><strong>Демо <code>webgpu-051-uncaptured.html</code>: PASS 7/7</strong> (auto, без флагов):</p>
+<ul class="clean">
+<li><strong>T1</strong> scope + невалидная операция + pop → <code>GPUError</code>, uncaptured 0;</li>
+<li><strong>T2</strong> невалидная операция вне scope → <code>onuncapturederror</code>, <code>event.error.message</code> — validation;</li>
+<li><strong>T3</strong> <code>addEventListener('uncapturederror')</code> — listener срабатывает, <code>.error.message</code> есть;</li>
+<li><strong>T4/T5</strong> вложенные scopes: validation×2 → inner GPUError, outer null; validation снаружи + internal внутри → inner null, outer GPUError(validation); uncaptured 0;</li>
+<li><strong>T6</strong> рендер + readback → <code>readback=MATCH</code>, uncaptured 0 (треугольник в zero-copy, HUD 119,9 fps);</li>
+<li><strong>T7</strong> без handler'а невалидная операция вне scope → не бросает, событий 0, canvas alive.</li>
+</ul>
+<p><strong>Честные оговорки:</strong> (1) одна невалидная операция может дать <strong>2 события</strong> — encoder- и submit/queue-уровня (каждое ровно один раз); (2) <strong>stale-доставка</strong>: ошибки до установки handler'а остаются в VM-логе и приходят при следующем drain (или уходят в следующий <code>popErrorScope</code>); (3) <code>event.error</code> — единый <code>GPUError</code> без подклассов; конструктор <code>new GPUUncapturedErrorEvent</code> не экспонирован; <code>preventDefault</code>/<code>cancelable</code> не заявлялись и не проверялись; (4) VM-ошибки вне scope диспатчатся в конце <code>submit()</code>/<code>popErrorScope()</code>, не мгновенно; (5) демо проверяет <strong>validation</strong>; OOM/internal — тот же механизм, принудительно не форсировались (T5 — фильтр internal на validation-ошибке); (6) auto-режим без <code>webgpu-layer.flag</code>; legacy-слой с флагом на rev4 отдельно не гонялся.</p>
+<p><strong>Финальный QA-052 (0.5.2/vc42):</strong> A1 <strong>PASS 7/7</strong> (auto, без флагов; T2/T3 — по 2 события на операцию), i6 error scopes как baseline, i5/i4 ок, zoom 100→110→reset, recent reopen ок; <strong>r32-dom 48/48, r33-style 51/51</strong>, r19-array 133/133, r22-sort 63/63, r23-cssom 52/52, r27-remove 37/37, r29-regexp 59/59, r30-freeze 60/60, splice 55/55, TA 57/46/66/17, webgl-texbuf 17/17; все 13 страниц; <strong>x500 106,5 / 103,7 / 103,6</strong> (все ≥103); <code>WEBGL-FENCE</code> все 3 чисто; <strong>0 FATAL/SIGSEGV/ANR</strong>; izzy install/launch — ок.</p>
+</section>
+<section>
+<h2>Ограничения и известные пробелы</h2>
+<ul class="clean">
+<li><strong>Zoom — per-tab/per-document:</strong> reload/навигация сбрасывают к 100% (меню синхронно); per-host сохранение не входит. Pinch→меню — <strong>code-reviewed, не проверено пальцами</strong> (adb не умеет multitouch); рекомендуем pinch-смоук при приёмке. Шаг 10%, границы 50–300%.</li>
+<li><strong>«Недавно закрытые»:</strong> лимит 25 — по коду (UI 25+ нет); дедуп по URL проверен; тост «Список очищен» — по коду; заголовок — последний известный.</li>
+<li><strong>PW-138 — pre-existing:</strong> 1 <code>SIGTRAP</code> (<code>m_ref_count</code>, <code>evaluate_javascript</code>/<code>m_js_result_timer</code>) в длинном recent-прогоне; не из diff 0.5.2; 4 репро нет; отдельный тикет; в 0.5.2 не исправлялся. Остальные прогоны — 0 крашей/FATAL/ANR.</li>
+<li><strong>WebGPU A1:</strong> 2 события на невалидную операцию; stale-доставка до handler'а; единый <code>GPUError</code> без подклассов; конструктор не экспонирован; <code>preventDefault</code>/<code>cancelable</code> не заявлялись; OOM/internal не форсировались; диспатч в конце <code>submit()</code>/<code>popErrorScope()</code>; проверен только validation; legacy-флаг отдельно не гонялся. Остальные ограничения WebGPU 0.5.0 — без изменений (см. заметки 0.5.0).</li>
+<li><strong>x500:</strong> финальный QA-052 — <strong>106,5 / 103,7 / 103,6</strong> (все ≥103); <code>WEBGL-FENCE</code> чист; 0 крашей.</li>
+<li><strong>База:</strong> 0.5.2 = 0.5.1 + zoom + recently closed + A1; отдельных изменений апдейтера/markdown/Q4 в 0.5.2 нет. Host Test262 JIT 0.5.2: <strong>53 530 / 579 / 2 / 0</strong>, per-file diff 0. Сравнения с Chrome не было; о паритете не заявляем.</li>
+<li><strong>Охват:</strong> Moto G60s; Tecno не трогали; PSS/соак не измерялись. Функциональные ограничения 0.4.5–0.5.1 остаются.</li>
+<li><strong>Неофициальная сборка.</strong> Limes 0.5.2 — неофициальная сборка на движке Ladybird (BSD-2-Clause); не связана с Ladybird Browser Initiative; не официальный релиз Ladybird.</li>
+</ul>
+</section>
+<section>
+<h2>Обновление</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>limes-0.5.2-arm64.apk</code> — 95 223 277 Б (95,2 МБ), versionName <code>0.5.2</code>, versionCode <strong>42</strong>, SHA-256 <code>80bc5ac46fb6326977db956c683e9188f8d5b38fb799cfa6ff03e3c1dd1af549</code>. Встроенный апдейтер 0.5.1 (6 потоков, докачка, зеркала, МБ/с и ETA).</li>
+<li><strong>izzy-сборка:</strong> <code>limes-0.5.2-izzy-arm64.apk</code> — 95 222 785 Б (95,2 МБ), versionName <code>0.5.2-izzy</code>, versionCode <strong>1038</strong>, SHA-256 <code>afcd72f0eceb189abcff8cbb89173ffaa71d6498ce0fe02c537f08f0aee8f55a</code>; <code>IZZY_BUILD=true</code>, без встроенного апдейтера, обновления через F-Droid. Сборка подписана TenLux; <strong>на Moto (QA-052):</strong> <code>install -r</code> поверх standard → vc1038/0.5.2-izzy, запуск ок (вкладка восстановилась); фич-прогон на izzy не делался.</li>
+<li>Обе сборки — arm64, Android 11+ (minSdk 30, targetSdk 35), подписаны тем же сертификатом TenLux (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); пакет <code>tech.tenlux.ladybird</code> не меняется, поэтому 0.5.2 ставится поверх 0.5.1 (и 0.5.0) с сохранением данных.</li>
+<li><strong>Манифест:</strong> <code>https://tenlux.tech/limes/latest.json</code> (<code>url</code> — site-primary <code>https://tenlux.tech/limes/download/limes-0.5.2-arm64.apk</code>, <code>apk.mirrors</code> — GitHub-ассет, <code>izzy.mirrors</code>, <code>notes_url</code>/<code>changelog_url</code> на сайте) и <code>https://tenlux.tech/ladybird/latest.json</code> указывают на 0.5.2 (vc42); апдейтер 0.5.1 ходит по <code>mirrors</code>, если primary недоступен.</li>
+<li><strong>Что внутри:</strong> 0.5.2 — JIT-сборка с прод-дефолтами; новых настроек и флагов нет. Исходники: ветка <code>release/0.5.2</code>, коммит <code>04679ec94913606c385b0f9546d62514167b61ab</code> (стек <code>755d137d55b</code> → zoom → recent → A1 → bump; 17 файлов, +502/−15). Сборка: standard 409 с, izzy 81 с; <code>apksigner</code> OK; JIT ON; <code>aapt2</code>: 42/0.5.2, 1038/0.5.2-izzy.</li>
+<li><strong>Ссылки:</strong> сайт — [tenlux.tech/limes](https://tenlux.tech/limes/) (EN: [tenlux.tech/limes/en](https://tenlux.tech/limes/en/)); страница релиза — [tenlux.tech/limes/release-0.5.2](https://tenlux.tech/limes/release-0.5.2/); GitHub — [release v0.5.2](https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.2); бенчи — [Limes Bench](https://tenlux.tech/limes/lab/); changelog — [changelog.json](https://tenlux.tech/limes/changelog.json).</li>
+<li><strong>На сайте:</strong> EN-версия лендинга аудита — [tenlux.tech/audit/?lang=en](https://tenlux.tech/audit/?lang=en) (RU — [/audit/](https://tenlux.tech/audit/)); live-проверка 68/68 PASS.</li>
+</ul>
+</section>
+<section><h2>Файлы и проверка</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.2/limes-0.5.2-arm64.apk">limes-0.5.2-arm64.apk</a> · 95 223 277 Б (95,2 МБ) · versionName 0.5.2 · versionCode 42 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.2/limes-0.5.2-arm64.apk">GitHub</a> · SHA-256 <code>80bc5ac46fb6326977db956c683e9188f8d5b38fb799cfa6ff03e3c1dd1af549</code></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.2/limes-0.5.2-izzy-arm64.apk">limes-0.5.2-izzy-arm64.apk</a> · 95 222 785 Б (95,2 МБ) · versionName 0.5.2-izzy · versionCode 1038 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.2/limes-0.5.2-izzy-arm64.apk">GitHub</a> · SHA-256 <code>afcd72f0eceb189abcff8cbb89173ffaa71d6498ce0fe02c537f08f0aee8f55a</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; пакет <code>tech.tenlux.ladybird</code> (не изменился), тот же сертификат TenLux (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); ставится поверх 0.5.1 с сохранением данных.</li>
+  <li>0.5.2 — патч-релиз для 0.5.1: масштаб страницы в меню (50–300%, шаг 10%, per-tab), «Недавно закрытые» вкладки (reopen, дедуп, до 25 записей) и WebGPU <code>GPUDevice.onuncapturederror</code> с вложенными error scopes (демо PASS 7/7). EN <code>/audit/?lang=en</code> — live. База 0.5.1 (6-поточный апдейтер, markdown, Q4 JIT) внутри; изменения 0.5.1 и 0.5.0 включены. Честные оговорки: zoom сбрасывается при reload/навигации; pinch→меню — только code review; PW-138 — pre-existing краш, виден один раз; A1: 2 события, stale-доставка, единый класс GPUError.</li>
+  <li><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Не официальный релиз Ladybird.</li></ul></section>
+<section><h2>Ссылки</h2><ul class="clean">
+  <li><a href="/limes/">Главная страница Limes</a> · <a href="/limes/release-0.5.1/">Заметки Limes 0.5.1 (архив)</a> · <a href="/limes/release-0.5.0/">Заметки Limes 0.5.0 (архив)</a> · <a href="/limes/release-0.4.9/">Заметки Limes 0.4.9 (архив)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://tenlux.tech/limes/lab/">Limes Bench — публичные тесты и замеры (WebGL, TypedArray, Array, GPUScore)</a></li>
+  <li><a href="https://tenlux.tech/audit/?lang=en">EN /audit — английский лендинг аудита</a> · <a href="https://tenlux.tech/audit/">/audit/ (RU)</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.2">GitHub-релиз v0.5.2</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.2/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.2/public-notes-ru.md">Полные заметки (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird</span><span><a href="/limes/">← Limes</a></span></div></footer></main></body></html>
