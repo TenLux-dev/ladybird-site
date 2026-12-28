@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.5.9 — обновление безопасности</title><meta name="description" content="Limes 0.5.9 — патч безопасности: 2 cherry-pick (#19920 Referer, #20378 HSTS trailing dot); состав 0.5.8.1, перф/UI без изменений. Android 11+.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.5.9/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.5.9/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.5.9/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.5.9/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.5.9 — обновление безопасности"><meta property="og:description" content="Limes 0.5.9 — патч безопасности: 2 cherry-pick (#19920 Referer, #20378 HSTS trailing dot); состав 0.5.8.1, перф/UI без изменений. Android 11+."><meta property="og:url" content="https://tenlux.tech/limes/release-0.5.9/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="article:published_time" content="2026-12-28">
+<meta property="og:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Limes 0.5.9 — обновление безопасности">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Limes 0.5.9 — обновление безопасности"><meta name="twitter:description" content="Limes 0.5.9 — патч безопасности: 2 cherry-pick (#19920 Referer, #20378 HSTS trailing dot); состав 0.5.8.1, перф/UI без изменений. Android 11+."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.5.9/"><meta name="twitter:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta name="twitter:image:alt" content="Limes 0.5.9 — обновление безопасности">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Limes 0.5.9 — обновление безопасности (28 декабря 2026)", "description": "Limes 0.5.9 — патч безопасности: 2 cherry-pick (#19920 Referer, #20378 HSTS trailing dot); состав 0.5.8.1, перф/UI без изменений. Android 11+.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "ru", "author": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "mainEntityOfPage": "https://tenlux.tech/limes/release-0.5.9/", "about": {"@type": "SoftwareApplication", "name": "Limes", "softwareVersion": "0.5.9", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Limes", "item": "https://tenlux.tech/limes/"}, {"@type": "ListItem", "position": 2, "name": "Релизы", "item": "https://tenlux.tech/limes/release-0.5.9/"}]}]}</script>
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:break-word}table.perf code{overflow-wrap:anywhere;word-break:break-word}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.5.3 (kept from release-0.4.5/0.4.6) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· бывший Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/">Limes</a><a href="/limes/release-0.5.9/" aria-current="page">Заметки о релизе</a><a href="https://github.com/TenLux-dev/ladybird-android">Исходники</a><a href="/limes/release-0.5.9/en/" lang="en">English</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Патч безопасности · 28 декабря 2026 · TenLux</div><h1>Limes 0.5.9 — обновление безопасности (28 декабря 2026)</h1><p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Патч безопасности от 28 декабря 2026: <strong>Limes 0.5.9</strong> — 0.5.8.1 + два security-фикса (#19920 Referer, #20378 HSTS trailing dot); перф/UI не менялись.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.9/limes-0.5.9-arm64.apk">Скачать APK (95,7 МБ, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.9/limes-0.5.9-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.9">GitHub release v0.5.9</a></div>
+<div class="stats"><div class="stat"><b>0.5.9</b><span>version</span></div><div class="stat"><b>57</b><span>versionCode (izzy 1049)</span></div><div class="stat"><b>95 651 027</b><span>Б · arm64 · Android 11+</span></div><div class="stat"><b>1e5e42b4623e…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>Что исправлено</h2>
+<ul class="clean">
+<li><strong>Расширения больше не «представляются» сайтам своим адресом (#19920, «LibFetch: Never use the URL of an extension as a referrer»).</strong> Если запрос или переход делает страница или воркер расширения, его URL больше не уходит сайтам как Referer, и <code>document.referrer</code> его не получает. Раньше каждый сайт, куда расширение что-то запрашивало, открывало или ссылалось, получал адрес расширения с уникальным ID профиля — по нему сайт мог опознавать пользователя и отклонять запросы с незнакомым Referer. Локальные схемы (blob:, data:) не были referrer'ом и раньше; теперь к ним добавлена схема расширения. Расширение по-прежнему может само задать Referer через <code>webRequest</code>. Изменение — <code>Libraries/LibFetch/ReferrerPolicy/AbstractOperations.cpp</code> (+6 строк) и upstream-тесты <code>LibWeb/Extensions/referrer/*</code>.</li>
+<li><strong>HSTS применяется и к именам с точкой на конце (#20378, «LibHTTP+LibWeb+LibWebView: Apply HSTS to names with a trailing dot»).</strong> <code>example.com.</code> и <code>example.com</code> — одно имя (точка лишь помечает fully-qualified name), но HSTS-политика (заголовок Strict-Transport-Security и HSTS preload-список) применялась к ним по-разному: после запроса HTTPS-only сайт всё ещё получал plain-HTTP-запрос, если URL писал имя с точкой в конце — <code>http://example.com./</code> обходил HSTS-апгрейд, и соединение шло без шифрования. Теперь точка в конце отбрасывается перед lookup и сохранением, а сохранённые политики под именем с точкой переносятся на каноническое имя. Cookie не затронуты. Изменение — <code>ParsedHSTSPolicy</code>, <code>ResourceLoader</code>, <code>HSTSStore</code>, <code>FetchController</code> + тесты.</li>
+</ul>
+<p><strong>Обновление безопасности; перф-изменений нет.</strong> CVE не заявляем: в upstream-PR их нет.</p>
+</section>
+<section>
+<h2>Установка</h2>
+<ul class="clean">
+<li>Ставится <strong>поверх 0.5.8.1 / 0.5.8</strong> (версии 0.5.x — с сохранением данных: <code>Settings.json</code>, DNS-настройки, per-site zoom). База та же: Android 11+ (minSdk 30, targetSdk 35), arm64-v8a, JIT ON, подпись TenLux, пакет <code>tech.tenlux.ladybird</code>; две сборки как в 0.5.8.1 — стандартная (встроенный апдейтер 0.5.1) и izzy (без апдейтера, обновления через F-Droid).</li>
+<li><strong>Standard APK:</strong> <code>limes-0.5.9-arm64.apk</code> — 95 651 027 Б (95,7 МБ), versionName <code>0.5.9</code>, versionCode <strong>57</strong>, встроенный апдейтер, SHA-256 <code>1e5e42b4623e5e605b5edcee0e1582029d4fb70ec2619f3844d42511c5829f20</code>. <strong>izzy:</strong> <code>limes-0.5.9-izzy-arm64.apk</code> — 95 650 523 Б (95,7 МБ), versionName <code>0.5.9-izzy</code>, versionCode <strong>1049</strong>, без встроенного апдейтера (обновления через F-Droid), SHA-256 <code>453f83b11d099073bb8672a68b935d466d9696a357e05b95b75a37f2529cdf33</code>.</li>
+</ul>
+</section>
+<section>
+<h2>Полезные ссылки</h2>
+<ul class="clean">
+<li>Сайт: <a href="https://tenlux.tech/limes/">tenlux.tech/limes</a></li>
+<li>Релиз: RU https://tenlux.tech/limes/release-0.5.9/ · EN https://tenlux.tech/limes/release-0.5.9/en/</li>
+<li>GitHub: https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.9 (та же схема, что v0.5.8.1)</li>
+<li>Changelog: <a href="https://tenlux.tech/limes/changelog.json">changelog.json</a></li>
+<li>0.5.8.1 остаётся доступной; что входит в состав 0.5.8/0.5.8.1 (landscape-фикс, «Минимал», DNS-auto-retry, автоскрытие панели, W2b, B3.1/3.4a/3.5, hybrid-off) — см. notes 0.5.8.1, не повторяем.</li>
+</ul>
+</section>
+<section>
+<h2>Ограничения (те же, что у 0.5.8.1)</h2>
+<ul class="clean">
+<li><strong>120 Гц на Moto — known issue:</strong> при быстром скролле возможны полосы/битые глифы (тайминг-гонка; на 60 Гц чисто; обход — 60 Гц). <strong>Лёгкий «воблинг» на Tecno</strong> (minor, без цифр) — не исправлялся. <strong>Landscape fps ниже</strong> после поворота (не оптимизировали). 0.5.9 ничего из этого не меняет и не пересчитывает.</li>
+<li>Честно: перф/воблинг/120 в 0.5.9 не мерили — патч только про безопасность; 0.5.8.1-смоук (tenlux ~60 fps, wiki ~50–103, x500 ~102–103, FATAL/ANR=0) остаётся версией для цифр. QA 0.5.9 (q4-qa, Moto/Tecno): 13 стр 744 pass / 0 fail (Moto и Tecno), x500 105.0 fps на Moto / 59.6 fps на Tecno, tenlux scroll 9/9 good (8.33–8.35 мс, p95 16.7), wiki fast-scroll 6/6 (8.33–8.34, p95 8.47–8.55), izzy install/launch ✓, FATAL/ANR 0.</li>
+<li>Возможны артефакты при быстром скролле на G57 (сообщайте); <code>rejected == 0</code>-страницы hybrid отдельно не проверялись (поведение как в 0.5.8.1); DNS-auto-retry T3/T4 на порте не перепроверялись (ожидаемо как в 0.5.8.1).</li>
+</ul>
+</section>
+<section><h2>Файлы и проверка</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.9/limes-0.5.9-arm64.apk">limes-0.5.9-arm64.apk</a> · 95 651 027 Б (95,7 МБ) · versionName 0.5.9 · versionCode 57 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.9/limes-0.5.9-arm64.apk">GitHub</a> · SHA-256 <code>1e5e42b4623e5e605b5edcee0e1582029d4fb70ec2619f3844d42511c5829f20</code></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.9/limes-0.5.9-izzy-arm64.apk">limes-0.5.9-izzy-arm64.apk</a> · 95 650 523 Б (95,7 МБ) · versionName 0.5.9-izzy · versionCode 1049 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.9/limes-0.5.9-izzy-arm64.apk">GitHub</a> · SHA-256 <code>453f83b11d099073bb8672a68b935d466d9696a357e05b95b75a37f2529cdf33</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; пакет <code>tech.tenlux.ladybird</code> (не изменился), тот же сертификат TenLux (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); ставится поверх 0.5.8 (vc55/1047), 0.5.7 (vc53/1045) и 0.5.6 (vc46) с сохранением данных. <strong>0.5.8.1 — standard + izzy (vc1048 / 0.5.8.1-izzy, без встроенного апдейтера, обновления через F-Droid).</strong></li>
+  <li><strong>0.5.9 — патч безопасности (28.12.2026):</strong> Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative. Два cherry-pick: #19920 (URL расширения больше не используется как Referer) и #20378 (HSTS применяется к именам с точкой в конце); состав — 0.5.8.1, перф/UI не менялись. Не официальный релиз Ladybird.</li>
+  <li><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Не официальный релиз Ladybird.</li></ul></section>
+<section><h2>Ссылки</h2><ul class="clean">
+  <li><a href="/limes/">Главная страница Limes</a> · <a href="/limes/release-0.5.8.1/">Заметки Limes 0.5.8.1 (архив)</a> · <a href="/limes/release-0.5.8/">Заметки Limes 0.5.8 (архив)</a> · <a href="/limes/release-0.5.7/">Заметки Limes 0.5.7 (пререлиз, архив)</a> · <a href="/limes/release-0.5.6/">Заметки Limes 0.5.6 (архив)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://tenlux.tech/limes/lab/">Limes Bench — публичные тесты и замеры (WebGL, TypedArray, Array, GPUScore)</a></li>
+  <li><a href="https://tenlux.tech/audit/?lang=en">EN /audit — английский лендинг аудита</a> · <a href="https://tenlux.tech/audit/">/audit/ (RU)</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.9">GitHub-релиз v0.5.9</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.9/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.9/public-notes-ru.md">Полные заметки (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird</span><span><a href="/limes/">← Limes</a></span></div></footer></main></body></html>
