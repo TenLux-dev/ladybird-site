@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.5.8.1 — hotfix: hybrid только без rejected-ранов</title><meta name="description" content="Limes 0.5.8.1 — hotfix: hybrid (quad-plan) только для планов без rejected-ранов; wiki en 30.6 → 50.8 fps, tenlux 32.2 → 58.0 fps. Android 11+.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.5.8.1/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.5.8.1/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.5.8.1/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.5.8.1/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.5.8.1 — hotfix: hybrid только без rejected-ранов"><meta property="og:description" content="Limes 0.5.8.1 — hotfix: hybrid (quad-plan) только для планов без rejected-ранов; wiki en 30.6 → 50.8 fps, tenlux 32.2 → 58.0 fps. Android 11+."><meta property="og:url" content="https://tenlux.tech/limes/release-0.5.8.1/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="article:published_time" content="2026-12-28">
+<meta property="og:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Limes 0.5.8.1 — hotfix: hybrid только без rejected-ранов">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Limes 0.5.8.1 — hotfix: hybrid только без rejected-ранов"><meta name="twitter:description" content="Limes 0.5.8.1 — hotfix: hybrid (quad-plan) только для планов без rejected-ранов; wiki en 30.6 → 50.8 fps, tenlux 32.2 → 58.0 fps. Android 11+."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.5.8.1/"><meta name="twitter:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta name="twitter:image:alt" content="Limes 0.5.8.1 — hotfix: hybrid только без rejected-ранов">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Limes 0.5.8.1 — hotfix: hybrid только для планов без rejected-ранов", "description": "Limes 0.5.8.1 — hotfix: hybrid (quad-plan) только для планов без rejected-ранов; wiki en 30.6 → 50.8 fps, tenlux 32.2 → 58.0 fps. Android 11+.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "ru", "author": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "mainEntityOfPage": "https://tenlux.tech/limes/release-0.5.8.1/", "about": {"@type": "SoftwareApplication", "name": "Limes", "softwareVersion": "0.5.8.1", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Limes", "item": "https://tenlux.tech/limes/"}, {"@type": "ListItem", "position": 2, "name": "Релизы", "item": "https://tenlux.tech/limes/release-0.5.8.1/"}]}]}</script>
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:break-word}table.perf code{overflow-wrap:anywhere;word-break:break-word}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.5.3 (kept from release-0.4.5/0.4.6) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· бывший Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/">Limes</a><a href="/limes/release-0.5.8.1/" aria-current="page">Заметки о релизе</a><a href="https://github.com/TenLux-dev/ladybird-android">Исходники</a><a href="/limes/release-0.5.8.1/en/" lang="en">English</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Стабильный релиз · 28 декабря 2026 · TenLux</div><h1>Limes 0.5.8.1 — hotfix: hybrid только для планов без rejected-ранов</h1><p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Горячий фикс от 28 декабря 2026: 0.5.8.1 = 0.5.8 + фикс hybrid. <strong>Hotfix 0.5.8.1:</strong> HYBRID_MAX_REJECTED_RUNS 24 → 0 — hybrid (quad-plan) используется только для планов без rejected-ранов; rejected>0 → oldpath (tiled replay); A/B (Moto): wiki en Main_Page 30.6 → 50.8 fps, tenlux 32.2 → 58.0 fps; x500, habr, wiki ru «Россия» и Tecno 60 Гц — без изменений; смоук candidate2: tenlux 59.9 fps, локальная wiki-copy 107.6 fps, FATAL 0. <strong>Контент 0.5.8 остаётся:</strong> <strong>Новое в 0.5.8.1:</strong> баг landscape на Tecno исправлен — в landscape swapchain использует VK_PRESENT_MODE_FIFO_KHR (presentMode=2, images=10) вместо vendor shared-continuous (1000111001, images=1), который показывал только первый кадр после поворота; портрет — как раньше (vendor 1000111001, images=1); плюс recreate swapchain при mismatch окна/extent и после VK_SUBOPTIMAL_KHR. Подтверждено владельцем на Tecno (vc55, без флагов); циклы поворотов стабильны; Moto работал в landscape и так (FIFO). Также в 0.5.8.1: третий стиль скроллбара «Минимал», W2b (wall-time 120), DNS auto-retry (до 3 перезагрузок 1.5/4/8 с), автоскрытие адресной панели (6 с), B3.1 Mutex, B3.4a flush, B3.5 AHB stride/clear. <strong>Всё из 0.5.8 остаётся:</strong> rv2off G57-гейт (Mali-G57 → old replay; Moto/Adreno → rv2 ON), inline-clip fix (Tecno wiki fast-scroll: кадры 3–18 чистые, 0 FATAL), groove-скроллбар (Classic, без шевронов), scroll-shift E2 и dirty-quad/multi-rect — только opt-in; upstream 2026.53 (6 пиков), present-auto, DNS-шторка с адаптивной пробой, «Закрыть все вкладки» с подтверждением, «Новая вкладка» высотой с карточку, Q1 getComputedStyle (47.0 → 42.2 мс), int32 fast path (p4 75.3 / 74.8 мс); UX-пакет 0.5.7-пререлиза, WebGPU A3 hardening, Q4 V2 caller-slot, честный DNS-UX и база 0.5.6. <strong>Честно:</strong> две сборки — standard и izzy (izzy: vc1048 / 0.5.8.1-izzy, без встроенного апдейтера); известный 120 Гц issue на Moto при быстром скролле (60 Гц — чисто; 120 Гц на G76), лёгкий «воблинг» на Tecno (minor), в landscape fps ниже (20→8 после поворота, не оптимизировали; портрет 110–114 fps), tiled/replay — pre-existing; цель Q1 ≤35–40 не взята. <strong>QA:</strong> 0.5.8.1 — cand15 (Moto, vc55): x500 median 105.1 (3/3 ≥104; 104.8–105.1), fence чист; scroll tenlux 6/9 good (8.34–8.38; 2 slow + 1 mid — би-модальность Moto), 0 FATAL/ANR (QA-058-CAND15.md); финальный смоук std/izzy ок (wiki 213→216.9, auto-hide→reveal, izzy tenlux 32.9, landscape ок), FATAL=0; Tecno: landscape vc55 подтверждён владельцем; «Минимал» пиксельно (cand9, 0 FATAL). <a href="https://tenlux.tech/audit/?lang=en">/audit/?lang=en</a>.</p>
+<p class="sub" style="margin-top:12px"><strong>Как мерили.</strong> Moto G60s (Mali-G76 MC4, 1080×2460, 120 Гц) и Tecno KL7 (Mali-G57 MC2, Android 14, 60 Гц), JIT ON, прод-дефолты. <strong>A/B 0.5.8-финал (порог 24) vs порог 0</strong> — <code>059-AB-058-VS-0-q4.md</code> (Moto, LBSwap fps; <code>Limes-059-058thr.apk</code> = 0.5.8-финал + diag), <strong>Tecno 60 Гц</strong> — <code>TECNO-60HZ-AB-059.md</code>, <strong>смоук фикс-кода</strong> — <code>CANDIDATE2-SMOKE-059.md</code> (<code>Limes-059-hybridoff.apk</code>, vc55 / 0.5.9-candidate2, коммит <code>d65c3c76cbd</code>). <strong>Отдельного полного QA-вердикта на 0.5.8.1 нет</strong>; x500/scroll/Q1/p4/13 страниц на 0.5.8.1 не перемерялись — ожидаемо как 0.5.8 (x500 фикс не затронут: hybrid там не участвует).</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.8.1/limes-0.5.8.1-arm64.apk">Скачать APK (95,6 МБ, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.8.1/limes-0.5.8.1-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.8.1">GitHub release v0.5.8.1</a></div>
+<div class="stats"><div class="stat"><b>0.5.8.1</b><span>version</span></div><div class="stat"><b>56</b><span>versionCode (izzy 1048)</span></div><div class="stat"><b>95 648 527</b><span>Б · arm64 · Android 11+</span></div><div class="stat"><b>54f515e2b0b5…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>Что исправлено</h2>
+<ul class="clean">
+<li><strong>1 строка:</strong> <code>Services/Compositor/Rust/src/presenting/mod.rs</code>: <code>const HYBRID_MAX_REJECTED_RUNS: usize = 24;</code> → <strong><code>= 0;</code></strong> (+ комментарий). Коммит <code>d65c3c76cbd</code> (ветка <code>feat/059-hybrid-off</code>, от 0.5.8-финала <code>3d93b1bb434</code>; без diag/override/гейтов); релизный коммит — <code>5ba3b4cf6d1c7cac9555e1b7c9f35e54d91a0863</code>.</li>
+<li><strong>Смысл:</strong> hybrid (quad-plan) — только для планов без rejected-ранов; планы с <code>rejected &gt; 0</code> → oldpath (tiled replay), как rv2off. Поведение для <code>rejected == 0</code>-планов — как в 0.5.8 (не менялось; отдельные страницы с <code>rejected == 0</code> не проверялись).</li>
+<li><strong>Почему:</strong> hybrid-кадр — raster.paint 1.2–16 мс (draw ~50–350 квадов + replay rejected-ранов) против oldpath 0.30–0.40 мс (тайлы в кэше). В 0.5.8 hybrid включался на 6–17% кадров скролла, но это стоило ~40–45% fps.</li>
+</ul>
+<table class="perf">
+<thead><tr><th>Сценарий (Moto 120 Гц)</th><th>0.5.8 (порог 24)</th><th>0.5.8.1 (порог 0)</th><th>Что</th></tr></thead><tbody>
+<tr><td>wiki en Main_Page</td><td>30.6 fps</td><td><strong>50.8 fps</strong> (A/B, n=6); финальный смоук — oldpath, <strong>~50–103 fps</strong> (n=2–6: 48.7 / 103.4)</td><td>hybrid 30/180 (17%) → 1/330 (2/570)</td></tr>
+<tr><td>tenlux.tech</td><td>32.2 fps</td><td><strong>58.0 fps</strong> (A/B, n=6); финальный смоук 57.8–60.4 (n=1–15)</td><td>hybrid 17/300 (6%) → 2/360 (3/1080)</td></tr>
+<tr><td>x500</td><td>101.3 fps</td><td>102.2 fps (A/B); финальный смоук 102.3–103.2 (n=20–21)</td><td><strong>без изменений</strong>: план None (<code>reason=draw-canvas</code>), hybrid не участвует</td></tr>
+<tr><td>habr</td><td>oldpath (hybrid 1%)</td><td>oldpath (без изменений)</td><td>forced hybrid 16 мс/кадр, 6.6 fps — не используется</td></tr>
+<tr><td>wiki ru «Россия»</td><td>oldpath</td><td>oldpath (без изменений)</td><td>rejected 52–53 ≫ 24 → и в 0.5.8 уже oldpath; QA 6/6 good 8.33 мс</td></tr>
+<tr><td>Tecno (60 Гц)</td><td>wiki 57.7 / tenlux 52.5</td><td>wiki 56.2 / tenlux 51.6</td><td><strong>разницы нет</strong>: <code>rv2-gate</code> = off (<code>mali_g57=true</code>), hybrid не используется</td></tr>
+</tbody></table>
+<ul class="clean">
+<li><strong>Смоук фикс-кода (Moto, candidate2, <code>d65c3c76cbd</code>):</strong> tenlux <strong>med 59.9 fps</strong> (oldpath; hybrid 3/990), локальная wiki-копия <strong>107.6 fps</strong> (oldpath; hybrid 2/450), <strong>FATAL 0</strong>; remote-вики в 17:28–17:30 лежала → на candidate2 не перемеряна; на 0.5.8-ab с порогом 0 remote-вики давала 50.8 fps (тот же код + строка 24→0).</li>
+<li><strong>Финальный смоук 0.5.8.1 (Moto; q4-jit + msaa):</strong> std vc56/<code>0.5.8.1</code> — <code>install -r</code> поверх 0.5.8: wiki en Main_Page — oldpath, <strong>~50–103 fps</strong> (n=2–6: med 48.7 у q4-jit, 103.4 у msaa; контент/окно; на 0.5.8 — 30.6 из-за hybrid 30/180), tenlux <strong>57.8–60.4</strong> (n=1–15; на 0.5.8 — 32.2), x500 <strong>102.3–103.2</strong> (n=20–21; как 0.5.8), ru «Россия» 78.2 (n=3, oldpath); <strong>FATAL=0, ANR=0</strong>, crash buffer пуст. izzy vc1048/<code>0.5.8.1-izzy</code>: <code>install -r</code> → запуск tenlux ок (mean 28.5), <strong>FATAL/ANR=0</strong>; затем возвращён std.</li>
+<li><strong>Эффект — на rv2-on устройствах (Moto: wiki en, tenlux).</strong> На Tecno (<code>rv2off</code>), x500, habr и ru-«Россия» — без изменений.</li>
+<li><strong>Честно:</strong> <code>rejected == 0</code>-страницы отдельно не проверялись (там hybrid как в 0.5.8); remote-wiki fps на candidate2 не снят (Wikipedia лежала; эквивалент — 50.8 fps на том же коде с порогом 0; финальный смоук wiki en — ~50–103 fps, n=2–6, зависит от контента/окна); Tecno-замер — косвенный (0-vs-24 без разницы, hybrid выключен гейтом).</li>
+</ul>
+</section>
+<section>
+<h2>Сборки и установка</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>limes-0.5.8.1-arm64.apk</code> — 95 648 527 Б, versionName <code>0.5.8.1</code>, versionCode <strong>56</strong>, SHA-256 <code>54f515e2b0b50b39edfa95a59397ae845681325b25586e4d8639b3723e9f2766</code>; JIT ON, TenLux; встроенный апдейтер 0.5.1 (как в 0.5.8).</li>
+<li><strong>izzy-сборка:</strong> <code>limes-0.5.8.1-izzy-arm64.apk</code> — 95 648 023 Б, versionName <code>0.5.8.1-izzy</code>, versionCode <strong>1048</strong>, SHA-256 <code>9e73dd08401cd45fc3ba37bc219234a975ac849607ae995de20b2a588b13b927</code>; тот же код, <code>IZZY_BUILD=true</code>, <strong>без встроенного апдейтера</strong> (обновления через F-Droid), подписан TenLux; ставится как отдельная сборка; смоук — Moto: <code>install -r</code> → vc1048 / <code>0.5.8.1-izzy</code>, запуск tenlux ок (mean 28.5), <strong>FATAL/ANR=0</strong>; std-смоук — см. bullet «Финальный смоук 0.5.8.1» (wiki en oldpath ~50–103 fps, tenlux 57.8–60.4, x500 102.3–103.2, FATAL/ANR=0).</li>
+<li>Обе сборки — arm64, Android 11+ (minSdk 30, targetSdk 35), подпись TenLux (<code>340eca92…</code>), пакет <code>tech.tenlux.ladybird</code>: ставится <strong>поверх 0.5.8</strong> (vc55 / izzy 1047), 0.5.7 (vc53 / 1045), 0.5.6-пререлиза (vc46 / 1042), 0.5.5 и более старых 0.5.x с сохранением данных (<code>Settings.json</code>, DNS-настройки, карта per-site zoom). izzy — отдельная сборка (versionCode 1048).</li>
+<li><strong>Состав — тот же, что 0.5.8:</strong> 0.5.7-база (UX-пакет, A3H, Q4 V2, DNS-UX, upstream 2026.53, present-auto, DNS-шторка, Q1 42.2, p4 75.3/74.8, rv2off + inline-clip) + landscape-фикс (auto-FIFO в landscape + recreate swapchain), скроллбар «Минимал» (цикл Системный → Классический → Минимал; Classic не тронут), DNS-auto-retry (1.5/4/8 с), автоскрытие адресной панели через 6 с, W2b (затухание флинга по wall-time 120), B3.1/B3.4a/B3.5. Новых настроек нет; флаги <code>dirty-quad</code>/<code>scroll-shift</code>/<code>renderer-v2-*</code>/<code>rotate-recreate-off</code>/<code>gpu-diag</code> — только тест/override.</li>
+<li><strong>Ссылки:</strong> сайт — <a href="https://tenlux.tech/limes/">tenlux.tech/limes</a>; страница релиза — RU: https://tenlux.tech/limes/release-0.5.8.1/, EN: https://tenlux.tech/limes/release-0.5.8.1/en/; GitHub — https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.8.1; changelog — <a href="https://tenlux.tech/limes/changelog.json">changelog.json</a>. 0.5.8 остаётся доступным; 0.5.9 — следующий.</li>
+</ul>
+</section>
+<section>
+<h2>Ограничения (те же, что у 0.5.8)</h2>
+<ul class="clean">
+<li><strong>120 Гц на Moto — known issue:</strong> при быстром скролле возможны полосы/битые глифы (тайминг-гонка; на 60 Гц чисто; обход — 60 Гц). <strong>Лёгкий «воблинг» на Tecno</strong> (minor, без цифр) — не исправлялся. <strong>Landscape fps ниже</strong> — 20→8 после поворота (экран 60 Гц; hybrid на <code>rejected &gt; 0</code> теперь не включается; не оптимизировали); портрет не просел (110–114 fps, ref 120).</li>
+<li><strong>QA 0.5.8:</strong> cand15 x500 median <strong>105.1</strong> (3/3 ≥104; fence чист), scroll <strong>6/9 good</strong> (8.34–8.38; 2 slow + 1 mid — би-модальность Moto); 0 FATAL/ANR. 0.5.7/cand6: x500 105.0, scroll 9/9 good. Финал 0.5.8: смоук Moto (wiki/tenlux/landscape/auto-hide; FATAL 0); финальные std/izzy установлены и проверены; Tecno — на финальном 0.5.8 (vc55). Q1/p4/13 страниц на 0.5.8/0.5.8.1 не перемерялись (как 0.5.7: Q1 42.2, p4 75.3/74.8, 13 PASS).</li>
+<li><strong>0.5.8.1:</strong> полного QA нет; смоук candidate2 (tenlux 59.9 fps, wiki local 107.6, FATAL 0); x500/habr/ru-wiki/Tecno — по A/B без изменений; known issues — те же.</li>
+<li>Прочее — как в 0.5.8: возможны артефакты при быстром скролле на G57 (сообщайте); <code>rejected == 0</code>-страницы не проверялись; DNS-auto-retry T3/T4 на порте не перепроверялись; автоскрытие панели — часть кейсов не перепроверялась; B3.2 откачен, B3.3 без кода, B3.4b отложено; ASurfaceControl/1b-шевроны/DNS-retry-хвосты/Android-улучшения — не в 0.5.8.1. Подробности — в notes 0.5.8.</li>
+</ul>
+</section>
+<section><h2>Файлы и проверка</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.8.1/limes-0.5.8.1-arm64.apk">limes-0.5.8.1-arm64.apk</a> · 95 648 527 Б (95,6 МБ) · versionName 0.5.8.1 · versionCode 56 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.8.1/limes-0.5.8.1-arm64.apk">GitHub</a> · SHA-256 <code>54f515e2b0b50b39edfa95a59397ae845681325b25586e4d8639b3723e9f2766</code></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.8.1/limes-0.5.8.1-izzy-arm64.apk">limes-0.5.8.1-izzy-arm64.apk</a> · 95 648 023 Б (95,6 МБ) · versionName 0.5.8.1-izzy · versionCode 1048 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.8.1/limes-0.5.8.1-izzy-arm64.apk">GitHub</a> · SHA-256 <code>9e73dd08401cd45fc3ba37bc219234a975ac849607ae995de20b2a588b13b927</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; пакет <code>tech.tenlux.ladybird</code> (не изменился), тот же сертификат TenLux (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); ставится поверх 0.5.8 (vc55/1047), 0.5.7 (vc53/1045) и 0.5.6 (vc46) с сохранением данных. <strong>0.5.8.1 — standard + izzy (vc1048 / 0.5.8.1-izzy, без встроенного апдейтера, обновления через F-Droid).</strong></li>
+  <li><strong>0.5.8.1 — горячий фикс (28.12.2026):</strong> HYBRID_MAX_REJECTED_RUNS 24 → 0 — hybrid (quad-plan) только для планов без rejected-ранов; rejected>0 → oldpath; A/B (Moto): wiki en 30.6 → 50.8 fps, tenlux 32.2 → 58.0 fps; x500/habr/ru-wiki/Tecno без изменений; смоук candidate2: tenlux 59.9 fps, локальная wiki-copy 107.6 fps, FATAL 0; landscape починен (auto-FIFO в landscape + recreate swapchain); также в 0.5.8 — стиль скроллбара «Минимал» (pill-thumb 12 px, канавка+блик внутри, без линии-трека), W2b (wall-time затухание флинга 120), DNS auto-retry (до 3 перезагрузок 1.5/4/8 с), автоскрытие адресной панели (6 с), B3.1 Mutex, B3.4a flush, B3.5 AHB stride/clear; плюс база 0.5.8 — rv2off G57-гейт, inline-clip-local, groove-скроллбар, scroll-shift/dirty opt-in, upstream 2026.53, present-auto, DNS-шторка, close-all, new-tab, Q1 47.0 → 42.2 мс, int32 p4 75.3/74.8 мс, 0.5.7-пререлиз UX/A3H/Q4V2/DNS-UX, база 0.5.6. Known issues: Moto 120 Гц issue при быстром скролле (60 Гц — чисто; 120 Гц на G76); лёгкий «воблинг» на Tecno (minor); landscape fps ниже; tiled/replay — pre-existing. QA: cand15 — x500 median 105.1 (3/3 ≥104), scroll 6/9 good (8.34–8.38), 0 FATAL/ANR; финальный смоук std/izzy ок, FATAL=0.</li>
+  <li><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Не официальный релиз Ladybird.</li></ul></section>
+<section><h2>Ссылки</h2><ul class="clean">
+  <li><a href="/limes/">Главная страница Limes</a> · <a href="/limes/release-0.5.8/">Заметки Limes 0.5.8 (архив)</a> · <a href="/limes/release-0.5.7/">Заметки Limes 0.5.7 (пререлиз, архив)</a> · <a href="/limes/release-0.5.6/">Заметки Limes 0.5.6 (архив)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://tenlux.tech/limes/lab/">Limes Bench — публичные тесты и замеры (WebGL, TypedArray, Array, GPUScore)</a></li>
+  <li><a href="https://tenlux.tech/audit/?lang=en">EN /audit — английский лендинг аудита</a> · <a href="https://tenlux.tech/audit/">/audit/ (RU)</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.8.1">GitHub-релиз v0.5.8.1</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.8.1/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.8.1/public-notes-ru.md">Полные заметки (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird</span><span><a href="/limes/">← Limes</a></span></div></footer></main></body></html>
