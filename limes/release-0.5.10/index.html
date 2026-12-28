@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.5.10 — обновление: плавнее скролл (W4 + FF-флик + raster 1.0) и пасхалка</title><meta name="description" content="Limes 0.5.10 — обновление: скроллбар больше не убегает вперёд контента (W4), флик как в Firefox/Vedalia, raster 1.0 в движении, пасхалка 1×, безопасность 0.5.9. Android 11+.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.5.10/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.5.10/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/release-0.5.10/en/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.5.10/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.5.10 — обновление: плавнее скролл (W4 + FF-флик + raster 1.0) и пасхалка"><meta property="og:description" content="Limes 0.5.10 — обновление: скроллбар больше не убегает вперёд контента (W4), флик как в Firefox/Vedalia, raster 1.0 в движении, пасхалка 1×, безопасность 0.5.9. Android 11+."><meta property="og:url" content="https://tenlux.tech/limes/release-0.5.10/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="article:published_time" content="2026-12-29">
+<meta property="og:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Limes 0.5.10 — обновление: плавнее скролл (W4 + FF-флик + raster 1.0) и пасхалка">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Limes 0.5.10 — обновление: плавнее скролл (W4 + FF-флик + raster 1.0) и пасхалка"><meta name="twitter:description" content="Limes 0.5.10 — обновление: скроллбар больше не убегает вперёд контента (W4), флик как в Firefox/Vedalia, raster 1.0 в движении, пасхалка 1×, безопасность 0.5.9. Android 11+."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.5.10/"><meta name="twitter:image" content="https://tenlux.tech/limes/webgpu-050-preview.png"><meta name="twitter:image:alt" content="Limes 0.5.10 — обновление: плавнее скролл (W4 + FF-флик + raster 1.0) и пасхалка">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Limes 0.5.10 — обновление: плавнее скролл (W4 + FF-флик + raster 1.0) и пасхалка; плюс безопасность из 0.5.9", "description": "Limes 0.5.10 — обновление: скроллбар больше не убегает вперёд контента (W4), флик как в Firefox/Vedalia, raster 1.0 в движении, пасхалка 1×, безопасность 0.5.9. Android 11+.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "ru", "author": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "mainEntityOfPage": "https://tenlux.tech/limes/release-0.5.10/", "about": {"@type": "SoftwareApplication", "name": "Limes", "softwareVersion": "0.5.10", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Limes", "item": "https://tenlux.tech/limes/"}, {"@type": "ListItem", "position": 2, "name": "Релизы", "item": "https://tenlux.tech/limes/release-0.5.10/"}]}]}</script>
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:break-word}table.perf code{overflow-wrap:anywhere;word-break:break-word}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.5.3 (kept from release-0.4.5/0.4.6) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· бывший Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/">Limes</a><a href="/limes/release-0.5.10/" aria-current="page">Заметки о релизе</a><a href="https://github.com/TenLux-dev/ladybird-android">Исходники</a><a href="/limes/release-0.5.10/en/" lang="en">English</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Обновление · 29 декабря 2026 · TenLux</div><h1>Limes 0.5.10 — обновление: плавнее скролл (W4 + FF-флик + raster 1.0) и пасхалка; плюс безопасность из 0.5.9</h1><p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Обновление от 29 декабря 2026: <strong>Limes 0.5.10</strong> — 0.5.9 + W4 (скроллбар не убегает вперёд контента), FF-флик, raster 1.0, пасхалка; безопасность 0.5.9 в базе.</p>
+<p class="sub" style="margin-top:12px"><strong>Как мерили.</strong> Moto G60s (Mali-G76 MC4, 1080×2460, 120 Гц) и Tecno KL7 (Mali-G57 MC2, Android 14, 60 Гц), JIT ON, прод-дефолты. <strong>Состав 0.5.10 = 0.5.9 + W4 (default ON) + FF-флик (default ON) + пасхалка + raster 1.0 (default)</strong>; 0.5.9 = 0.5.8.1 + #19920 + #20378. Источники: <code>RELEASE-0510-BUILD.md</code> (финальные APK, QA-гейт release APK), <code>RELEASE-0510-RC.md</code>, <code>059-FF-FLING.md</code>, <code>059-W4-SCROLLBAR-FIX.md</code>, <code>059-PLACEHOLDER-EGG.md</code>. <strong>QA:</strong> независимый QA q4-qa (Moto, <code>QA-0510-FINAL.md</code>) — <strong>OK/GO</strong>; QA-гейт release APK в <code>RELEASE-0510-BUILD.md</code> (Moto, self-QA q4-jit) + RC-прогоны; 13 страниц <strong>744 pass / 0 fail</strong>, 0 FATAL/ANR.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.10/limes-0.5.10-arm64.apk">Скачать APK (95,7 МБ, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.10/limes-0.5.10-izzy-arm64.apk">izzy build (APK)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.10">GitHub release v0.5.10</a></div>
+<div class="stats"><div class="stat"><b>0.5.10</b><span>version</span></div><div class="stat"><b>58</b><span>versionCode (izzy 1050)</span></div><div class="stat"><b>95 676 951</b><span>Б · arm64 · Android 11+</span></div><div class="stat"><b>c3d7862a6506…</b><span>sha256 (standard)</span></div></div></div>
+<section>
+<h2>Что нового в 0.5.10</h2>
+<table class="perf">
+<thead><tr><th>Что</th><th>Результат</th></tr></thead><tbody>
+<tr><td><strong>W4 — скроллбар ждёт контент (Tecno)</strong></td><td>в быстром флиге полоса прокрутки обновлялась раньше, чем дорисовывался контент — низ «слегка отставал» (воблинг). Теперь scrollbar-only damage у правого края расширяется до полного растра → скроллбар и контент всегда на одной позиции; инвариант прокрутки 0/0; W4 ON по умолчанию.</td></tr>
+<tr><td><strong>FF-флик — как в Firefox/Vedalia</strong></td><td>затухание по времени <code>exp(-k·dt)</code>, k=1.25/с (одинаково на 60 и 120 Гц); повторный флик подхватывает остаток импульса (carry 0.68). Moto: single <strong>1664→3514 px (+111%)</strong>, repeat <strong>2983→12897 px (×3.7)</strong>; Tecno: single <strong>1333→2757–2820 (+107%)</strong>, repeat <strong>2529→10288 (×4.1)</strong>. <strong>Medium короче на ~22%</strong> (Moto 731→571, Tecno 573→448) — намеренно, в коридор Firefox/Vedalia (586–587 / 433–504). Off: <code>ff-fling-off.flag</code>.</td></tr>
+<tr><td><strong>Raster 1.0 в движении</strong></td><td>раньше во время скролла кадр рисовался в 0.75 и «дорастал» после остановки; теперь в движении сразу 1.0 — текст и границы резкие. S0: 0.75 vs 1.0 по скорости без разницы (Moto 8.34/8.33, Tecno 16.77/16.75); пиксель RC vs 0.5.9: mean_abs 0.207, changed 0.13%. 0.75 можно вернуть <code>raster-scale.flag=0.75</code> (или <code>raster-scale-off.flag</code> — 1.0).</td></tr>
+<tr><td><strong>Пасхалка при первом запуске после обновления</strong></td><td>«Помогите, я запер…» / “Help, I am trapped…” — сценка на стартовой: typewriter → пауза → backspace → обычный hint; показывается <strong>один раз на версию</strong> (<code>last_seen_version_code</code>), отменяется фокусом/вводом/onPause; при reduce motion — статично. У кого данные уже от vc58 (напр. Tecno) — не показывается.</td></tr>
+<tr><td><strong>Безопасность (из 0.5.9)</strong></td><td>URL расширения (его уникальный id) больше не уходит сайтам как Referer (#19920); HSTS применяется и к именам с точкой на конце — <code>example.com.</code> (#20378). CVE не заявляем; перф/UI-изменений от 0.5.9 нет.</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2>Проверка (Moto, release APK; RELEASE-0510-BUILD.md, dirtydom/rc0510/)</h2>
+<ul class="clean">
+<li><strong>Установка:</strong> std <code>install -r</code> поверх 0.5.9 (vc57) → <strong>vc58 / 0.5.10</strong>, холодный старт ок.</li>
+<li><strong>Пасхалка:</strong> первый запуск после апгрейда — UI dump: «Помогите, я запер…» (оба поля hint), logcat <code>PLACEHOLDER-EGG: сценка показана (versionCode=58)</code>; второй запуск — обычный hint → <strong>ровно 1 раз</strong>.</li>
+<li><strong>13 страниц:</strong> <strong>744 pass / 0 fail, crash 0</strong> (13/13).</li>
+<li><strong>x500 ×3:</strong> <strong>104.2 / 104.3 / 104.2 → median 104.2</strong> (≥104); FENCE чист: timeouts/fallbacks/failures 0, bad 0. (RC: 106.1/104.2/105.2 → 105.2; FF-ON ретест 105.3/104.2/103.6 → 104.2.)</li>
+<li><strong>scroll_probe:</strong> tenlux — median <strong>8.34 мс</strong>, p95 15.89, p99 16.8, jank15 7.2%, fps <strong>112.0</strong>; wiki — median <strong>8.36</strong>, но <strong>в этом прогоне remote-вики поймала load-столл</strong> (p95 58.71, max 495.9, jank15 27.7%); на RC wiki — 8.34 / p95 16.69 / jank 7.2% / fps 112.0. Это не регресс 0.5.10 (remote-вики нестабильна; на RC — ровно).</li>
+<li><strong>W4-инвариант при FF ON</strong> (Tecno, gpu-diag ×2): scrollbar-column-с-новым-off = <strong>0 / 0</strong> ✓; <strong>FF ON</strong> — single/repeat A/B на RC-коде (выше); пиксель/ghost RC vs 0.5.9: mean_abs 0.207, changed 0.13% — идентично.</li>
+<li><strong>IZZY:</strong> <code>install</code> → <strong>vc1050 / 0.5.10-izzy</strong> → launch tenlux → OK, crash 0.</li>
+<li><strong>0 FATAL/ANR:</strong> crash buffer 0, picks crash 0, x500 bad=0. Tecno: 0.5.10 release (vc58, данные сохранены, <code>lastSeen=58</code> → пасхалка не показывалась), flags только <code>gpu-compositor-active</code>, unlocked; Moto — возвращён 0.5.9 vc57 clean (QA-стенд).</li>
+</ul>
+</section>
+<section>
+<h2>Ограничения (честно)</h2>
+<ul class="clean">
+<li><strong>120 Гц на Moto G60s — по-прежнему known issue:</strong> при быстром скролле на 120 Гц возможны полосы/битые глифы (тайминг-гонка; обход — 60 Гц). 0.5.10 её не исправляет.</li>
+<li><strong>Landscape на Tecno:</strong> поворот работает (auto-FIFO + recreate из 0.5.8), но fps в ландшафте ниже (20→8 после поворота) — не оптимизировали; портрет 110–114 fps (ref 120).</li>
+<li><strong>«Воблинг» на Tecno — исправлен (W4):</strong> отставал именно скроллбар; теперь scrollbar = контент. Других «воблингов» в 0.5.10 не заявляем.</li>
+<li><strong>Флик:</strong> одиночный и серия стали длиннее (single +111%, repeat ×3.7 на Moto; +107% / ×4.1 на Tecno), а <strong>средний — короче на ~22%</strong> — это намеренно, в коридор Firefox/Vedalia. Если средний нужен длиннее — есть ручки (<code>scroll-quad-exp.flag</code>, <code>scroll-quad-off.flag</code>).</li>
+<li><strong>x500 шумный</strong> (104.2 median, n=3; без гарантии ≥104); <strong>Q1 42.2 мс</strong> (цель ≤35–40 не взята) и <strong>p4 75.3–74.8 мс</strong> — из 0.5.8, в 0.5.10 не менялись; 13 страниц 744/0.</li>
+<li><strong>Не Chrome:</strong> Ozon antibot; нет Widevine/DRM; только подписанные Mozilla XPI (Chrome Web Store/CRX нет); PWA без push/background sync; перевод — ML Kit ru↔en, нужен Google Play Services; сравнения с Chrome не было.</li>
+<li><strong>WebGPU — упрощённый</strong> (MSAA 4×, depth24plus, compute; не весь спектр; проверено на Moto G60s). Флаги <code>ff-fling-off.flag</code>, <code>raster-scale.flag=0.75</code>, <code>scroll-quad-*.flag</code>, <code>gpu-diag.flag</code> — тест/override.</li>
+<li><strong>Независимый QA q4-qa (Moto, <code>QA-0510-FINAL.md</code>) — OK/GO:</strong> 13 стр 744 pass / 0 fail, x500 median 104.0 (104.6/101.1/104.0; FENCE чист), tenlux 9/9 good (8.33–8.35, p95 8.68–16.71, jank 4.0–10.5%), wiki fast-scroll ru 3/3 + en 2/3 (+1 промах флинга; p95 8.53–16.58, без load-столлов), пасхалка 1× (после pm clear; на восстановленной вкладке не показывается — by design), izzy vc1050 install/launch ✓, FATAL/ANR 0; self-QA q4-jit (release APK) подтверждён (104.2; 744/0; tenlux 8.34/15.89).</li>
+</ul>
+</section>
+<section>
+<h2>Сборки и установка</h2>
+<ul class="clean">
+<li><strong>Standard APK:</strong> <code>limes-0.5.10-arm64.apk</code> — <strong>95 676 951 Б</strong>, versionName <code>0.5.10</code>, versionCode <strong>58</strong>, SHA-256 <code>c3d7862a6506ce0ec3c232db326cdc9bd8cabafd3a09dc76fab104706bd2201c</code>; JIT ON, TenLux; встроенный апдейтер 0.5.1.</li>
+<li><strong>izzy-сборка:</strong> <code>limes-0.5.10-izzy-arm64.apk</code> — <strong>95 676 439 Б</strong>, versionName <code>0.5.10-izzy</code>, versionCode <strong>1050</strong>, SHA-256 <code>7062dc996fc677031af3cfcf2738601f6f1dd179d7c786b78f3ff13cda9cf20f</code>; тот же код, <code>IZZY_BUILD=true</code>, <strong>без встроенного апдейтера</strong> (обновления через F-Droid), TenLux.</li>
+<li>Обе сборки — arm64, Android 11+ (minSdk 30, targetSdk 35), подпись TenLux (<code>340eca92…</code>), пакет <code>tech.tenlux.ladybird</code>: <strong>ставится поверх 0.5.9</strong> (vc57 / izzy 1049), 0.5.8.1, 0.5.8, 0.5.7, 0.5.6-пререлиза и более старых 0.5.x с сохранением данных (<code>Settings.json</code>, DNS-настройки, карта zoom). izzy — отдельная сборка (vc1050), ставится своим APK.</li>
+<li>Коммит: <code>ddf598ef20b609ba68921469088dc959ebbed798</code> (ветка <code>feat/059-0.5.10-rc</code>); логи: <code>build-0510-release.log</code> (224 с), <code>build-0510-izzy.log</code> (327 с). Состав: 0.5.9 + W4 + FF-флик + пасхалка + raster 1.0; ничего другого.</li>
+<li><strong>Ссылки:</strong> сайт — <a href="https://tenlux.tech/limes/">tenlux.tech/limes</a>; страница релиза — RU: https://tenlux.tech/limes/release-0.5.10/, EN: https://tenlux.tech/limes/release-0.5.10/en/; GitHub — https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.10; changelog — <a href="https://tenlux.tech/limes/changelog.json">changelog.json</a>; бенчи — <a href="https://tenlux.tech/limes/lab/">Limes Bench</a>.</li>
+</ul>
+</section>
+<section><h2>Файлы и проверка</h2><ul class="clean">
+  <li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.10/limes-0.5.10-arm64.apk">limes-0.5.10-arm64.apk</a> · 95 676 951 Б (95,7 МБ) · versionName 0.5.10 · versionCode 58 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.10/limes-0.5.10-arm64.apk">GitHub</a> · SHA-256 <code>c3d7862a6506ce0ec3c232db326cdc9bd8cabafd3a09dc76fab104706bd2201c</code></li>
+  <li><strong>izzy-сборка:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.10/limes-0.5.10-izzy-arm64.apk">limes-0.5.10-izzy-arm64.apk</a> · 95 676 439 Б (95,7 МБ) · versionName 0.5.10-izzy · versionCode 1050 · отдельная сборка без встроенного апдейтера (IZZY_BUILD=true), обновления через F-Droid · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.10/limes-0.5.10-izzy-arm64.apk">GitHub</a> · SHA-256 <code>7062dc996fc677031af3cfcf2738601f6f1dd179d7c786b78f3ff13cda9cf20f</code></li>
+  <li>Android 11+ (minSdk 30, targetSdk 35), arm64; пакет <code>tech.tenlux.ladybird</code> (не изменился), тот же сертификат TenLux (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); ставится поверх 0.5.8 (vc55/1047), 0.5.7 (vc53/1045) и 0.5.6 (vc46) с сохранением данных. <strong>0.5.8.1 — standard + izzy (vc1048 / 0.5.8.1-izzy, без встроенного апдейтера, обновления через F-Droid).</strong></li>
+  <li><strong>0.5.10 — обновление (29.12.2026):</strong> Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative. 0.5.9 + W4 scrollbar-wait-content (default ON; воблинг Tecno исправлен), FF-флик 5b-3 (default ON; off: ff-fling-off.flag), raster 1.0 в движении (raster-scale.flag=0.75 — вернуть 0.75), пасхалка при первом запуске (1× на версию); безопасность 0.5.9 (#19920 Referer, #20378 HSTS trailing dot) — в базе; 120 Гц на Moto и landscape не менялись. Не официальный релиз Ladybird.</li>
+  <li><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> Не официальный релиз Ladybird.</li></ul></section>
+<section><h2>Ссылки</h2><ul class="clean">
+  <li><a href="/limes/">Главная страница Limes</a> · <a href="/limes/release-0.5.9/">Заметки Limes 0.5.9 (архив)</a> · <a href="/limes/release-0.5.8.1/">Заметки Limes 0.5.8.1 (архив)</a> · <a href="/limes/release-0.5.8/">Заметки Limes 0.5.8 (архив)</a> · <a href="/limes/release-0.5.7/">Заметки Limes 0.5.7 (пререлиз, архив)</a> · <a href="/limes/release-0.5.6/">Заметки Limes 0.5.6 (архив)</a> · <a href="https://github.com/TenLux-dev/ladybird-android">Исходники (TenLux-dev/ladybird-android)</a> · <a href="https://github.com/TenLux-dev/ladybird-android/blob/main/NOTICE">NOTICE</a></li>
+  <li><a href="https://tenlux.tech/limes/lab/">Limes Bench — публичные тесты и замеры (WebGL, TypedArray, Array, GPUScore)</a></li>
+  <li><a href="https://tenlux.tech/audit/?lang=en">EN /audit — английский лендинг аудита</a> · <a href="https://tenlux.tech/audit/">/audit/ (RU)</a></li>
+  <li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.5.10">GitHub-релиз v0.5.10</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.10/changelog.json">changelog.json</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.5.10/public-notes-ru.md">Полные заметки (RU)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird</span><span><a href="/limes/">← Limes</a></span></div></footer></main></body></html>
