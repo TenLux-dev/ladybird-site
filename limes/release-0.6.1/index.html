@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limes 0.6.1 — новый движок Ladybird 2026.54-dev, GPU zero-copy и большая порция фиксов</title><meta name="description" content="Limes 0.6.1 — новая база Ladybird 2026.54-dev, GPU zero-copy презентация и GPU painting, видео/звук/камера, «Эфир» (ICY, эквалайзер, один владелец), видимая подсветка выделения, поворот без чёрного экрана; standard vc89 + izzy vc1089. Android 11+.">
+<link rel="canonical" href="https://tenlux.tech/limes/release-0.6.1/">
+<link rel="alternate" hreflang="ru" href="https://tenlux.tech/limes/release-0.6.1/"><link rel="alternate" hreflang="en" href="https://tenlux.tech/limes/en/release-0.6.1/"><link rel="alternate" hreflang="x-default" href="https://tenlux.tech/limes/release-0.6.1/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="/limes/favicon-256.png">
+<meta property="og:title" content="Limes 0.6.1 — новый движок Ladybird 2026.54-dev, GPU zero-copy и большая порция фиксов"><meta property="og:description" content="Limes 0.6.1 — новая база Ladybird 2026.54-dev, GPU zero-copy презентация и GPU painting, видео/звук/камера, «Эфир» (ICY, эквалайзер, один владелец), видимая подсветка выделения, поворот без чёрного экрана; standard vc89 + izzy vc1089. Android 11+."><meta property="og:url" content="https://tenlux.tech/limes/release-0.6.1/"><meta property="og:site_name" content="Limes — TenLux"><meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="article:published_time" content="2026-12-29">
+<meta property="og:image" content="https://tenlux.tech/limes/og-061-ru.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Limes 0.6.1 — новый движок Ladybird 2026.54-dev, GPU zero-copy и большая порция фиксов">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Limes 0.6.1 — новый движок Ladybird 2026.54-dev, GPU zero-copy и большая порция фиксов"><meta name="twitter:description" content="Limes 0.6.1 — новая база Ladybird 2026.54-dev, GPU zero-copy презентация и GPU painting, видео/звук/камера, «Эфир» (ICY, эквалайзер, один владелец), видимая подсветка выделения, поворот без чёрного экрана; standard vc89 + izzy vc1089. Android 11+."><meta name="twitter:url" content="https://tenlux.tech/limes/release-0.6.1/"><meta name="twitter:image" content="https://tenlux.tech/limes/og-061-ru.png"><meta name="twitter:image:alt" content="Limes 0.6.1 — новый движок Ladybird 2026.54-dev, GPU zero-copy и большая порция фиксов">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Limes 0.6.1 — новый движок Ladybird 2026.54-dev, GPU zero-copy и большая порция фиксов", "description": "Limes 0.6.1 — новая база Ladybird 2026.54-dev, GPU zero-copy презентация и GPU painting, видео/звук/камера, «Эфир» (ICY, эквалайзер, один владелец), видимая подсветка выделения, поворот без чёрного экрана; standard vc89 + izzy vc1089. Android 11+.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "ru", "author": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "publisher": {"@type": "Organization", "name": "TenLux", "url": "https://tenlux.tech/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://tenlux.tech/limes/release-0.6.1/"}, "about": {"@type": "SoftwareApplication", "name": "Limes", "softwareVersion": "0.6.1", "applicationCategory": "BrowserApplication", "operatingSystem": "Android 11+"}, "url": "https://tenlux.tech/limes/release-0.6.1/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Limes", "item": "https://tenlux.tech/limes/"}, {"@type": "ListItem", "position": 2, "name": "Limes 0.6.1 — новый движок Ladybird 2026.54-dev, GPU zero-copy и большая порция фиксов", "item": "https://tenlux.tech/limes/release-0.6.1/"}]}]}</script>
+<style>
+:root{--bg:#07100A;--surface:#102218;--line:#1E3A28;--text:#F0FFE3;--muted:#A7C0A8;--accent:#B9FF3B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}header.top{border-bottom:1px solid var(--line);padding:18px 0}header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--text);font-size:19px}.brand img{width:40px;height:40px;border-radius:11px}nav.links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}nav.links a{color:var(--muted)}
+.hero{padding:48px 0 20px}.eyebrow{color:var(--accent);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}h1{margin:10px 0 14px;font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:750}
+.lead{max-width:840px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}.notice{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:15px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100A}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:30px 0;border-top:1px solid var(--line)}h2{margin:0 0 10px;font-size:clamp(21px,2.7vw,28px);font-weight:700;letter-spacing:-.02em}h3{margin:22px 0 8px;font-size:19px;font-weight:660}h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+p{margin:0 0 12px}.sub{color:var(--muted);max-width:860px}ul.clean{margin:0 0 14px;padding-left:22px}ul.clean li{color:var(--muted);margin:8px 0}ul.clean li strong{color:var(--text)}code{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+table.perf{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}table.perf th,table.perf td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:break-word}table.perf code{overflow-wrap:anywhere;word-break:break-word}table.perf th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0}
+</style>
+<style>
+/* --- DESIGN-REVIEW-269 fixes for release-0.5.3 (kept from release-0.4.5/0.4.6) --- */
+:root{--line-strong:#4F7A5E}
+nav.links{gap:0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+nav.links a[aria-current="page"]{color:var(--text);font-weight:600}
+.brand{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+h1{font-size:clamp(32px,4.2vw,44px)}
+h2{line-height:1.2}
+h3{line-height:1.3}
+.lead{max-width:70ch}
+.sub,ul.clean{max-width:72ch}
+.btn{border-color:var(--line-strong);text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#14291D;border-color:#78A888;text-decoration:none}
+.btn:active{transform:translateY(1px);background:#0D1C13}
+.btn.primary:hover{background:#C8FF5C;border-color:#C8FF5C;color:#07100A}
+.btn.primary:active{background:#A8EE2B;border-color:#A8EE2B}
+a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:800px){
+  header.top{padding:10px 0}
+  header.top .wrap{flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}
+  .brand{flex:1 1 100%;font-size:18px}
+  .brand span{font-size:12px!important}
+  nav.links{width:100%;gap:0 10px;justify-content:flex-start}
+  nav.links a{padding:0 4px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:26px 0 16px}
+  h1{margin-top:6px}
+}
+</style>
+<script src="/assets/metrika.js" async></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/limes/"><img src="/limes/favicon-128.png" alt=""> Limes <span style="font-weight:400;color:var(--muted);font-size:13px">· бывший Ladybird for Android</span></a>
+  <nav class="links"><a href="/limes/">Limes</a><a href="/limes/release-0.6.1/" aria-current="page">Заметки о релизе</a><a href="https://github.com/TenLux-dev/ladybird-android">Исходники</a><a href="/limes/release-0.5.10/en/" lang="en">English</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Новый движок 2026.54-dev · 1 января 2027 · TenLux</div><h1>Limes 0.6.1 — новый движок Ladybird 2026.54-dev, GPU-презентация без копирования и большая порция фиксов</h1><p class="lead"><strong>Неофициальная сборка на движке Ladybird. Не связана с Ladybird Browser Initiative.</strong> <strong>Limes 0.6.1 (1 января 2027)</strong> — обновление на новой базе движка: upstream master Ladybird <strong>2026.54-dev</strong>. Приложение пересобрано на актуальном апстриме; всё из 0.6.0 на месте — «Эфир» с плейлистом и виджетом, новая стартовая, темы «Бархат»/«Бумага», компактные настройки, вкладки и группы, закладки, история, загрузки, find-in-page, перевод и Reader, WebGL 2.0. Сверху — GPU-презентация без копирования, ускорение лабораторных сцен и большая порция исправлений, найденных за сутки плотного QA. <strong>Две сборки: standard vc89 (встроенный апдейтер) и izzy vc1089 (0.6.1-izzy, без встроенного апдейтера, для IzzyOnDroid; CPU по умолчанию).</strong></p>
+<p class="sub" style="margin-top:12px"><strong>Как мерили.</strong> Moto G60s (Android 12, Mali-G76, 120 Гц) и Tecno KL7 (Android 14, MT6789, 60 Гц), JIT ON. Широкий свип на Moto (189 строк) + регресс-чеклист на Tecno; отчёты — <code>THIN-2B-RESULT</code>, <code>WAVE5-FINAL-THIN-ACCEPTANCE</code>, <code>THIN-PRERELEASE-QA</code>, <code>THIN-KNOWN-BUGS-REGRESSION</code>, <code>ROTATION-BLANK</code>, <code>TEXT-SELECTION-HIGHLIGHT</code>, <code>RADIO-BOTTOM-BAR</code>, <code>GPU-FALLBACK-FIX</code>, <code>ZC106-EDIT-AUTOPLAY</code>, <code>STARTUP-CRASH-HISTORY</code>. QA и регресс шли на сборках zc9zj…zc9zj-12; финальная <code>zc9zj-13</code> (HEAD <code>233669a67</code>, C7 PASS) — тот же код + бамп версии 0.6.1/vc89 (izzy vc1089), отдельного полного прогона на ней не было.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.6.1/limes-0.6.1-arm64.apk">Скачать standard APK (101,9 МБ, arm64)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.6.1/limes-0.6.1-izzy-arm64.apk">izzy APK (vc1089, без апдейтера)</a><a class="btn" href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.6.1">GitHub release v0.6.1</a></div>
+<div class="stats"><div class="stat"><b>0.6.1</b><span>version</span></div><div class="stat"><b>89</b><span>versionCode · standard</span></div><div class="stat"><b>1089</b><span>versionCode · izzy (0.6.1-izzy)</span></div><div class="stat"><b>101,9 МБ</b><span>standard + izzy · arm64 · Android 11+</span></div><div class="stat"><b>8bda9e2e55d7…</b><span>sha256 standard</span></div><div class="stat"><b>ef7231b5e719…</b><span>sha256 izzy</span></div></div></div>
+<section>
+<h2>Движок и графика</h2>
+<ul class="clean"><li><strong>Новая база: upstream master 2026.54-dev</strong> (коммит <code>d9c95e6553</code>). Android-порт перенесён на свежий апстрим: видео, звук, камера, микрофон, WebGL 2.0, seccomp default-deny — всё снова на месте и проверено на Moto и Tecno. Это не косметический апдейт: поезд ушёл на актуальный master, и дальнейшие фиксы можно нести с него.</li>
+<li><strong>GPU zero-copy presentation — по умолчанию (standard):</strong> кадры композитора уходят на экран через Vulkan swapchain и AHardwareBuffer <strong>без лишнего копирования</strong>; при сбое/потере GPU-контекста — автоматический CPU-fallback (принудительно — <code>gpu-compositor-off.flag</code>). На <strong>izzy — CPU по умолчанию</strong>, как и было. В обычной жизни это меньше работы на кадр: плавнее скролл и анимации.</li>
+<li><strong>GPU painting:</strong> отрисовка с damage-limited readback — быстрее в анимациях и скролле; CPU-путь остаётся страховкой.</li>
+<li><strong>Лабораторные цифры (Moto G60s, JIT ON):</strong> 1500 анимированных кругов — <strong>117–118 fps</strong>; cssText — <strong>38–39 мс</strong>; Q1 total — <strong>355</strong> против 447 у сборки 0.6.0 (меньше — лучше); CPROF — <strong>118.5</strong>; 600 elements — 24.8, elements — 15.3–15.6 (без изменений). Это синтетика — на реальных сайтах разница скромнее, обещать «в 2 раза быстрее» не будем.</li></ul>
+</section>
+<section>
+<h2>Видео, звук, камера</h2>
+<ul class="clean"><li><strong>H.264 на Tecno (MT6789/KL7) — FFmpeg по умолчанию:</strong> порядок кадров ровный (<strong>0 backward</strong> на 720p30, 1080p30 и 1080p60), хвосты не теряются; HEVC на MTK — тоже FFmpeg. <strong>Аппаратный H.264 — opt-in</strong> флагом <code>video-h264-hw.flag</code> (вендоренный <code>tenlux-mediacodec</code> с исправленным PTS-порядком). На Moto — MediaCodec H.264, как раньше.</li>
+<li><strong>PiP:</strong> видео-PiP (wide/tall, вход/выход, controls, expand) и аудио-PiP «Эфира»; tall-PiP на Tecno — явный флаг <code>pip-active.flag</code>; беззвучные <code>video-test</code> в PiP не входят — by design.</li>
+<li><strong>Звук:</strong> AAudio 48 кГц/стерео, MP3/AAC в «Эфире» и на страницах; звук видео и AAC-потоки проверены на обеих моделях.</li>
+<li><strong>Камера:</strong> настоящая Camera2 (не синтетика): 6 камер в списке, выбор камеры в системном разрешении, поворот за ориентацией экрана, превью 640×480@30; микрофон — AAudio record 48 кГц моно.</li>
+<li><strong>Безопасность:</strong> seccomp default-deny в WebContent (0 <code>SANDBOX VIOLATION</code> на проверенных сценариях), сохранены фиксы #19920 (Referer расширения) и #20378 (HSTS для имён с точкой на конце).</li></ul>
+</section>
+<section>
+<h2>«Эфир»</h2>
+<ul class="clean"><li><strong>Трек станции в виджете и на стартовой (ICY)</strong> + <strong>живой эквалайзер</strong>: анимация 90 мс, на паузе и вне экрана замирает. В 0.6.0 виджет показывал только станцию/статус — теперь видно, что играет.</li>
+<li><strong>Один владелец радио:</strong> вторая вкладка/страница не играет одновременно — новый <code>select/play</code> забирает владение, старая страница останавливается (≤1 с).</li>
+<li><strong>Автоплей с виджета — ~1.5 с</strong> (было 3–5 с): синтетический тап в шапку вместо ожидания 3.2 с; замер — 1.54 с от ▶ до звука.</li>
+<li><strong>Плейлист:</strong> ссылки на радио, локальные треки (SAF), удаление любых станций, «Вернуть стандартные станции», добавление/удаление и persisted-плейлист — как в 0.6.0.</li>
+<li><strong>Нижняя панель больше не перекрывает плеер:</strong> мини-плеер (⏮ ▶/‖ ⏹ ⏭) и шторка «Плейлист» (включая «Вернуть стандартные станции» и форму «+ Ссылка на радио») заканчиваются <strong>над адресной строкой</strong>; при auto-hide панели снова занимают весь экран (<code>--limes-bottom</code>). Проверено на Moto и Tecno: кнопки и форма видны над баром, после скрытия панели inset → 0.</li>
+<li><strong>История:</strong> «Меню → История» открывает экран истории — сессионная история вкладки, а при пустой — общая история визитов с «Очистить журнал».</li>
+<li>PiP «Эфира» 16:9, домашний виджет 2×1, карточка на стартовой 2×1/2×2/1×1 — как в 0.6.0.</li></ul>
+</section>
+<section>
+<h2>Исправления</h2>
+<ul class="clean"><li><strong>Выделение текста:</strong> long-press открывает меню «Копировать выделенное»/«Перевести выделенное», и теперь <strong>видна синяя подсветка</strong> — во время удержания, после закрытия меню и при «Выделить всё». Причина найдена: движок создавался с пустой темой (alpha 0 у цветов <code>::selection</code>) — подставлены видимые дефолты. <strong>Ручек и протяжки нет</strong> — upstream mobile handles в thin не портированы (отдельная задача после релиза).</li>
+<li><strong>Поворот экрана — без чёрного экрана:</strong> страница показывает первый кадр за <strong>0.25–0.6 с</strong> (было 3–5 с), стартовая после поворота не пустая; в GPU-режиме и там, и там — без ложного перехода на CPU. Проверено: Tecno — 0.25 с, Moto — 0.60 с; rotate стартовой и страницы — GPU остаётся активным, <code>failed</code> нет.</li>
+<li><strong>GPU-fallback:</strong> убрали ложную потерю GPU-контекста из-за <code>GONE</code> на present-SurfaceView (она писала <code>gpu-compositor-failed.flag</code> и выключала GPU до перезапуска); SurfaceView остаётся жив под стартовой, на свежем старте GPU активен с первого кадра.</li>
+<li><strong>Домик и singleTask:</strong> <code>launchMode=singleTask</code> (4×LadybirdActivity больше не плодятся), кнопка «Домой» всегда возвращает на стартовую (раньше могла молча ничего не делать); после радио/PiP/фона — работает.</li>
+<li><strong>«Половина адресной строки»:</strong> спурный <code>fullscreen=false</code> от страниц больше не пересчитывает insets — бар не обрезается.</li>
+<li><strong>Стартовая:</strong> edit-режим больше не залипает после «Изменить → Добавить виджет → Эфир 2×1 → Готово»; каталог → Back оставляет обычную стартовую.</li>
+<li><strong>Мелочи:</strong> после авто-скрытия панели тап по странице возвращает её целиком; «Найти на странице» закрывается корректно; «История» — см. выше; video-PiP expand работает.</li></ul>
+</section>
+<section>
+<h2>QA: что проверено, а что нет</h2>
+<ul class="clean"><li><strong>Широкий свип на Moto (189 строк, q4-qa):</strong> PASS — стартовая/каталог/виджеты, «Эфир»/плеер/ICY/эквалайзер/PiP, вкладки/свитчер/закрытие/private/счётчик, закладки, загрузки, find, компактные настройки + версия, темы («Бархат») + персист, WebGL 2.0, камера-промпт, <code>video-test</code>, сессия вкладок после force-stop (3 вкладки восстановлены), video-PiP только со звуком (без звука не входит — by design), выделение. <strong>0 пользовательских FATAL/ANR</strong> в проверенных сценариях (единственный артефакт — <code>SecurityException</code> в WebContent при принудительном <code>pm clear</code>, не пользовательский краш).</li>
+<li><strong>Регресс-чеклист на Tecno (lead) + точечные прогоны:</strong> подсветка выделения (long-press, после Back, «Выделить всё»), автоплей виджета 1.54 с, edit-stuck, поворот страницы/стартовой, GPU-fallback, История, видео-PiP со звуком, кнопки плеера и Плейлист над адресной строкой, «половина адресной строки» не воспроизводится. <strong>0 FATAL</strong> на этих прогонах.</li>
+<li><strong>QA/регресс шли на сборках zc9zj…zc9zj-12; на финальной <code>zc9zj-13</code> (vc89, HEAD <code>233669a67</code>, C7 PASS) — тот же код + бамп версии, отдельного полного прогона не было.</strong></li>
+<li><strong>Не проверялись</strong> (честный список): back/forward/reload/<code>_blank</code>, «Поделиться», «Перевести», «Разрешения», «Версия для ПК», «Режим чтения», «Тёмная тема сайта», «Тесты», YouTube, скачивание файла, камера-превью/микрофон, PiP wide/tall/rotate, поворот в fullscreen/видео/IME, звук «ухом», авиарежим, матрица тем; статус тем в светлой «Бумаге» и «Бархате» на новых экранах отдельно не снимался; «Копировать выделенное» вставкой в URL инструментально не подтверждали.</li></ul>
+</section>
+<section>
+<h2>Честно — что осталось</h2>
+<ul class="clean"><li><strong>Ручек и протяжки выделения нет:</strong> в 0.6.1 — только видимая подсветка и меню (long-press / «Выделить всё»). Upstream mobile handles в thin не портированы; ручки начала/конца и протяжка — в планах на следующее обновление (отдельная задача, не блокер 0.6.1).</li>
+<li><strong>Редкий старт-креш <code>SettingsObserver</code>/<code>RequestServer</code>:</strong> один раз поймали после длинной серии тестов (SIGSEGV при создании WebView, когда helper не ответил вовремя); <strong>0/8</strong> повторных force-stop→start не воспроизвели; после «Продолжить» всё ок. Ведём отдельный тикет, не блокер.</li>
+<li><strong>Find-in-page:</strong> после «Закрыть» бывает <strong>~2 с чёрного кадра</strong>, потом страница отрисовывается.</li>
+<li><strong>«Эфир»:</strong> Back с radio-страницы, открытой по карточке, ведёт не на стартовую (1-й Back — без изменений, 2-й — на предыдущую страницу); radio-страница, открытая по карточке, — без нижней панели/URL (полный экран; через ▶ — с панелью); в списке станций нет логотипов (логотип — в виджете/мини-плеере); после свайпа на стартовой иногда всплывает контекстное меню скрытого WebView — P3, в работе.</li>
+<li><strong>Видео:</strong> порядок кадров <strong>1080p30/60 зондом не подтверждён</strong> (fingerprint 64×36 алиасится; только HW opt-in), <strong>EOS-хвост HW недетерминирован</strong> (HW — не дефолт); A/V-синхрон инструментально не мерили. Дефолт на Tecno — FFmpeg H.264 (0 backward на 720p30/1080p30/1080p60); это проверенный путь, а HW — экспериментальный opt-in.</li>
+<li><strong>QA:</strong> широкий, но неполный — см. список непроверенного выше; полного прогона на финальной <code>zc9zj-13</code> не было.</li>
+<li><strong>Прочее:</strong> <code>ladybird-assets.zip</code> не закоммичен (в рабочем дереве); <code>uiautomator dump</code> после edit-переходов бывает устаревшим (не баг приложения — сверять скриншотом); старые <code>/reviews</code> на сайте — без капчи (не приложение).</li></ul>
+</section>
+<section>
+<h2>Сборки и установка</h2>
+<table class="perf"><thead><tr><th></th><th>standard</th><th>izzy</th></tr></thead><tbody><tr><td>APK</td><td><code>limes-0.6.1-arm64.apk</code></td><td><code>limes-0.6.1-izzy-arm64.apk</code></td></tr><tr><td>Размер</td><td><strong>101 872 300 Б</strong></td><td><strong>101 872 064 Б</strong></td></tr><tr><td>SHA-256</td><td><code>8bda9e2e55d7d1687237e586569b63ce7984ad6338a423a5def172cbc9a02ec9</code></td><td><code>ef7231b5e719c9bd1d9d4c4ed3602429dd0c835b58763e01d9c754e1ebb777dc</code></td></tr><tr><td>versionName / versionCode</td><td><strong>0.6.1 / 89</strong></td><td><strong>0.6.1 / 1089</strong></td></tr></tbody></table>
+<ul class="clean"><li><strong>standard</strong> — со встроенным апдейтером; <strong>izzy</strong> — без апдейтера, для IzzyOnDroid (CPU-режим по умолчанию). Финальная сборка — <code>zc9zj-13</code> (HEAD <code>233669a67</code>, C7 PASS); функциональный код — <code>zc9zj-12</code> (<code>a318bb40c</code>) + бамп версии/номеров 0.6.1/vc89 (izzy vc1089). Исходные APK: <code>migration/Limes-thin-vc89-gpuhard-061.apk</code> (std) и <code>migration/Limes-thin-izzy-vc1089-gpuhard-061.apk</code> (izzy); релизные ассеты — <code>limes-0.6.1-arm64.apk</code> / <code>limes-0.6.1-izzy-arm64.apk</code>.</li>
+<li>Подпись TenLux, пакет <code>tech.tenlux.ladybird</code>, Android 11+ (minSdk 30, targetSdk 35), arm64-v8a. Установка <code>install -r</code> поверх 0.6.0/0.6.1-rc с той же подписью — данные сохраняются. В настройках версия показывается как <code>0.6.1 (2026.54-dev) · vc89</code>.</li>
+<li><strong>Ссылки:</strong> сайт — <a href="https://tenlux.tech/limes/">tenlux.tech/limes</a>; страница релиза — <a href="https://tenlux.tech/limes/release-0.6.1/">tenlux.tech/limes/release-0.6.1/</a> (EN: <a href="https://tenlux.tech/limes/en/release-0.6.1/">tenlux.tech/limes/en/release-0.6.1/</a>); GitHub release — <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.6.1">v0.6.1</a> (плейсхолдер: релиз ещё не создан); changelog — <a href="https://tenlux.tech/limes/changelog.json">changelog.json</a>; бенчи — <a href="https://tenlux.tech/limes/lab/">Limes Bench</a>. UTM для VK — <code>limes_061</code>.</li></ul>
+</section>
+<section><h2>Скачать Limes 0.6.1</h2><ul class="clean"><li><strong>Standard APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.6.1/limes-0.6.1-arm64.apk">limes-0.6.1-arm64.apk</a> · 101 872 300 Б (101,9 МБ) · versionName 0.6.1 · versionCode 89 · встроенный апдейтер · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.6.1">GitHub release v0.6.1</a> (плейсхолдер — тег/релиз ещё не создан) · SHA-256 <code>8bda9e2e55d7d1687237e586569b63ce7984ad6338a423a5def172cbc9a02ec9</code></li><li><strong>izzy APK:</strong> <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.6.1/limes-0.6.1-izzy-arm64.apk">limes-0.6.1-izzy-arm64.apk</a> · 101 872 064 Б (101,9 МБ) · versionName 0.6.1-izzy · versionCode 1089 · без встроенного апдейтера, для IzzyOnDroid (CPU-режим по умолчанию) · <a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.6.1">GitHub release v0.6.1</a> (плейсхолдер) · SHA-256 <code>ef7231b5e719c9bd1d9d4c4ed3602429dd0c835b58763e01d9c754e1ebb777dc</code></li><li>Android 11+ (minSdk 30, targetSdk 35), arm64-v8a; пакет <code>tech.tenlux.ladybird</code>, сертификат TenLux (SHA-256 <code>340eca920037db68cb1fedc87a27f50941f731c222525852031e21996363f917</code>); <code>install -r</code> поверх 0.6.0/0.6.1-rc — данные сохраняются. Сборка: <code>zc9zj-13</code> (HEAD <code>233669a67</code>, C7 PASS); функциональный код — <code>zc9zj-12</code> + бамп версии.</li><li><strong>Бывший Ladybird for Android.</strong> Старые <code>/ladybird/</code> и <code>/ladybird/en/</code> редиректят (301) на <code>/limes/</code> и <code>/limes/en/</code>.</li></ul></section>
+
+<section><h2>Ссылки</h2><ul class="clean"><li><a href="/limes/release-0.6.1/">Заметки о релизе 0.6.1 (RU)</a> · <a href="/limes/en/release-0.6.1/">Release notes 0.6.1 (EN)</a> · <a href="https://tenlux.tech/limes/changelog.json">changelog.json</a> · <a href="https://tenlux.tech/limes/public-notes-ru.md">Полные RU-заметки</a></li><li><a href="https://github.com/TenLux-dev/ladybird-android">Исходники и документация</a> · <a href="https://tenlux.tech/limes/lab/">Limes Bench</a> · <a href="/limes/release-0.6.0/">Заметки 0.6.0 (архив)</a> · <a href="/limes/release-0.5.10/">0.5.10</a> · <a href="/limes/release-0.5.9/">0.5.9</a> · <a href="/limes/release-0.5.8.1/">0.5.8.1</a> · <a href="/limes/release-0.5.8/">0.5.8</a> · <a href="/limes/release-0.5.7/">0.5.7</a></li><li><a href="https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.6.1">GitHub-релиз v0.6.1</a> (плейсхолдер — ещё не создан) · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.6.1/changelog.json">changelog.json (GitHub, плейсхолдер)</a> · <a href="https://github.com/TenLux-dev/ladybird-site/releases/download/v0.6.1/public-notes-ru.md">Полные заметки (RU, GitHub, плейсхолдер)</a></li></ul></section>
+<footer><div class="wrap"><span>© TenLux · Limes — неофициальная сборка на движке Ladybird</span><span><a href="/limes/">← Limes</a></span></div></footer></main></body></html>
